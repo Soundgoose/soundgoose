@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Fraunces, Plus_Jakarta_Sans } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { HeaderNav } from "./components/header-nav";
+import { getSiteUrl } from "./lib/site-url";
 import "./globals.css";
 
 export const viewport: Viewport = {
@@ -24,7 +25,7 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://soundgoose.com"),
+  metadataBase: new URL(getSiteUrl()),
   title: "Soundgoose — From Unfinished Demo to Global Release",
   description: "Join the waitlist",
   icons: {

@@ -1,6 +1,18 @@
 import { MetadataRoute } from "next";
+import { getSiteUrl, isProductionSite } from "./lib/site-url";
 
 export default function robots(): MetadataRoute.Robots {
+  if (!isProductionSite()) {
+    return {
+      rules: [
+        {
+          userAgent: "*",
+          disallow: "/",
+        },
+      ],
+    };
+  }
+
   return {
     rules: [
       {
@@ -9,6 +21,6 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ["/api/"],
       },
     ],
-    sitemap: "https://soundgoose.com/sitemap.xml",
+    sitemap: `${getSiteUrl()}/sitemap.xml`,
   };
 }

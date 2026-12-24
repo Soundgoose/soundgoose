@@ -2,15 +2,9 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { usePathname } from "next/navigation";
 import styles from "./header-nav.module.css";
 
 export function HeaderNav() {
-  const pathname = usePathname();
-
-  const isBlog = pathname?.startsWith("/blog");
-  const isNewsletter = pathname?.startsWith("/newsletter");
-
   return (
     <header className={styles.header}>
       <div className={styles.navContainer}>
@@ -28,22 +22,6 @@ export function HeaderNav() {
 
         <nav aria-label="Main Navigation">
           <ul className={styles.links}>
-            <li>
-              <Link
-                href="/blog"
-                className={`${styles.navLink} ${isBlog ? styles.activeLink : ""}`}
-              >
-                Blog
-              </Link>
-            </li>
-            <li>
-              <Link
-                href="/newsletter"
-                className={`${styles.navLink} ${isNewsletter ? styles.activeLink : ""}`}
-              >
-                Newsletter
-              </Link>
-            </li>
             <li>
               <Link href="/" className={styles.ctaLink}>
                 Early Access
