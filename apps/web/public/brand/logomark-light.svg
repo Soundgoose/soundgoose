@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Sound Goose logo">
+  <g id="sound-goose-mark">
+    <rect id="bar-1" fill="#EDF8FF" x="76"  y="255" width="36" height="67"  rx="18" />
+    <rect id="bar-2" fill="#EDF8FF" x="125" y="228" width="34" height="121" rx="17" />
+    <rect id="bar-3" fill="#EDF8FF" x="174" y="195" width="36" height="189" rx="18" />
+    <rect id="bar-4" fill="#EDF8FF" x="223" y="217" width="34" height="153" rx="17" />
+    <rect id="bar-5" fill="#EDF8FF" x="272" y="239" width="34" height="106" rx="17" />
+    <path id="goose" fill="#008FC8" d="M 319 162
+      C 319 142 332 127 352 127
+      C 366 127 376 134 382 144
+      C 386 149.5 394 152.5 400 158
+      C 400.5 160 400 161 397 161
+      L 365 161
+      C 358 161 354 166 354 176
+      L 354 338.5
+      A 17.5 17.5 0 0 1 319 338.5
+      Z" />
+    <rect id="bar-7" fill="#EDF8FF" x="368" y="244" width="34" height="92" rx="17" />
+    <rect id="bar-8" fill="#EDF8FF" x="415" y="264" width="22" height="49" rx="11" />
+  </g>
+</svg>

@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Sound Goose logo">
+  <style>
+    .sg-b1 { animation: sg-grv-a 1.35s ease-in-out 0s infinite; }
+    .sg-b2 { animation: sg-grv-b 1.15s ease-in-out 0.12s infinite; }
+    .sg-b3 { animation: sg-grv-a 1.05s ease-in-out 0.24s infinite; }
+    .sg-b4 { animation: sg-grv-b 1.25s ease-in-out 0.36s infinite; }
+    .sg-b5 { animation: sg-grv-a 1.40s ease-in-out 0.48s infinite; }
+    .sg-b7 { animation: sg-grv-b 1.20s ease-in-out 0.60s infinite; }
+    .sg-b8 { animation: sg-grv-a 1.50s ease-in-out 0.72s infinite; }
+
+    .sg-goose {
+      animation: sg-grv-g 1.15s cubic-bezier(0.45, 0, 0.55, 1) 0s infinite;
+    }
+
+    @keyframes sg-grv-a {
+      0%, 100% { transform: scaleY(0.76); }
+      32%      { transform: scaleY(1.18); }
+      68%      { transform: scaleY(0.92); }
+    }
+
+    @keyframes sg-grv-b {
+      0%, 100% { transform: scaleY(1.14); }
+      40%      { transform: scaleY(0.78); }
+      75%      { transform: scaleY(1.06); }
+    }
+
+    @keyframes sg-grv-g {
+      0%, 100% { transform: translateY(2px) rotate(-0.5deg); }
+      50%      { transform: translateY(-5px) rotate(1.8deg); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .sg-b1, .sg-b2, .sg-b3, .sg-b4, .sg-b5, .sg-b7, .sg-b8, .sg-goose {
+        animation: none;
+        transform: none;
+      }
+    }
+  </style>
+
+  <g id="sound-goose-mark">
+    <g transform="translate(94, 288.5)">
+      <rect id="bar-1" class="sg-b1" fill="#12263B" x="-18" y="-33.5" width="36" height="67" rx="18" />
+    </g>
+    <g transform="translate(142, 288.5)">
+      <rect id="bar-2" class="sg-b2" fill="#12263B" x="-17" y="-60.5" width="34" height="121" rx="17" />
+    </g>
+    <g transform="translate(192, 289.5)">
+      <rect id="bar-3" class="sg-b3" fill="#12263B" x="-18" y="-94.5" width="36" height="189" rx="18" />
+    </g>
+    <g transform="translate(240, 293.5)">
+      <rect id="bar-4" class="sg-b4" fill="#12263B" x="-17" y="-76.5" width="34" height="153" rx="17" />
+    </g>
+    <g transform="translate(289, 292)">
+      <rect id="bar-5" class="sg-b5" fill="#12263B" x="-17" y="-53" width="34" height="106" rx="17" />
+    </g>
+
+    <g transform="translate(336.5, 319.5)">
+      <path id="goose" class="sg-goose" fill="#008FC8" d="M -17.5 -157.5
+        C -17.5 -177.5 -4.5 -192.5 15.5 -192.5
+        C 29.5 -192.5 39.5 -185.5 45.5 -175.5
+        C 49.5 -170 57.5 -167 63.5 -161.5
+        C 64 -159.5 63.5 -158.5 60.5 -158.5
+        L 28.5 -158.5
+        C 21.5 -158.5 17.5 -153.5 17.5 -143.5
+        L 17.5 19
+        A 17.5 17.5 0 0 1 -17.5 19
+        Z" />
+    </g>
+
+    <g transform="translate(385, 290)">
+      <rect id="bar-7" class="sg-b7" fill="#12263B" x="-17" y="-46" width="34" height="92" rx="17" />
+    </g>
+    <g transform="translate(426, 288.5)">
+      <rect id="bar-8" class="sg-b8" fill="#12263B" x="-11" y="-24.5" width="22" height="49" rx="11" />
+    </g>
+  </g>
+</svg>

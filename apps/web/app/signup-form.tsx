@@ -3,10 +3,11 @@
 import { useEffect, useState } from "react";
 import { track } from "@vercel/analytics";
 import { joinWaitlist, type WaitlistMetadata } from "./actions";
-import styles from "./signup-form.module.css";
 
 export function SignupForm() {
   const [email, setEmail] = useState("");
+  const [artistName, setArtistName] = useState("");
+  const [musicLink, setMusicLink] = useState("");
   const [utmParams, setUtmParams] = useState<WaitlistMetadata>({});
   const [status, setStatus] = useState<
     "idle" | "submitting" | "success" | "already_registered" | "error"
@@ -42,7 +43,7 @@ export function SignupForm() {
       } else {
         const saved = sessionStorage.getItem("soundgoose_utm");
         if (saved) {
-          setUtmParams(JSON.parse(saved));
+          setUtmParams(JSON.parse(saved) as WaitlistMetadata);
         }
       }
     } catch {
@@ -52,12 +53,23 @@ export function SignupForm() {
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    if (!email.trim()) return;
+    const trimmedEmail = email.trim();
+    if (!trimmedEmail) {
+      setStatus("error");
+      setError("Please enter your email address.");
+      return;
+    }
 
     setStatus("submitting");
     setError("");
 
-    const result = await joinWaitlist(email.trim(), utmParams);
+    const payload: WaitlistMetadata = {
+      ...utmParams,
+      ...(artistName.trim() ? { artist_name: artistName.trim() } : {}),
+      ...(musicLink.trim() ? { music_link: musicLink.trim() } : {}),
+    };
+
+    const result = await joinWaitlist(trimmedEmail, payload);
 
     if (result.ok) {
       if (result.alreadyRegistered) {
@@ -79,18 +91,22 @@ export function SignupForm() {
         ...utmParams,
       });
       setStatus("error");
-      setError(result.error ?? "Something went wrong. Try again.");
+      setError(result.error ?? "Something went wrong. Please try again.");
     }
   }
 
   if (status === "already_registered") {
     return (
-      <div className={styles.success}>
-        <p className={styles.successHeading}>
-          You&rsquo;re already on the waitlist!
+      <div
+        role="status"
+        className="rounded-xl border border-status-approved/40 bg-status-approved/10 p-6"
+      >
+        <p className="font-display text-xl font-bold text-ink">
+          You are already on the waitlist
         </p>
-        <p className={styles.successNote}>
-          Your spot is saved. We&rsquo;ll reach out when your access is ready.
+        <p className="mt-2 text-sm leading-relaxed text-ink-muted">
+          Your spot is saved. We will email you when your early access cohort
+          opens.
         </p>
       </div>
     );
@@ -98,41 +114,107 @@ export function SignupForm() {
 
   if (status === "success") {
     return (
-      <div className={styles.success}>
-        <p className={styles.successHeading}>
-          You&rsquo;re on the list for early access.
+      <div
+        role="status"
+        className="rounded-xl border border-status-approved/40 bg-status-approved/10 p-6"
+      >
+        <p className="font-display text-xl font-bold text-ink">
+          You are on the list for early access
         </p>
-        <p className={styles.successNote}>
-          We&rsquo;ll reach out when it&rsquo;s your turn.
+        <p className="mt-2 text-sm leading-relaxed text-ink-muted">
+          Thanks for joining Soundgoose. We will reach out when your spot is
+          ready.
         </p>
       </div>
     );
   }
 
   return (
-    <form onSubmit={handleSubmit} className={styles.form}>
-      <div className={styles.row}>
+    <form onSubmit={handleSubmit} className="space-y-5" noValidate>
+      <div className="space-y-2">
+        <label
+          htmlFor="waitlist-email"
+          className="block text-sm font-semibold text-ink"
+        >
+          Email address <span className="text-signal">*</span>
+        </label>
         <input
+          id="waitlist-email"
+          name="email"
           type="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          placeholder="you@email.com"
+          placeholder="email@example.com"
           required
-          className={styles.input}
           disabled={status === "submitting"}
           autoComplete="email"
+          className="min-h-[48px] w-full rounded-lg border border-border-token bg-surface px-4 text-base text-ink placeholder:text-ink-muted/70 transition-colors focus:border-signal focus:outline-none"
         />
-        <button
-          type="submit"
-          className={styles.button}
-          disabled={status === "submitting"}
-        >
-          {status === "submitting" ? "Joining\u2026" : "Join the Waitlist"}
-        </button>
       </div>
-      {status === "error" && <p className={styles.error}>{error}</p>}
-      <p className={styles.trust}>
-        Free early pro access for the first 100 artists. No spam.
+
+      <div className="space-y-2">
+        <label
+          htmlFor="waitlist-artist-name"
+          className="block text-sm font-semibold text-ink"
+        >
+          Artist or stage name{" "}
+          <span className="font-normal text-ink-muted">(optional)</span>
+        </label>
+        <input
+          id="waitlist-artist-name"
+          name="artist_name"
+          type="text"
+          value={artistName}
+          onChange={(e) => setArtistName(e.target.value)}
+          placeholder="Your artist or project name"
+          disabled={status === "submitting"}
+          autoComplete="nickname"
+          className="min-h-[48px] w-full rounded-lg border border-border-token bg-surface px-4 text-base text-ink placeholder:text-ink-muted/70 transition-colors focus:border-signal focus:outline-none"
+        />
+      </div>
+
+      <div className="space-y-2">
+        <label
+          htmlFor="waitlist-music-link"
+          className="block text-sm font-semibold text-ink"
+        >
+          Link to your music or profile{" "}
+          <span className="font-normal text-ink-muted">(optional)</span>
+        </label>
+        <input
+          id="waitlist-music-link"
+          name="music_link"
+          type="url"
+          value={musicLink}
+          onChange={(e) => setMusicLink(e.target.value)}
+          placeholder="https://open.spotify.com/artist/..."
+          disabled={status === "submitting"}
+          className="min-h-[48px] w-full rounded-lg border border-border-token bg-surface px-4 text-base text-ink placeholder:text-ink-muted/70 transition-colors focus:border-signal focus:outline-none"
+        />
+        <p className="text-xs text-ink-muted">
+          Spotify, Instagram, SoundCloud, or your current website.
+        </p>
+      </div>
+
+      {status === "error" && (
+        <p
+          role="alert"
+          className="rounded-lg border border-status-review/40 bg-status-review/10 px-4 py-3 text-sm font-medium text-status-review"
+        >
+          {error}
+        </p>
+      )}
+
+      <button
+        type="submit"
+        disabled={status === "submitting"}
+        className="inline-flex min-h-[48px] w-full items-center justify-center rounded-lg bg-action-btn px-6 text-base font-semibold text-white transition-colors hover:bg-action-btn-hover disabled:opacity-65"
+      >
+        {status === "submitting" ? "Joining..." : "Join Waitlist"}
+      </button>
+
+      <p className="text-xs leading-relaxed text-ink-muted">
+        Free early Pro access for the first 100 artists. No spam.
       </p>
     </form>
   );
