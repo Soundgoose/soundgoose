@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState, useState } from "react";
+import { motion, useReducedMotion } from "motion/react";
 import { unlockGateway, type UnlockState } from "./actions";
 
 interface AccessFormProps {
@@ -15,9 +16,22 @@ export function AccessForm({ nextPath }: AccessFormProps) {
     initialState,
   );
   const [showPasscode, setShowPasscode] = useState(false);
+  const shouldReduceMotion = useReducedMotion();
 
   return (
-    <form action={formAction} className="space-y-5" noValidate>
+    <motion.form
+      action={formAction}
+      className="space-y-5"
+      noValidate
+      key={state.error ? `err-${state.error}` : "ok"}
+      initial={
+        state.error && !shouldReduceMotion ? { x: -6 } : undefined
+      }
+      animate={
+        state.error && !shouldReduceMotion ? { x: 0 } : undefined
+      }
+      transition={{ type: "spring", stiffness: 600, damping: 18 }}
+    >
       <input type="hidden" name="next" value={nextPath} />
 
       <div className="space-y-2">
@@ -51,21 +65,23 @@ export function AccessForm({ nextPath }: AccessFormProps) {
       </div>
 
       {state.error && (
-        <p
+        <motion.p
           role="alert"
+          initial={shouldReduceMotion ? false : { opacity: 0, y: -4 }}
+          animate={{ opacity: 1, y: 0 }}
           className="rounded-lg border border-status-review/40 bg-status-review/10 px-4 py-3 text-sm font-medium text-status-review"
         >
           {state.error}
-        </p>
+        </motion.p>
       )}
 
       <button
         type="submit"
         disabled={isPending}
-        className="inline-flex min-h-[48px] w-full items-center justify-center rounded-lg bg-action-btn px-6 text-base font-semibold text-white transition-colors hover:bg-action-btn-hover disabled:opacity-65"
+        className="inline-flex min-h-[48px] w-full items-center justify-center rounded-lg bg-action-btn px-6 text-base font-semibold text-white transition-all duration-200 hover:bg-action-btn-hover active:scale-[0.99] disabled:opacity-65"
       >
         {isPending ? "Verifying..." : "Continue"}
       </button>
-    </form>
+    </motion.form>
   );
 }

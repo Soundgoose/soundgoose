@@ -3,21 +3,36 @@ import { FAQ_ITEMS } from "./lib/content";
 import { FaqAccordion } from "./components/faq-accordion";
 import { FeatureShowcase } from "./components/feature-showcase";
 import { HeroMarkControl } from "./components/hero-mark-control";
+import { JourneyTimeline } from "./components/journey-timeline";
 import { BlurFade } from "./components/ui/blur-fade";
+import { HeroParallaxFrame } from "./components/ui/hero-parallax-frame";
+import { ScrollProgress } from "./components/ui/scroll-progress";
 import { ShimmerSurface } from "./components/ui/shimmer-surface";
 import { TextGenerateEffect } from "./components/ui/text-generate-effect";
 
 export default function Home() {
   return (
     <main className="overflow-x-clip">
+      <ScrollProgress />
+
       {/* Hero Section */}
-      <section className="mx-auto max-w-6xl px-4 pt-14 pb-20 sm:px-6 sm:pt-20 sm:pb-28 lg:px-8">
-        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
+      <section className="relative mx-auto max-w-6xl px-4 pt-12 pb-20 sm:px-6 sm:pt-20 sm:pb-28 lg:px-8">
+        {/* Subtle Signal Blue radial wash anchored behind the waveform stage */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute top-16 right-0 hidden h-[420px] w-[420px] rounded-full opacity-35 blur-3xl lg:block"
+          style={{
+            background:
+              "radial-gradient(circle, rgba(0, 143, 200, 0.24) 0%, transparent 70%)",
+          }}
+        />
+
+        <div className="relative grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
           <div className="space-y-7 lg:col-span-7">
             <TextGenerateEffect
               words="Your Music Journey deserves more"
               highlightWords={["more"]}
-              className="text-4xl font-bold leading-[1.06] tracking-tight text-ink sm:text-5xl lg:text-6xl"
+              className="text-[clamp(2.5rem,6vw,4.5rem)] font-bold leading-[1.03] tracking-[-0.03em] text-ink"
             />
 
             <BlurFade delay={0.18} inView={false}>
@@ -28,18 +43,18 @@ export default function Home() {
             </BlurFade>
 
             <BlurFade delay={0.28} inView={false}>
-              <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:items-center sm:gap-4">
+              <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:items-center sm:gap-4">
                 <ShimmerSurface className="w-fit">
                   <Link
                     href="/waitlist"
-                    className="inline-flex min-h-[48px] items-center justify-center rounded-lg bg-action-btn px-7 text-base font-semibold text-white transition-colors hover:bg-action-btn-hover"
+                    className="inline-flex min-h-[50px] items-center justify-center rounded-lg bg-action-btn px-8 text-base font-semibold text-white transition-all duration-200 hover:bg-action-btn-hover active:scale-[0.98]"
                   >
                     Join Waitlist
                   </Link>
                 </ShimmerSurface>
                 <a
                   href="#features"
-                  className="inline-flex min-h-[48px] w-fit items-center justify-center rounded-lg border border-border-token bg-surface px-6 text-base font-medium text-ink transition-colors hover:bg-surface-secondary"
+                  className="inline-flex min-h-[50px] w-fit items-center justify-center rounded-lg border border-border-token bg-surface px-6 text-base font-medium text-ink transition-all duration-200 hover:border-signal/60 hover:bg-surface-secondary"
                 >
                   See how it works
                 </a>
@@ -55,30 +70,33 @@ export default function Home() {
             inView={false}
             className="flex justify-center lg:col-span-5 lg:justify-end"
           >
-            <HeroMarkControl />
+            <HeroParallaxFrame>
+              <HeroMarkControl />
+            </HeroParallaxFrame>
           </BlurFade>
         </div>
       </section>
 
-      {/* Editorial Bridge Band */}
+      {/* Kinetic Journey Workflow Band */}
       <section className="border-y border-border-token bg-surface-secondary">
-        <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
+        <div className="mx-auto max-w-6xl space-y-12 px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
           <BlurFade>
             <div className="grid gap-6 md:grid-cols-12 md:items-end">
               <div className="md:col-span-7">
-                <h2 className="text-2xl font-bold leading-tight text-ink sm:text-3xl">
-                  Your demos live in one app, your bio in a doc, and your press
-                  photos in a forgotten folder.
+                <h2 className="text-2xl font-bold leading-tight text-ink sm:text-4xl">
+                  From scattered folders to one connected artist workspace
                 </h2>
               </div>
               <div className="md:col-span-5 md:text-right">
                 <p className="text-base leading-relaxed text-ink-muted">
-                  Soundgoose connects every step from rough verse to release
-                  day so you can focus on making the music.
+                  Every step of your music lives together instead of split
+                  across voice notes, cloud drives, and bio links.
                 </p>
               </div>
             </div>
           </BlurFade>
+
+          <JourneyTimeline />
         </div>
       </section>
 
@@ -89,12 +107,12 @@ export default function Home() {
       >
         <BlurFade>
           <div className="mb-12 max-w-2xl space-y-3">
-            <h2 className="text-3xl font-bold text-ink sm:text-4xl">
-              Everything built around the independent artist
+            <h2 className="text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+              Built around the independent artist
             </h2>
             <p className="text-base leading-relaxed text-ink-muted sm:text-lg">
-              Four connected tools designed to grow with your music from first
-              sketch to release.
+              Explore the four core tools designed to grow with your music from
+              first sketch to release.
             </p>
           </div>
         </BlurFade>
@@ -104,26 +122,38 @@ export default function Home() {
         </BlurFade>
       </section>
 
-      {/* Mid-page Waitlist Callout */}
-      <section className="bg-navy text-glacier">
-        <div className="mx-auto flex max-w-6xl flex-col gap-8 px-4 py-16 sm:px-6 md:flex-row md:items-center md:justify-between md:py-20 lg:px-8">
-          <BlurFade className="max-w-xl space-y-3">
+      {/* Mid-page Dark Navy Callout Band */}
+      <section className="relative overflow-hidden bg-navy text-glacier">
+        {/* Subtle Brand Kit logomark geometric watermark */}
+        <img
+          src="/brand/logomark-light.svg"
+          alt=""
+          aria-hidden="true"
+          width={320}
+          height={320}
+          className="pointer-events-none absolute -right-14 -bottom-16 h-72 w-72 opacity-[0.07] select-none sm:right-6 sm:h-80 sm:w-80"
+        />
+
+        <div className="relative z-10 mx-auto flex max-w-6xl flex-col gap-8 px-4 py-20 sm:px-6 md:flex-row md:items-center md:justify-between md:py-24 lg:px-8">
+          <BlurFade className="max-w-xl space-y-4">
             <h2 className="text-3xl font-bold leading-tight text-glacier sm:text-4xl">
               Reserve your spot before public launch
             </h2>
-            <p className="text-base leading-relaxed text-[#C7D8E4]">
+            <p className="text-base leading-relaxed text-[#C7D8E4] sm:text-lg">
               Join the waitlist for early access to EPK, Artist Feed, and
               Discover, plus free early Pro access for the first 100 artists.
             </p>
           </BlurFade>
 
           <BlurFade delay={0.12}>
-            <Link
-              href="/waitlist"
-              className="inline-flex min-h-[48px] w-fit items-center justify-center rounded-lg bg-action-btn px-7 text-base font-semibold text-white transition-colors hover:bg-signal"
-            >
-              Join Waitlist
-            </Link>
+            <ShimmerSurface className="w-fit">
+              <Link
+                href="/waitlist"
+                className="inline-flex min-h-[50px] items-center justify-center rounded-lg bg-action-btn px-8 text-base font-semibold text-white transition-all duration-200 hover:bg-signal active:scale-[0.98]"
+              >
+                Join Waitlist
+              </Link>
+            </ShimmerSurface>
           </BlurFade>
         </div>
       </section>
@@ -135,10 +165,10 @@ export default function Home() {
       >
         <div className="grid gap-10 lg:grid-cols-12">
           <BlurFade className="space-y-3 lg:col-span-4">
-            <h2 className="text-3xl font-bold text-ink sm:text-4xl">
+            <h2 className="text-3xl font-bold tracking-tight text-ink sm:text-4xl">
               Frequently asked questions
             </h2>
-            <p className="text-base text-ink-muted">
+            <p className="text-base leading-relaxed text-ink-muted">
               A quick overview before you join. More details are shared as each
               cohort opens.
             </p>

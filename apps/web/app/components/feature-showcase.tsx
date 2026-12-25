@@ -6,6 +6,65 @@ import { SITE_FEATURES, type FeatureItem } from "../lib/content";
 import { SpotlightCard } from "./ui/spotlight-card";
 import { cn } from "../lib/utils";
 
+const EPK_WAVE_BARS = [
+  28, 44, 62, 38, 70, 50, 82, 56, 36, 68, 48, 76, 40, 58, 30, 52, 64, 34,
+];
+
+const FEED_WAVE_BARS = [
+  20, 34, 48, 66, 52, 30, 42, 74, 58, 28, 46, 60, 36, 22,
+];
+
+function InteractiveWaveform({
+  bars,
+  initialActive,
+  heightScale,
+  label,
+}: {
+  bars: number[];
+  initialActive: number;
+  heightScale: number;
+  label: string;
+}) {
+  const [activeIndex, setActiveIndex] = useState(initialActive);
+
+  return (
+    <div
+      className="flex items-end gap-1"
+      role="group"
+      aria-label={label}
+    >
+      {bars.map((h, idx) => {
+        const isPlayed = idx <= activeIndex;
+        const isCurrent = idx === activeIndex;
+        return (
+          <button
+            key={idx}
+            type="button"
+            onClick={() => setActiveIndex(idx)}
+            onMouseEnter={() => setActiveIndex(idx)}
+            aria-label={`Jump preview to bar ${idx + 1} of ${bars.length}`}
+            className="flex h-10 flex-1 items-end rounded-sm focus-visible:outline-2"
+          >
+            <span
+              className={cn(
+                "block w-full rounded-sm transition-all duration-200",
+                isCurrent
+                  ? "bg-signal"
+                  : isPlayed
+                    ? "bg-signal/55"
+                    : "bg-border-token hover:bg-signal/40",
+              )}
+              style={{
+                height: `${Math.max(8, Math.round(h * heightScale))}px`,
+              }}
+            />
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
 /**
  * Honest structural preview diagrams for each Soundgoose feature.
  * Contains no invented statistics, testimonials, or fake artist names.
@@ -20,9 +79,7 @@ function FeaturePreview({ id }: { id: FeatureItem["id"] }) {
               SG
             </div>
             <div>
-              <p className="text-sm font-semibold text-ink">
-                Your Artist Name
-              </p>
+              <p className="text-sm font-semibold text-ink">Your Artist Name</p>
               <p className="text-xs text-ink-muted">soundgoose.com/your-name</p>
             </div>
           </div>
@@ -32,37 +89,31 @@ function FeaturePreview({ id }: { id: FeatureItem["id"] }) {
         </div>
 
         <div className="grid gap-3 sm:grid-cols-2">
-          <div className="rounded-lg bg-surface-secondary p-3.5">
+          <div className="rounded-lg bg-surface-secondary p-3.5 transition-colors hover:bg-surface-secondary/80">
             <p className="text-xs font-semibold text-ink">Bio & Story</p>
             <p className="mt-1 text-xs text-ink-muted">
               Short press bio, long story, and influences in one view.
             </p>
           </div>
-          <div className="rounded-lg bg-surface-secondary p-3.5">
+          <div className="rounded-lg bg-surface-secondary p-3.5 transition-colors hover:bg-surface-secondary/80">
             <p className="text-xs font-semibold text-ink">Press Photos</p>
             <p className="mt-1 text-xs text-ink-muted">
               High-resolution photos organized for venues and editors.
             </p>
           </div>
           <div className="rounded-lg bg-surface-secondary p-3.5 sm:col-span-2">
-            <div className="flex items-center justify-between">
+            <div className="mb-1.5 flex items-center justify-between">
               <p className="text-xs font-semibold text-ink">Featured Tracks</p>
-              <span className="text-xs text-ink-muted">Stream & download</span>
+              <span className="text-xs text-ink-muted">
+                Hover or tap waveform
+              </span>
             </div>
-            <div className="mt-2.5 flex items-end gap-1" aria-hidden="true">
-              {[28, 44, 62, 38, 70, 50, 82, 56, 36, 68, 48, 76, 40, 58, 30, 52, 64, 34].map(
-                (h, idx) => (
-                  <span
-                    key={idx}
-                    className={cn(
-                      "block w-full rounded-sm",
-                      idx === 10 ? "bg-signal" : "bg-border-token",
-                    )}
-                    style={{ height: `${Math.round(h * 0.42)}px` }}
-                  />
-                ),
-              )}
-            </div>
+            <InteractiveWaveform
+              bars={EPK_WAVE_BARS}
+              initialActive={10}
+              heightScale={0.44}
+              label="Featured track waveform preview"
+            />
           </div>
         </div>
       </div>
@@ -85,19 +136,13 @@ function FeaturePreview({ id }: { id: FeatureItem["id"] }) {
             Hook idea recorded late at night. Looking for feedback on the tempo
             switch before tracking guitars.
           </p>
-          <div className="mt-3 flex items-end gap-1" aria-hidden="true">
-            {[20, 34, 48, 66, 52, 30, 42, 74, 58, 28, 46, 60, 36, 22].map(
-              (h, idx) => (
-                <span
-                  key={idx}
-                  className={cn(
-                    "block w-full rounded-sm",
-                    idx < 5 ? "bg-signal" : "bg-border-token",
-                  )}
-                  style={{ height: `${Math.round(h * 0.36)}px` }}
-                />
-              ),
-            )}
+          <div className="mt-2">
+            <InteractiveWaveform
+              bars={FEED_WAVE_BARS}
+              initialActive={4}
+              heightScale={0.4}
+              label="Demo waveform preview"
+            />
           </div>
         </div>
 
@@ -132,7 +177,7 @@ function FeaturePreview({ id }: { id: FeatureItem["id"] }) {
         </div>
 
         <div className="grid gap-3 sm:grid-cols-2">
-          <div className="rounded-lg border border-border-token bg-surface-secondary p-4">
+          <div className="rounded-lg border border-border-token bg-surface-secondary p-4 transition-colors hover:border-signal/50">
             <p className="text-xs font-semibold text-ink">
               Find collaborators
             </p>
@@ -141,8 +186,10 @@ function FeaturePreview({ id }: { id: FeatureItem["id"] }) {
               work.
             </p>
           </div>
-          <div className="rounded-lg border border-border-token bg-surface-secondary p-4">
-            <p className="text-xs font-semibold text-ink">Connect with labels</p>
+          <div className="rounded-lg border border-border-token bg-surface-secondary p-4 transition-colors hover:border-signal/50">
+            <p className="text-xs font-semibold text-ink">
+              Connect with labels
+            </p>
             <p className="mt-1 text-xs text-ink-muted">
               Give independent labels a clear window into your catalog and
               direction.
@@ -193,7 +240,7 @@ export function FeatureShowcase() {
     SITE_FEATURES.find((f) => f.id === activeId) ?? SITE_FEATURES[0]!;
 
   return (
-    <div className="space-y-12">
+    <div className="space-y-10">
       {/* Interactive Aceternity-inspired layoutId tab switcher */}
       <div
         role="tablist"
@@ -249,10 +296,10 @@ export function FeatureShowcase() {
             role="tabpanel"
             id={`feature-panel-${activeFeature.id}`}
             aria-labelledby={`feature-tab-${activeFeature.id}`}
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 8 }}
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={shouldReduceMotion ? undefined : { opacity: 0, y: -8 }}
-            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+            exit={shouldReduceMotion ? undefined : { opacity: 0, y: -10 }}
+            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
             className="grid items-center gap-8 lg:grid-cols-12"
           >
             <div className="space-y-5 lg:col-span-6">
@@ -278,9 +325,15 @@ export function FeatureShowcase() {
               </p>
 
               <ul className="space-y-2.5 pt-2">
-                {activeFeature.highlights.map((item) => (
-                  <li
+                {activeFeature.highlights.map((item, i) => (
+                  <motion.li
                     key={item}
+                    initial={shouldReduceMotion ? false : { opacity: 0, x: -6 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{
+                      delay: shouldReduceMotion ? 0 : 0.06 * i,
+                      duration: 0.28,
+                    }}
                     className="flex items-start gap-3 text-sm text-ink"
                   >
                     <span
@@ -288,7 +341,7 @@ export function FeatureShowcase() {
                       className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-signal"
                     />
                     <span>{item}</span>
-                  </li>
+                  </motion.li>
                 ))}
               </ul>
             </div>
@@ -300,7 +353,7 @@ export function FeatureShowcase() {
         </AnimatePresence>
       </SpotlightCard>
 
-      {/* Varied editorial index of all 4 features (no identical box grid) */}
+      {/* Varied editorial index of all 4 features */}
       <div className="divide-y divide-border-token border-t border-border-token">
         {SITE_FEATURES.map((feature) => {
           const isSelected = feature.id === activeFeature.id;
@@ -309,10 +362,10 @@ export function FeatureShowcase() {
               key={feature.id}
               type="button"
               onClick={() => setActiveId(feature.id)}
-              className="group flex w-full flex-col gap-2 py-5 text-left transition-colors sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
+              className="group flex w-full flex-col gap-2 py-5 text-left transition-all duration-200 hover:pl-2 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
             >
               <div className="flex items-baseline gap-4">
-                <span className="text-sm font-semibold tabular-nums text-ink-muted">
+                <span className="text-sm font-semibold tabular-nums text-ink-muted transition-colors group-hover:text-signal">
                   {feature.number}
                 </span>
                 <span
