@@ -36,7 +36,7 @@ export function getGatewayConfig(): GatewayConfig {
   );
   const cookieName =
     process.env.GATEWAY_COOKIE_NAME?.trim() || DEFAULT_COOKIE_NAME;
-  const title = process.env.GATEWAY_TITLE?.trim() || "Soundgoose Preview";
+  const title = process.env.GATEWAY_TITLE?.trim() || "Soundgoose Access";
 
   return {
     enabled: passcode.length > 0,

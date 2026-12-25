@@ -57,8 +57,7 @@ export default async function AccessPage({ searchParams }: AccessPageProps) {
               {config.title}
             </h1>
             <p className="text-sm leading-relaxed text-ink-muted">
-              This workspace is restricted to the internal Soundgoose team.
-              Enter your passcode to continue.
+              Enter the passcode to continue.
             </p>
           </div>
         </div>
