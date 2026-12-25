@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans, Space_Grotesk } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
+import { AppShell } from "./components/app-shell";
 import { HeaderNav } from "./components/header-nav";
 import { SiteFooter } from "./components/site-footer";
 import { ThemeProvider } from "./components/theme-provider";
@@ -86,9 +87,9 @@ export default function RootLayout({
         className={`${spaceGrotesk.variable} ${plusJakartaSans.variable} flex min-h-dvh flex-col bg-surface text-ink`}
       >
         <ThemeProvider>
-          <HeaderNav />
-          <div className="flex-1">{children}</div>
-          <SiteFooter />
+          <AppShell header={<HeaderNav />} footer={<SiteFooter />}>
+            {children}
+          </AppShell>
         </ThemeProvider>
         <Analytics />
       </body>
