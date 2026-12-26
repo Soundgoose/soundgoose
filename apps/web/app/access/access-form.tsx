@@ -24,12 +24,8 @@ export function AccessForm({ nextPath }: AccessFormProps) {
       className="space-y-5"
       noValidate
       key={state.error ? `err-${state.error}` : "ok"}
-      initial={
-        state.error && !shouldReduceMotion ? { x: -6 } : undefined
-      }
-      animate={
-        state.error && !shouldReduceMotion ? { x: 0 } : undefined
-      }
+      initial={state.error && !shouldReduceMotion ? { x: -6 } : undefined}
+      animate={state.error && !shouldReduceMotion ? { x: 0 } : undefined}
       transition={{ type: "spring", stiffness: 600, damping: 18 }}
     >
       <input type="hidden" name="next" value={nextPath} />
@@ -37,7 +33,8 @@ export function AccessForm({ nextPath }: AccessFormProps) {
       <div className="space-y-2">
         <label
           htmlFor="gateway-passcode"
-          className="block text-sm font-semibold text-ink"
+          className="block text-sm font-medium"
+          style={{ color: "var(--ink)" }}
         >
           Team passcode
         </label>
@@ -51,13 +48,19 @@ export function AccessForm({ nextPath }: AccessFormProps) {
             required
             disabled={isPending}
             placeholder="Enter passcode"
-            className="min-h-[48px] w-full rounded-lg border border-border-token bg-surface px-4 pr-20 text-base text-ink placeholder:text-ink-muted/70 transition-colors focus:border-signal focus:outline-none"
+            className="min-h-[48px] w-full rounded-xl px-4 pr-20 text-base transition-colors"
+            style={{
+              background: "var(--paper)",
+              border: "1px solid var(--line-strong)",
+              color: "var(--ink)",
+            }}
           />
           <button
             type="button"
             onClick={() => setShowPasscode((prev) => !prev)}
             aria-label={showPasscode ? "Hide passcode" : "Show passcode"}
-            className="absolute top-1/2 right-2 -translate-y-1/2 rounded-md px-2.5 py-1.5 text-xs font-semibold text-action-link transition-opacity hover:opacity-80"
+            className="absolute top-1/2 right-2 -translate-y-1/2 rounded-lg px-2.5 py-1.5 text-xs font-medium transition-opacity hover:opacity-75"
+            style={{ color: "var(--blue)" }}
           >
             {showPasscode ? "Hide" : "Show"}
           </button>
@@ -69,7 +72,12 @@ export function AccessForm({ nextPath }: AccessFormProps) {
           role="alert"
           initial={shouldReduceMotion ? false : { opacity: 0, y: -4 }}
           animate={{ opacity: 1, y: 0 }}
-          className="rounded-lg border border-status-review/40 bg-status-review/10 px-4 py-3 text-sm font-medium text-status-review"
+          className="rounded-xl px-4 py-3 text-sm font-medium"
+          style={{
+            color: "var(--error)",
+            background: "var(--error-bg)",
+            border: "1px solid color-mix(in srgb, var(--error) 35%, transparent)",
+          }}
         >
           {state.error}
         </motion.p>
@@ -78,7 +86,8 @@ export function AccessForm({ nextPath }: AccessFormProps) {
       <button
         type="submit"
         disabled={isPending}
-        className="inline-flex min-h-[48px] w-full items-center justify-center rounded-lg bg-action-btn px-6 text-base font-semibold text-white transition-all duration-200 hover:bg-action-btn-hover active:scale-[0.99] disabled:opacity-65"
+        className="btn vivid w-full"
+        style={{ minHeight: "48px" }}
       >
         {isPending ? "Verifying..." : "Continue"}
       </button>

@@ -16,7 +16,12 @@ export function ThemeToggleButton() {
       type="button"
       onClick={toggleTheme}
       aria-label={label}
-      className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-border-token bg-surface text-ink transition-colors hover:bg-surface-secondary"
+      className="inline-flex h-11 w-11 items-center justify-center rounded-full transition-opacity hover:opacity-80"
+      style={{
+        background: "var(--cream)",
+        border: "1px solid var(--line)",
+        color: "var(--ink)",
+      }}
     >
       {mounted && theme === "dark" ? (
         <svg

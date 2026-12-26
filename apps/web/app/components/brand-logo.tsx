@@ -41,41 +41,64 @@ interface BrandMarkProps {
   size?: number;
   animated?: boolean;
   priority?: boolean;
+  forceVariant?: "light" | "dark";
 }
 
 /**
  * Theme-aware Soundgoose logomark SVG from Brand Kit.
  * Swaps dark-ink mark on light surfaces and light-ink mark on dark surfaces.
+ * When forceVariant is set, renders that variant directly ("light" for dark backgrounds,
+ * "dark" for light backgrounds).
  */
 export function BrandMark({
   className,
   size = 240,
   animated = false,
   priority = false,
+  forceVariant,
 }: BrandMarkProps) {
-  const lightSrc = animated
+  const darkInkSrc = animated
     ? "/brand/soundgoose-animated-dark.svg"
     : "/brand/logomark-dark.svg";
-  const darkSrc = animated
+  const lightInkSrc = animated
     ? "/brand/soundgoose-animated-light.svg"
     : "/brand/logomark-light.svg";
+
+  if (forceVariant) {
+    return (
+      <span
+        className={cn("inline-flex items-center justify-center", className)}
+        style={{ width: size, height: size, aspectRatio: "1 / 1" }}
+      >
+        <img
+          src={forceVariant === "light" ? lightInkSrc : darkInkSrc}
+          alt=""
+          aria-hidden="true"
+          width={size}
+          height={size}
+          fetchPriority={priority ? "high" : undefined}
+          className="h-full w-full object-contain"
+        />
+      </span>
+    );
+  }
 
   return (
     <span
       className={cn("inline-flex items-center justify-center", className)}
-      style={{ aspectRatio: "1 / 1" }}
+      style={{ width: size, height: size, aspectRatio: "1 / 1" }}
     >
       <img
-        src={lightSrc}
-        alt="Soundgoose animated waveform mark"
+        src={darkInkSrc}
+        alt="SoundGoose waveform mark"
         width={size}
         height={size}
         fetchPriority={priority ? "high" : undefined}
         className="brand-only-light h-full w-full object-contain"
       />
       <img
-        src={darkSrc}
-        alt="Soundgoose animated waveform mark"
+        src={lightInkSrc}
+        alt="SoundGoose waveform mark"
         width={size}
         height={size}
         fetchPriority={priority ? "high" : undefined}

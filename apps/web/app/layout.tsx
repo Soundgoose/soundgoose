@@ -1,5 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Plus_Jakarta_Sans, Space_Grotesk } from "next/font/google";
+import {
+  Host_Grotesk,
+  Instrument_Serif,
+  JetBrains_Mono,
+  Plus_Jakarta_Sans,
+} from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { AppShell } from "./components/app-shell";
 import { HeaderNav } from "./components/header-nav";
@@ -13,27 +18,37 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-const spaceGrotesk = Space_Grotesk({
+const hostGrotesk = Host_Grotesk({
   subsets: ["latin"],
-  variable: "--font-space-grotesk",
+  variable: "--font-host-grotesk",
   display: "swap",
-  weight: ["500", "600", "700"],
 });
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
   variable: "--font-plus-jakarta-sans",
   display: "swap",
-  weight: ["400", "500", "600", "700"],
+});
+
+const instrumentSerif = Instrument_Serif({
+  subsets: ["latin"],
+  variable: "--font-instrument-serif",
+  display: "swap",
+  weight: "400",
+  style: ["normal", "italic"],
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-jetbrains-mono",
+  display: "swap",
 });
 
 const themeInitScript = `
 (function() {
   try {
     var stored = localStorage.getItem('sg-theme');
-    var theme = stored === 'light' || stored === 'dark'
-      ? stored
-      : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    var theme = stored === 'light' || stored === 'dark' ? stored : 'light';
     document.documentElement.setAttribute('data-theme', theme);
   } catch (e) {
     document.documentElement.setAttribute('data-theme', 'light');
@@ -43,32 +58,32 @@ const themeInitScript = `
 
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
-  title: "Soundgoose | Your Music Journey deserves more",
+  title: "SoundGoose | For independent artists",
   description:
-    "Your EPK, Artist Feed, Discover, and release preparation in one place for independent artists.",
+    "A home for independent artists to share their story, release their music and show how each song comes together.",
   icons: {
     icon: "/brand/logomark-dark.svg",
     apple: "/logo.png",
   },
   openGraph: {
-    title: "Soundgoose | Your Music Journey deserves more",
+    title: "SoundGoose | For independent artists",
     description:
-      "Bring your story, demos, discovery, and release prep together on Soundgoose.",
+      "A home for independent artists to share their story, release their music and show how each song comes together.",
     type: "website",
     images: [
       {
         url: "/logo.png",
         width: 1200,
         height: 630,
-        alt: "Soundgoose",
+        alt: "SoundGoose",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Soundgoose | Your Music Journey deserves more",
+    title: "SoundGoose | For independent artists",
     description:
-      "Bring your story, demos, discovery, and release prep together on Soundgoose.",
+      "A home for independent artists to share their story, release their music and show how each song comes together.",
     images: ["/logo.png"],
   },
 };
@@ -79,13 +94,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${hostGrotesk.variable} ${plusJakartaSans.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable}`}
+    >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
-      <body
-        className={`${spaceGrotesk.variable} ${plusJakartaSans.variable} flex min-h-dvh flex-col bg-surface text-ink`}
-      >
+      <body className="flex min-h-dvh flex-col">
         <ThemeProvider>
           <AppShell header={<HeaderNav />} footer={<SiteFooter />}>
             {children}

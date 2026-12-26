@@ -3,214 +3,171 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BrandLogo } from "./brand-logo";
+import { BrandMark } from "./brand-logo";
 import { useTheme } from "./theme-provider";
 
-function SunIcon() {
-  return (
-    <svg
-      width="18"
-      height="18"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.9"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <circle cx="12" cy="12" r="4" />
-      <path d="M12 2v2" />
-      <path d="M12 20v2" />
-      <path d="m4.93 4.93 1.41 1.41" />
-      <path d="m17.66 17.66 1.41 1.41" />
-      <path d="M2 12h2" />
-      <path d="M20 12h2" />
-      <path d="m6.34 17.66-1.41 1.41" />
-      <path d="m19.07 4.93-1.41 1.41" />
-    </svg>
-  );
-}
-
-function MoonIcon() {
-  return (
-    <svg
-      width="18"
-      height="18"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.9"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
-    </svg>
-  );
-}
-
-function MenuIcon() {
-  return (
-    <svg
-      width="20"
-      height="20"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      aria-hidden="true"
-    >
-      <path d="M4 7h16" />
-      <path d="M4 12h16" />
-      <path d="M4 17h16" />
-    </svg>
-  );
-}
-
-function CloseIcon() {
-  return (
-    <svg
-      width="20"
-      height="20"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      aria-hidden="true"
-    >
-      <path d="M18 6 6 18" />
-      <path d="m6 6 12 12" />
-    </svg>
-  );
-}
+const NAV_ITEMS = [
+  { id: "home", label: "Home", href: "/#home" },
+  { id: "epk", label: "EPK", href: "/#epk" },
+  { id: "distribution", label: "Distribution", href: "/#distribution" },
+  { id: "artist-feed", label: "Artist Feed", href: "/#artist-feed" },
+  { id: "about", label: "About", href: "/#about" },
+  { id: "resources", label: "Resources", href: "/#resources" },
+] as const;
 
 export function HeaderNav() {
-  const { theme, toggleTheme, mounted } = useTheme();
-  const [menuOpen, setMenuOpen] = useState(false);
   const pathname = usePathname();
+  const isHome = pathname === "/";
+  const { theme, mounted } = useTheme();
+  const [moved, setMoved] = useState(false);
+  const [onDarkStage, setOnDarkStage] = useState(false);
+  const [activeId, setActiveId] = useState<string>("home");
+  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
-    setMenuOpen(false);
-  }, [pathname]);
+    const onScroll = () => {
+      const y = window.scrollY;
+      setMoved(y > 28);
+
+      if (isHome) {
+        const deal = document.getElementById("home");
+        if (deal) {
+          const rect = deal.getBoundingClientRect();
+          const scrollable = Math.max(1, deal.offsetHeight - window.innerHeight);
+          const progress = Math.min(1, Math.max(0, -rect.top / scrollable));
+          setOnDarkStage(progress > 0.06 && progress < 0.94);
+        } else {
+          setOnDarkStage(false);
+        }
+      } else {
+        setOnDarkStage(false);
+      }
+    };
+
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, [isHome]);
 
   useEffect(() => {
+    if (!isHome) {
+      setActiveId("");
+      return;
+    }
+
+    const sections = NAV_ITEMS.map((item) => document.getElementById(item.id)).filter(
+      (el): el is HTMLElement => el !== null,
+    );
+    if (sections.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible[0]?.target.id) {
+          setActiveId(visible[0].target.id);
+        }
+      },
+      { rootMargin: "-25% 0px -50% 0px", threshold: [0.1, 0.4, 0.7] },
+    );
+
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, [isHome]);
+
+  useEffect(() => {
+    if (!menuOpen) return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") setMenuOpen(false);
     };
-    if (menuOpen) {
-      window.addEventListener("keydown", onKeyDown);
-      return () => window.removeEventListener("keydown", onKeyDown);
-    }
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
   }, [menuOpen]);
 
-  const themeLabel = mounted
-    ? theme === "dark"
-      ? "Switch to light mode"
-      : "Switch to dark mode"
-    : "Toggle color theme";
+  const isLightHeader = !onDarkStage;
+  const useLightLogo = onDarkStage || (mounted && theme === "dark");
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border-token bg-surface/92 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
+    <header
+      className={`site-head ${moved ? "moved" : ""} ${isLightHeader ? "light" : ""}`}
+    >
+      <div className="nav-row">
         <Link
-          href="/"
-          className="inline-flex min-h-[44px] items-center rounded-md focus-visible:outline-2"
-          aria-label="Soundgoose home"
+          href={isHome ? "#home" : "/"}
+          aria-label="SoundGoose home"
+          className="brand"
+          onClick={() => setMenuOpen(false)}
         >
-          <BrandLogo width={152} height={38} />
+          <BrandMark
+            size={36}
+            forceVariant={useLightLogo ? "light" : "dark"}
+            priority
+          />
+          <span>SoundGoose</span>
         </Link>
 
-        {/* Desktop nav */}
         <nav
-          aria-label="Primary navigation"
-          className="hidden items-center gap-6 md:flex"
+          aria-label="Primary"
+          className={`rail glass ${menuOpen ? "open" : ""}`}
         >
-          <Link
-            href="/#features"
-            className="text-sm font-medium text-ink-muted transition-colors hover:text-ink"
-          >
-            Features
-          </Link>
-          <Link
-            href="/#faq"
-            className="text-sm font-medium text-ink-muted transition-colors hover:text-ink"
-          >
-            FAQ
-          </Link>
-          <button
-            type="button"
-            onClick={toggleTheme}
-            aria-label={themeLabel}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-border-token text-ink transition-colors hover:bg-surface-secondary"
-          >
-            {mounted && theme === "dark" ? <SunIcon /> : <MoonIcon />}
-          </button>
-          <Link
-            href="/waitlist"
-            className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-action-btn px-5 text-sm font-semibold text-white transition-colors hover:bg-action-btn-hover"
-          >
-            Join Waitlist
-          </Link>
+          {NAV_ITEMS.map((item) => {
+            const isActive = isHome && activeId === item.id;
+            return (
+              <Link
+                key={item.id}
+                href={isHome ? `#${item.id}` : item.href}
+                aria-current={isActive ? "true" : undefined}
+                onClick={() => setMenuOpen(false)}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
         </nav>
 
-        {/* Mobile actions */}
-        <div className="flex items-center gap-2 md:hidden">
+        <div className="nav-tools">
+          <Link href="/waitlist" className="btn pearl">
+            Join Waitlist
+          </Link>
+
           <button
             type="button"
-            onClick={toggleTheme}
-            aria-label={themeLabel}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-border-token text-ink transition-colors hover:bg-surface-secondary"
-          >
-            {mounted && theme === "dark" ? <SunIcon /> : <MoonIcon />}
-          </button>
-          <button
-            type="button"
-            onClick={() => setMenuOpen((prev) => !prev)}
-            aria-expanded={menuOpen}
-            aria-controls="mobile-menu"
+            className="glass mobile-menu"
             aria-label={menuOpen ? "Close menu" : "Open menu"}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-border-token text-ink transition-colors hover:bg-surface-secondary"
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen((prev) => !prev)}
           >
-            {menuOpen ? <CloseIcon /> : <MenuIcon />}
+            <svg
+              width="19"
+              height="19"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.9"
+              strokeLinecap="round"
+              aria-hidden="true"
+            >
+              {menuOpen ? (
+                <>
+                  <path d="M18 6 6 18" />
+                  <path d="m6 6 12 12" />
+                </>
+              ) : (
+                <>
+                  <path d="M4 7h16" />
+                  <path d="M4 12h16" />
+                  <path d="M4 17h16" />
+                </>
+              )}
+            </svg>
           </button>
         </div>
       </div>
-
-      {/* Mobile drawer */}
-      {menuOpen && (
-        <nav
-          id="mobile-menu"
-          aria-label="Mobile navigation"
-          className="border-t border-border-token bg-surface px-4 py-4 md:hidden"
-        >
-          <div className="mx-auto flex max-w-6xl flex-col gap-2">
-            <Link
-              href="/#features"
-              onClick={() => setMenuOpen(false)}
-              className="flex min-h-[44px] items-center rounded-lg px-3 text-base font-medium text-ink transition-colors hover:bg-surface-secondary"
-            >
-              Features
-            </Link>
-            <Link
-              href="/#faq"
-              onClick={() => setMenuOpen(false)}
-              className="flex min-h-[44px] items-center rounded-lg px-3 text-base font-medium text-ink transition-colors hover:bg-surface-secondary"
-            >
-              FAQ
-            </Link>
-            <Link
-              href="/waitlist"
-              onClick={() => setMenuOpen(false)}
-              className="mt-2 flex min-h-[44px] items-center justify-center rounded-lg bg-action-btn px-5 text-base font-semibold text-white transition-colors hover:bg-action-btn-hover"
-            >
-              Join Waitlist
-            </Link>
-          </div>
-        </nav>
-      )}
     </header>
   );
 }
