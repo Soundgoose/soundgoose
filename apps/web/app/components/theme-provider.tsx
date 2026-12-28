@@ -12,12 +12,14 @@ type Theme = "light" | "dark";
 
 interface ThemeContextValue {
   theme: Theme;
+  setTheme: (next: Theme) => void;
   toggleTheme: () => void;
   mounted: boolean;
 }
 
 const ThemeContext = createContext<ThemeContextValue>({
   theme: "light",
+  setTheme: () => {},
   toggleTheme: () => {},
   mounted: false,
 });
@@ -27,6 +29,15 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
+    const isDevPreview =
+      process.env.NODE_ENV === "development" &&
+      (() => {
+        const preview = new URLSearchParams(window.location.search).get(
+          "sg-theme-preview",
+        );
+        return preview === "light" || preview === "dark";
+      })();
+
     const current = document.documentElement.getAttribute("data-theme");
     if (current === "dark" || current === "light") {
       setTheme(current);
@@ -39,6 +50,8 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
       setTheme(resolved);
     }
     setMounted(true);
+
+    if (isDevPreview) return;
 
     const media = window.matchMedia("(prefers-color-scheme: dark)");
     const handleChange = (e: MediaQueryListEvent) => {
@@ -57,8 +70,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     return () => media.removeEventListener("change", handleChange);
   }, []);
 
-  const toggleTheme = () => {
-    const next: Theme = theme === "dark" ? "light" : "dark";
+  const applyTheme = (next: Theme) => {
     setTheme(next);
     document.documentElement.setAttribute("data-theme", next);
     try {
@@ -68,8 +80,14 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     }
   };
 
+  const toggleTheme = () => {
+    applyTheme(theme === "dark" ? "light" : "dark");
+  };
+
   return (
-    <ThemeContext.Provider value={{ theme, toggleTheme, mounted }}>
+    <ThemeContext.Provider
+      value={{ theme, setTheme: applyTheme, toggleTheme, mounted }}
+    >
       {children}
     </ThemeContext.Provider>
   );

@@ -47,6 +47,15 @@ const jetbrainsMono = JetBrains_Mono({
 const themeInitScript = `
 (function() {
   try {
+    ${
+      process.env.NODE_ENV === "development"
+        ? `var preview = new URLSearchParams(window.location.search).get('sg-theme-preview');
+    if (preview === 'light' || preview === 'dark') {
+      document.documentElement.setAttribute('data-theme', preview);
+      return;
+    }`
+        : ""
+    }
     var stored = localStorage.getItem('sg-theme');
     var theme = stored === 'light' || stored === 'dark' ? stored : 'light';
     document.documentElement.setAttribute('data-theme', theme);
@@ -58,7 +67,7 @@ const themeInitScript = `
 
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
-  title: "SoundGoose | For independent artists",
+  title: "Soundgoose | For independent artists",
   description:
     "A home for independent artists to share their story, release their music and show how each song comes together.",
   icons: {
@@ -66,7 +75,7 @@ export const metadata: Metadata = {
     apple: "/logo.png",
   },
   openGraph: {
-    title: "SoundGoose | For independent artists",
+    title: "Soundgoose | For independent artists",
     description:
       "A home for independent artists to share their story, release their music and show how each song comes together.",
     type: "website",
@@ -75,13 +84,13 @@ export const metadata: Metadata = {
         url: "/logo.png",
         width: 1200,
         height: 630,
-        alt: "SoundGoose",
+        alt: "Soundgoose",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "SoundGoose | For independent artists",
+    title: "Soundgoose | For independent artists",
     description:
       "A home for independent artists to share their story, release their music and show how each song comes together.",
     images: ["/logo.png"],

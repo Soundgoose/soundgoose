@@ -1,19 +1,44 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BrandMark } from "./brand-logo";
+import { AnimatedThemeToggler } from "./animated-theme-toggler";
+import { InlineBrandMark } from "./brand-logo";
 import { useTheme } from "./theme-provider";
 
-const NAV_ITEMS = [
-  { id: "home", label: "Home", href: "/#home" },
-  { id: "epk", label: "EPK", href: "/#epk" },
-  { id: "distribution", label: "Distribution", href: "/#distribution" },
-  { id: "artist-feed", label: "Artist Feed", href: "/#artist-feed" },
-  { id: "about", label: "About", href: "/#about" },
-  { id: "resources", label: "Resources", href: "/#resources" },
-] as const;
+interface SubLink {
+  label: string;
+  href: string;
+}
+
+interface NavGroup {
+  id: "features" | "resources";
+  label: string;
+  items: SubLink[];
+}
+
+const FEATURES_GROUP: NavGroup = {
+  id: "features",
+  label: "Features",
+  items: [
+    { label: "EPK", href: "/epk" },
+    { label: "Artist Feed", href: "/artist-feed" },
+    { label: "Collaborations", href: "/collaborations" },
+    { label: "Distribute", href: "/distribute" },
+  ],
+};
+
+const RESOURCES_GROUP: NavGroup = {
+  id: "resources",
+  label: "Resources",
+  items: [
+    { label: "Blogs", href: "/blogs" },
+    { label: "Newsletter", href: "/newsletter" },
+  ],
+};
+
+const NAV_GROUPS: NavGroup[] = [FEATURES_GROUP, RESOURCES_GROUP];
 
 export function HeaderNav() {
   const pathname = usePathname();
@@ -21,76 +46,121 @@ export function HeaderNav() {
   const { theme, mounted } = useTheme();
   const [moved, setMoved] = useState(false);
   const [onDarkStage, setOnDarkStage] = useState(false);
-  const [activeId, setActiveId] = useState<string>("home");
+  const [showNavCta, setShowNavCta] = useState(!isHome);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [openDropdown, setOpenDropdown] = useState<"features" | "resources" | null>(null);
+  const [introAnimating, setIntroAnimating] = useState(true);
+  const navRef = useRef<HTMLElement | null>(null);
+  const closeTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
-    const onScroll = () => {
-      const y = window.scrollY;
-      setMoved(y > 28);
+    const timer = window.setTimeout(() => setIntroAnimating(false), 2600);
+    return () => window.clearTimeout(timer);
+  }, []);
 
-      if (isHome) {
-        const deal = document.getElementById("home");
-        if (deal) {
-          const rect = deal.getBoundingClientRect();
-          const scrollable = Math.max(1, deal.offsetHeight - window.innerHeight);
-          const progress = Math.min(1, Math.max(0, -rect.top / scrollable));
-          setOnDarkStage(progress > 0.06 && progress < 0.94);
-        } else {
-          setOnDarkStage(false);
-        }
+  useEffect(() => {
+    const deal = isHome ? document.getElementById("home") : null;
+    let rafId = 0;
+
+    const update = () => {
+      rafId = 0;
+      const y = window.scrollY;
+      const nextMoved = y > 28;
+      setMoved((prev) => (prev === nextMoved ? prev : nextMoved));
+
+      if (deal) {
+        const scrollable = Math.max(1, deal.offsetHeight - window.innerHeight);
+        const progress = Math.min(1, Math.max(0, y / scrollable));
+        const nextDark = progress > 0.06 && progress < 0.94;
+        setOnDarkStage((prev) => (prev === nextDark ? prev : nextDark));
+        const nextShowCta = y > 110;
+        setShowNavCta((prev) => (prev === nextShowCta ? prev : nextShowCta));
       } else {
-        setOnDarkStage(false);
+        setOnDarkStage((prev) => (prev ? false : prev));
+        setShowNavCta((prev) => (prev ? prev : true));
       }
     };
 
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
+    const schedule = () => {
+      if (!rafId) rafId = requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule, { passive: true });
     return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
+      if (rafId) cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
     };
   }, [isHome]);
 
+  // Close dropdown & mobile menu on route change
   useEffect(() => {
-    if (!isHome) {
-      setActiveId("");
-      return;
-    }
-
-    const sections = NAV_ITEMS.map((item) => document.getElementById(item.id)).filter(
-      (el): el is HTMLElement => el !== null,
-    );
-    if (sections.length === 0) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible[0]?.target.id) {
-          setActiveId(visible[0].target.id);
-        }
-      },
-      { rootMargin: "-25% 0px -50% 0px", threshold: [0.1, 0.4, 0.7] },
-    );
-
-    sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
-  }, [isHome]);
+    setMenuOpen(false);
+    setOpenDropdown(null);
+  }, [pathname]);
 
   useEffect(() => {
-    if (!menuOpen) return;
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setMenuOpen(false);
+      if (e.key === "Escape") {
+        setMenuOpen(false);
+        setOpenDropdown(null);
+      }
+    };
+    const onPointerDown = (e: PointerEvent) => {
+      if (navRef.current && !navRef.current.contains(e.target as Node)) {
+        setOpenDropdown(null);
+      }
     };
     window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [menuOpen]);
+    window.addEventListener("pointerdown", onPointerDown);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("pointerdown", onPointerDown);
+      if (closeTimerRef.current) window.clearTimeout(closeTimerRef.current);
+    };
+  }, []);
+
+  const clearCloseTimer = () => {
+    if (closeTimerRef.current) {
+      window.clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
+  };
+
+  const handleGroupEnter = (id: "features" | "resources") => {
+    if (typeof window !== "undefined" && window.innerWidth <= 940) return;
+    clearCloseTimer();
+    setOpenDropdown(id);
+  };
+
+  const handleGroupLeave = () => {
+    if (typeof window !== "undefined" && window.innerWidth <= 940) return;
+    clearCloseTimer();
+    closeTimerRef.current = window.setTimeout(() => {
+      setOpenDropdown(null);
+    }, 120);
+  };
+
+  const closeAll = () => {
+    setMenuOpen(false);
+    setOpenDropdown(null);
+  };
+
+  const handleHomeClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    closeAll();
+    if (isHome) {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
 
   const isLightHeader = !onDarkStage;
   const useLightLogo = onDarkStage || (mounted && theme === "dark");
+
+  const homeActive = pathname === "/";
+  const aboutActive = pathname === "/about" || pathname.startsWith("/about/");
 
   return (
     <header
@@ -98,40 +168,115 @@ export function HeaderNav() {
     >
       <div className="nav-row">
         <Link
-          href={isHome ? "#home" : "/"}
-          aria-label="SoundGoose home"
-          className="brand"
-          onClick={() => setMenuOpen(false)}
+          href="/"
+          aria-label="Soundgoose home"
+          className={`brand ${introAnimating ? "brand-intro" : ""}`}
+          onClick={handleHomeClick}
         >
-          <BrandMark
-            size={36}
-            forceVariant={useLightLogo ? "light" : "dark"}
-            priority
-          />
-          <span>SoundGoose</span>
+          <InlineBrandMark forceVariant={useLightLogo ? "light" : "dark"} />
+          <span>Soundgoose</span>
         </Link>
 
         <nav
+          ref={navRef}
           aria-label="Primary"
           className={`rail glass ${menuOpen ? "open" : ""}`}
         >
-          {NAV_ITEMS.map((item) => {
-            const isActive = isHome && activeId === item.id;
+          <Link
+            href="/"
+            aria-current={homeActive ? "page" : undefined}
+            onClick={handleHomeClick}
+          >
+            Home
+          </Link>
+
+          {NAV_GROUPS.map((group) => {
+            const isOpen = openDropdown === group.id;
+            const isGroupActive = group.items.some(
+              (item) =>
+                pathname === item.href ||
+                pathname.startsWith(`${item.href}/`),
+            );
+
             return (
-              <Link
-                key={item.id}
-                href={isHome ? `#${item.id}` : item.href}
-                aria-current={isActive ? "true" : undefined}
-                onClick={() => setMenuOpen(false)}
+              <div
+                key={group.id}
+                className={`rail-group ${isOpen ? "open" : ""}`}
+                onMouseEnter={() => handleGroupEnter(group.id)}
+                onMouseLeave={handleGroupLeave}
               >
-                {item.label}
-              </Link>
+                <button
+                  type="button"
+                  className="rail-trigger"
+                  aria-expanded={isOpen}
+                  aria-haspopup="menu"
+                  data-active={isGroupActive ? "true" : undefined}
+                  onClick={() =>
+                    setOpenDropdown((prev) =>
+                      prev === group.id ? null : group.id,
+                    )
+                  }
+                >
+                  <span>{group.label}</span>
+                  <svg
+                    className="rail-chevron"
+                    width="13"
+                    height="13"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="m6 9 6 6 6-6" />
+                  </svg>
+                </button>
+
+                <div
+                  className="rail-dropdown"
+                  role="menu"
+                  aria-label={`${group.label} menu`}
+                >
+                  {group.items.map((item) => {
+                    const isItemActive = pathname === item.href;
+                    return (
+                      <Link
+                        key={item.href}
+                        href={item.href}
+                        role="menuitem"
+                        aria-current={isItemActive ? "page" : undefined}
+                        className="rail-sublink"
+                        onClick={closeAll}
+                      >
+                        <span className="rail-sublink-title">{item.label}</span>
+                      </Link>
+                    );
+                  })}
+                </div>
+              </div>
             );
           })}
+
+          <Link
+            href="/about"
+            aria-current={aboutActive ? "page" : undefined}
+            onClick={closeAll}
+          >
+            About Us
+          </Link>
         </nav>
 
-        <div className="nav-tools">
-          <Link href="/waitlist" className="btn pearl">
+        <div className={`nav-tools ${showNavCta ? "has-cta" : "cta-hidden"}`}>
+          <AnimatedThemeToggler className="glass" />
+
+          <Link
+            href="/waitlist"
+            className="btn hero-cta-pop nav-cta"
+            tabIndex={showNavCta ? undefined : -1}
+            aria-hidden={!showNavCta || undefined}
+          >
             Join Waitlist
           </Link>
 

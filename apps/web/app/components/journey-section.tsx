@@ -267,7 +267,7 @@ export function JourneySection() {
                   className="ib-diagram"
                   viewBox="0 0 640 178"
                   role="img"
-                  aria-label="Artists bring their stories and music together in a SoundGoose press kit"
+                  aria-label="Artists bring their stories and music together in a Soundgoose press kit"
                 >
                   <defs>
                     <radialGradient id={`${rawUid}glow`} cx="320" cy="110" r="190" gradientUnits="userSpaceOnUse">
@@ -380,7 +380,7 @@ export function JourneySection() {
                       </circle>
                     ))}
 
-                  {/* Center SoundGoose hub */}
+                  {/* Center Soundgoose hub */}
                   <g transform="translate(262,88)">
                     <rect
                       x="-4"

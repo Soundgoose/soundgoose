@@ -100,7 +100,7 @@ export function WaitlistForm({ initialInterest }: WaitlistFormProps) {
         >
           {status === "already"
             ? "You are already on the list."
-            : "Welcome to SoundGoose."}
+            : "Welcome to Soundgoose."}
         </h2>
         <p style={{ color: "var(--secondary)", fontSize: "1.05rem", lineHeight: 1.55 }}>
           {status === "already"
@@ -278,7 +278,7 @@ export function WaitlistForm({ initialInterest }: WaitlistFormProps) {
           }}
         />
         <span>
-          I agree to receive early access updates from SoundGoose under the
+          I agree to receive early access updates from Soundgoose under the
           Privacy Policy.
         </span>
       </label>
@@ -299,7 +299,7 @@ export function WaitlistForm({ initialInterest }: WaitlistFormProps) {
         </p>
       )}
 
-      <button type="submit" disabled={submitting} className="btn vivid mt-1 w-full">
+      <button type="submit" disabled={submitting} className="btn hero-cta-pop mt-1 w-full">
         {submitting ? "Submitting..." : "Join the Waitlist"}
       </button>
     </form>

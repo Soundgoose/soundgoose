@@ -2,36 +2,35 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { InlineBrandMark } from "./brand-logo";
 import { useTheme } from "./theme-provider";
-
-const SECTIONS = [
-  { label: "Home", href: "/#home" },
-  { label: "The journey", href: "/#journey" },
-  { label: "Press kit", href: "/#epk" },
-  { label: "Distribution", href: "/#distribution" },
-  { label: "Artist Feed", href: "/#artist-feed" },
-  { label: "About", href: "/#about" },
-  { label: "Resources", href: "/#resources" },
-  { label: "FAQ", href: "/#faq" },
-] as const;
 
 const LINK_GROUPS = [
   {
     title: "For artists",
     links: [
-      { label: "Electronic Press Kit", href: "/#epk" },
-      { label: "Music Distribution", href: "/#distribution" },
-      { label: "Artist Feed", href: "/#artist-feed" },
-      { label: "Join the waitlist", href: "/waitlist" },
+      { label: "Electronic Press Kit", href: "/epk" },
+      { label: "Artist Feed", href: "/artist-feed" },
+      { label: "Collaborations", href: "/collaborations" },
+      { label: "Distribution", href: "/distribute" },
     ],
   },
   {
     title: "Connect",
     links: [
-      { label: "Blog", href: "https://soundgoose.com/blog" },
-      { label: "Newsletter", href: "https://soundgoose.com/newsletter" },
-      { label: "Instagram", href: "https://www.instagram.com/soundgoosemusic" },
-      { label: "X", href: "https://x.com/soundgoosemusic" },
+      { label: "Blogs", href: "/blogs" },
+      { label: "Newsletter", href: "/newsletter" },
+      { label: "About Us", href: "/about" },
+    ],
+  },
+  {
+    title: "Terms",
+    links: [
+      { label: "Terms of Use", href: "/terms-of-use" },
+      { label: "Privacy Policy", href: "/privacy-policy" },
+      { label: "Community Guidelines", href: "/community-guidelines" },
+      { label: "License Agreement", href: "/license-agreement" },
+      { label: "Publishing Agreement", href: "/publishing-agreement" },
     ],
   },
 ] as const;
@@ -43,7 +42,7 @@ const EYEBROW_PHRASES = [
 ];
 
 const BLURB_TEXT =
-  "Free early pro access for the first 100 artists on the SoundGoose waitlist.";
+  "Free early pro access for artists who sign up on the waitlist.";
 
 const clamp01 = (v: number) => (v > 0 ? (v > 1 ? 1 : v) : 0);
 const smoothRange = (a: number, b: number, t: number) => {
@@ -648,33 +647,15 @@ function HalftoneWordmark({
   );
 }
 
-function StampMark() {
-  return (
-    <svg viewBox="0 0 112 72" fill="none" aria-hidden="true">
-      <rect x="7" y="34" width="7.5" height="18" rx="3.75" fill="currentColor" />
-      <rect x="19" y="23" width="7.5" height="33" rx="3.75" fill="currentColor" />
-      <rect x="31" y="13" width="7.5" height="45" rx="3.75" fill="currentColor" />
-      <rect x="43" y="24" width="7.5" height="35" rx="3.75" fill="currentColor" />
-      <rect x="55" y="17" width="7.5" height="46" rx="3.75" fill="currentColor" />
-      <rect x="67" y="12" width="7.5" height="42" rx="3.75" fill="currentColor" />
-      <rect x="79" y="20" width="7.5" height="24" rx="3.75" fill="currentColor" />
-      <rect x="91" y="26" width="7.5" height="14" rx="3.75" fill="currentColor" />
-    </svg>
-  );
-}
-
 export function SiteFooter() {
   const footerRef = useRef<HTMLElement>(null);
-  const dialogRef = useRef<HTMLDialogElement>(null);
-  const { theme, toggleTheme, mounted } = useTheme();
+  const { theme, mounted } = useTheme();
   const [reduced, setReduced] = useState(false);
   const [visible, setVisible] = useState(false);
   const [seen, setSeen] = useState(false);
-  const [activeNav, setActiveNav] = useState(0);
   const [punches, setPunches] = useState(0);
   const [stampSpin, setStampSpin] = useState(0);
   const [pulse, setPulse] = useState(0);
-  const [legalDialog, setLegalDialog] = useState<"privacy" | "terms" | null>(null);
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -699,16 +680,6 @@ export function SiteFooter() {
     return () => io.disconnect();
   }, []);
 
-  useEffect(() => {
-    const el = dialogRef.current;
-    if (!el) return;
-    if (legalDialog) {
-      if (!el.open) el.showModal();
-    } else if (el.open) {
-      el.close();
-    }
-  }, [legalDialog]);
-
   const isDark = mounted && theme === "dark";
   const cssVars = {
     ["--tsf-bg" as string]: isDark ? "#0d1c2c" : "#eee8da",
@@ -727,39 +698,30 @@ export function SiteFooter() {
       className="tsf w-full"
       style={cssVars}
       data-seen={seen || reduced ? "1" : "0"}
-      aria-label="SoundGoose"
+      aria-label="Soundgoose"
     >
-      <div className="tsf-grid">
-        {[2, 3, 4, 5, 6, 7].map((col) => (
+      <div className="tsf-grid relative">
+        <button
+          type="button"
+          className="tsf-top"
+          onClick={() => window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" })}
+          aria-label="Back to top"
+          title="Back to top"
+        >
+          <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+            <path
+              fillRule="evenodd"
+              fill="currentColor"
+              d="M24 1.5 46.5 24 24 46.5 1.5 24Z M19.5 15.5 32 24 19.5 32.5Z"
+            />
+          </svg>
+        </button>
+        {[2, 5, 6, 7].map((col) => (
           <span key={`v${col}`} className="tsf-vl" style={{ gridColumn: col }} aria-hidden="true" />
         ))}
         {[2, 3, 4, 5, 6].map((row) => (
           <span key={`h${row}`} className="tsf-hl" style={{ gridRow: row }} aria-hidden="true" />
         ))}
-
-        {/* Section nav */}
-        <nav className="tsf-nav" aria-label="Sections">
-          <ol>
-            {SECTIONS.map((sec, idx) => (
-              <li key={sec.label}>
-                <Link
-                  href={sec.href}
-                  className="tsf-nav-item"
-                  aria-current={activeNav === idx ? "true" : undefined}
-                  onClick={() => setActiveNav(idx)}
-                >
-                  <span>{String(idx + 1).padStart(2, "0")}</span>
-                  <span>{sec.label}</span>
-                </Link>
-              </li>
-            ))}
-          </ol>
-          <span
-            className="tsf-nav-bar"
-            style={{ ["--i" as string]: activeNav }}
-            aria-hidden="true"
-          />
-        </nav>
 
         {/* Center hero CTA */}
         <div className="tsf-hero">
@@ -834,13 +796,13 @@ export function SiteFooter() {
               setStampSpin((s) => s + 1);
               setPulse((p) => p + 1);
             }}
-            aria-label={`Punch the SoundGoose ticket (${formatCount(punches)} punches)`}
+            aria-label={`Punch the Soundgoose ticket (${formatCount(punches)} punches)`}
           >
             <span
               className="goose-stamp"
               style={{ transform: `rotate(${stampSpin * 360}deg)` }}
             >
-              <StampMark />
+              <InlineBrandMark forceVariant="light" gooseFill="#7ED4F7" />
             </span>
             <span className="tsf-stub-tip" aria-hidden="true">
               Punch
@@ -861,80 +823,22 @@ export function SiteFooter() {
             </div>
             <span className="tsf-gutcell" aria-hidden="true" />
             <ScrambleBlurb text={BLURB_TEXT} reduced={reduced} visible={visible} />
-            <p className="sr-only">SoundGoose</p>
-            <HalftoneWordmark word="SoundGoose" color="#f3eee2" reduced={reduced} visible={visible} />
+            <p className="sr-only">Soundgoose</p>
+            <HalftoneWordmark word="Soundgoose" color="#f3eee2" reduced={reduced} visible={visible} />
           </div>
         </div>
 
         {/* Bottom bar */}
         <div className="tsf-foot">
-          <span className="tsf-copy">© 2026 SoundGoose</span>
           <span className="tsf-foot-l" aria-hidden="true">
             <span className="tsf-dots" />
           </span>
-          <div className="tsf-foot-r">
-            <button type="button" onClick={() => setLegalDialog("privacy")}>
-              Privacy Policy
-            </button>
-            <button type="button" onClick={() => setLegalDialog("terms")}>
-              Terms &amp; Conditions
-            </button>
-            <button type="button" onClick={toggleTheme}>
-              {isDark ? "Light theme" : "Dark theme"}
-            </button>
-            <span className="tsf-dots" aria-hidden="true" />
-          </div>
-          <button
-            type="button"
-            className="tsf-top"
-            onClick={() => window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" })}
-            aria-label="Back to top"
-          >
-            <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
-              <path
-                fillRule="evenodd"
-                fill="currentColor"
-                d="M24 1.5 46.5 24 24 46.5 1.5 24Z M19.5 15.5 32 24 19.5 32.5Z"
-              />
-            </svg>
-          </button>
+          <span className="tsf-copy">© 2026 Soundgoose</span>
+          <span className="tsf-foot-r" aria-hidden="true">
+            <span className="tsf-dots" />
+          </span>
         </div>
       </div>
-
-      <dialog
-        ref={dialogRef}
-        className="modal"
-        onCancel={() => setLegalDialog(null)}
-        onClick={(e) => {
-          if (e.target === dialogRef.current) setLegalDialog(null);
-        }}
-      >
-        <div className="surface relative">
-          <button
-            type="button"
-            className="glass close"
-            onClick={() => setLegalDialog(null)}
-            aria-label="Close dialog"
-          >
-            ×
-          </button>
-          <h2>{legalDialog === "privacy" ? "Privacy Policy" : "Terms & Conditions"}</h2>
-          {legalDialog === "privacy" ? (
-            <p>
-              SoundGoose is currently in pre-launch. When you join the waitlist,
-              we collect only the details you choose to submit so we can let you
-              know when early access opens. Full policies will be published on
-              soundgoose.com before launch.
-            </p>
-          ) : (
-            <p>
-              SoundGoose is currently in pre-launch development. Feature previews
-              and descriptions on this site may evolve before launch. Full terms
-              and conditions will be published on soundgoose.com before launch.
-            </p>
-          )}
-        </div>
-      </dialog>
     </footer>
   );
 }

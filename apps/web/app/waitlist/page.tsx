@@ -3,9 +3,9 @@ import Link from "next/link";
 import { WaitlistForm } from "./waitlist-form";
 
 export const metadata: Metadata = {
-  title: "Join the Waitlist | SoundGoose",
+  title: "Join the Waitlist | Soundgoose",
   description:
-    "Join the SoundGoose waitlist for early access. The first 100 artists get free early pro access.",
+    "Join the Soundgoose waitlist for early access. The first 100 artists get free early pro access.",
 };
 
 interface WaitlistPageProps {
@@ -61,7 +61,7 @@ export default async function WaitlistPage({ searchParams }: WaitlistPageProps) 
           >
             {interest
               ? `Join the waitlist for ${interest}. The first 100 artists get free early pro access.`
-              : "SoundGoose is being built for independent artists. The first 100 artists get free early pro access."}
+              : "Soundgoose is being built for independent artists. The first 100 artists get free early pro access."}
           </p>
 
           <div

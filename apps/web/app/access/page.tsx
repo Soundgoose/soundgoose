@@ -11,8 +11,8 @@ import {
 } from "../lib/gateway";
 
 export const metadata: Metadata = {
-  title: "Team Access | SoundGoose",
-  description: "Enter the passcode to continue to SoundGoose.",
+  title: "Team Access | Soundgoose",
+  description: "Enter the passcode to continue to Soundgoose.",
   robots: {
     index: false,
     follow: false,

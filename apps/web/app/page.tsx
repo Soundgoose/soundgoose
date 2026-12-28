@@ -10,10 +10,10 @@ export default function HomePage() {
       <HeroDeal />
       <JourneySection />
 
-      {/* About SoundGoose */}
+      {/* About Soundgoose */}
       <section id="about" className="wrap story">
         <div>
-          <span className="kicker">About SoundGoose</span>
+          <span className="kicker">About Soundgoose</span>
           <h2>
             An artist is <span>more</span> than their latest release.
           </h2>
@@ -27,7 +27,7 @@ export default function HomePage() {
             an artist.
           </p>
           <p>
-            We are building SoundGoose around that whole journey, giving you a
+            We are building Soundgoose around that whole journey, giving you a
             place to show up, put your music out there and share what you make.
           </p>
           <details>

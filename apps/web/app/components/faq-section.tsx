@@ -4,11 +4,11 @@ import { useState } from "react";
 
 const FAQ_ITEMS = [
   {
-    q: "What is SoundGoose?",
-    a: "SoundGoose is a platform we are building for independent music artists, bringing together an Electronic Press Kit (EPK), music distribution and Artist Feed.",
+    q: "What is Soundgoose?",
+    a: "Soundgoose is a platform we are building for independent music artists, bringing together an Electronic Press Kit (EPK), music distribution and Artist Feed.",
   },
   {
-    q: "Who is SoundGoose being built for?",
+    q: "Who is Soundgoose being built for?",
     a: "Independent singers, songwriters, musicians, producers and creators who want a dedicated home for their identity, their releases and the work behind their songs.",
   },
   {
@@ -20,7 +20,7 @@ const FAQ_ITEMS = [
     a: "Music distribution is how finished tracks move from the studio towards release. We are working on a distribution experience built with independent artists and release prep in mind.",
   },
   {
-    q: "What is the SoundGoose Artist Feed?",
+    q: "What is the Soundgoose Artist Feed?",
     a: "Artist Feed is our working name for a music-first social space focused on your creative process, separate from your finished release discography.",
   },
   {
@@ -28,7 +28,7 @@ const FAQ_ITEMS = [
     a: "Yes, that is the whole point of Artist Feed. It is being built for demos, unreleased ideas, verses, short singing or performance videos, production clips and rough experiments.",
   },
   {
-    q: "Is SoundGoose available yet?",
+    q: "Is Soundgoose available yet?",
     a: "Not yet. We are still building the MVP and it is not open to the public. Right now you can read about what is coming and join the waitlist.",
   },
   {
@@ -36,7 +36,7 @@ const FAQ_ITEMS = [
     a: 'Select "Join the Waitlist" and add your details. The first 100 artists get free early pro access.',
   },
   {
-    q: "When will SoundGoose launch?",
+    q: "When will Soundgoose launch?",
     a: "We have not set a public launch date yet. Join the waitlist and we will let you know as soon as early access opens.",
   },
 ] as const;

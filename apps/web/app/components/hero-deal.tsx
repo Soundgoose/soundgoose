@@ -14,32 +14,34 @@ interface CardItem {
   description: string;
   href: string;
   icon: "badge" | "disc" | "wave" | "orbit";
+  badge?: string;
 }
 
 const CARDS: CardItem[] = [
   {
     label: "Electronic Press Kit",
     description: "Your story, identity and selected music in one place.",
-    href: "#epk",
+    href: "/epk",
     icon: "badge",
-  },
-  {
-    label: "Distribution",
-    description: "Prepare to take your music from the studio to release.",
-    href: "#distribution",
-    icon: "disc",
   },
   {
     label: "Artist Feed",
     description: "Share rough demos, verses and the work behind your songs.",
-    href: "#artist-feed",
+    href: "/artist-feed",
     icon: "wave",
   },
   {
-    label: "Our Vision",
-    description: "A home for independent artists, from the first idea to the world.",
-    href: "#about",
+    label: "Collaborations",
+    description: "Find artists, producers and songwriters to build with.",
+    href: "/collaborations",
     icon: "orbit",
+  },
+  {
+    label: "Distribution",
+    description: "Prepare to take your music from the studio to release.",
+    href: "/distribute",
+    icon: "disc",
+    badge: "Coming Soon",
   },
 ];
 
@@ -81,8 +83,11 @@ function CardIcon({ icon }: { icon: CardItem["icon"] }) {
 function CardFaceContent({ card }: { card: CardItem }) {
   return (
     <div className="deal-face">
-      <div>
-        <span>{card.label}</span>
+      <div className="deal-face-head">
+        <span className="deal-face-title">
+          <span>{card.label}</span>
+          {card.badge && <span className="deal-chip">{card.badge}</span>}
+        </span>
         <CardIcon icon={card.icon} />
       </div>
       <p>{card.description}</p>
@@ -228,12 +233,22 @@ export function HeroDeal() {
     let progress = -1;
     let width = 0;
     let height = 0;
+    let sectionTop = 0;
+    let sectionScrollable = 1;
     let cardSize = { w: 0, h: 0 };
     let targets: Array<{ x: number; y: number }> = [];
     let panMax = 0;
     let sides: number[] = [];
     let bounds = { x: 0, y: 0, w: 0, h: 0 };
-    const glow = { x: 0, y: 0, tx: 0, ty: 0 };
+    const glow = { x: 0, y: 0, tx: 0, ty: 0, lastGx: "", lastGy: "" };
+    const cardState = cardEls.map(() => ({
+      vis: "",
+      pe: "",
+      stripDisp: "",
+      flatVis: "",
+    }));
+    let lastPStr = "";
+    let lastFormStr = "";
     let dirty = true;
     let running = false;
     let inView = true;
@@ -276,10 +291,17 @@ export function HeroDeal() {
       });
       stage.style.perspective = `${Math.max(900, width * 1.1)}px`;
       section.style.height = `calc(${length} * 100svh + ${Math.round(panMax * 1.6)}px)`;
+      const rect = section.getBoundingClientRect();
+      sectionTop = rect.top + window.scrollY;
+      sectionScrollable = Math.max(1, rect.height - height);
     };
 
     const paint = () => {
-      stage.style.setProperty("--p", progress.toFixed(4));
+      const pStr = progress.toFixed(4);
+      if (pStr !== lastPStr) {
+        lastPStr = pStr;
+        stage.style.setProperty("--p", pStr);
+      }
       const start = 0.04;
       const dur = count > 1 ? (0.8 - start) / (1 + (count - 1) * 0.32) : 0.76;
       const stagger = dur * 0.32;
@@ -309,18 +331,35 @@ export function HeroDeal() {
         const rz = -side * 58 * Math.pow(k, 1.2);
 
         el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, ${z.toFixed(1)}px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) rotateZ(${rz.toFixed(2)}deg)`;
-        el.style.visibility = u <= 0 ? "hidden" : "visible";
+        const st = cardState[idx]!;
+        const nextVis = u <= 0 ? "hidden" : "visible";
+        if (st.vis !== nextVis) {
+          st.vis = nextVis;
+          el.style.visibility = nextVis;
+        }
 
         const curlAmt = curl * Math.pow(1 - u, 1.2);
         const openAngle = curlAmt / HALF_STRIPS;
         const closedAngle = (curlAmt * 0.08) / HALF_STRIPS;
         const flatReady = curlAmt < 0.25;
 
-        el.style.pointerEvents = flatReady ? "auto" : "none";
+        const nextPe = flatReady ? "auto" : "none";
+        if (st.pe !== nextPe) {
+          st.pe = nextPe;
+          el.style.pointerEvents = nextPe;
+        }
         const stripsEl = el.children[0] as HTMLElement;
         const flatEl = el.children[1] as HTMLElement;
-        stripsEl.style.display = flatReady || u <= 0 ? "none" : "";
-        flatEl.style.visibility = flatReady ? "" : "hidden";
+        const nextStripDisp = flatReady || u <= 0 ? "none" : "";
+        if (st.stripDisp !== nextStripDisp) {
+          st.stripDisp = nextStripDisp;
+          stripsEl.style.display = nextStripDisp;
+        }
+        const nextFlatVis = flatReady ? "" : "hidden";
+        if (st.flatVis !== nextFlatVis) {
+          st.flatVis = nextFlatVis;
+          flatEl.style.visibility = nextFlatVis;
+        }
 
         el.style.setProperty("--r", (side < 0 ? openAngle : closedAngle).toFixed(3));
         el.style.setProperty("--l", (side < 0 ? closedAngle : openAngle).toFixed(3));
@@ -334,7 +373,11 @@ export function HeroDeal() {
         form += smoothstep(clamp01((u - 0.6) / 0.4)) / count;
       });
 
-      stage.style.setProperty("--form", form.toFixed(3));
+      const formStr = form.toFixed(3);
+      if (formStr !== lastFormStr) {
+        lastFormStr = formStr;
+        stage.style.setProperty("--form", formStr);
+      }
       const started = progress > 0.105;
       if (stage.dataset.started !== String(started)) {
         stage.dataset.started = String(started);
@@ -346,8 +389,7 @@ export function HeroDeal() {
       const dt = Math.min(0.05, (now - lastTime) / 1000);
       lastTime = now;
 
-      const rect = section.getBoundingClientRect();
-      const targetP = clamp01(-rect.top / Math.max(1, rect.height - height));
+      const targetP = clamp01((window.scrollY - sectionTop) / sectionScrollable);
       if (dirty || Math.abs(progress - targetP) > 1e-4) {
         progress = progress < 0 ? targetP : progress + (targetP - progress) * (1 - Math.exp(-dt * 7));
         paint();
@@ -358,8 +400,16 @@ export function HeroDeal() {
       glow.x += (glow.tx - glow.x) * easeGlow;
       glow.y += (glow.ty - glow.y) * easeGlow;
       if (lightEl) {
-        lightEl.style.setProperty("--gx", `${(width / 2 + glow.x).toFixed(1)}px`);
-        lightEl.style.setProperty("--gy", `${(height / 2 + glow.y).toFixed(1)}px`);
+        const gx = `${(width / 2 + glow.x).toFixed(1)}px`;
+        const gy = `${(height / 2 + glow.y).toFixed(1)}px`;
+        if (gx !== glow.lastGx) {
+          glow.lastGx = gx;
+          lightEl.style.setProperty("--gx", gx);
+        }
+        if (gy !== glow.lastGy) {
+          glow.lastGy = gy;
+          lightEl.style.setProperty("--gy", gy);
+        }
       }
 
       const keepGoing =
@@ -462,18 +512,21 @@ export function HeroDeal() {
               music and show how each song comes together.
             </p>
             <div className="actions rise">
-              <Link href="/waitlist" className="btn vivid">
+              <Link href="/waitlist" className="btn hero-cta-pop hero-cta-fly">
                 Join the Waitlist
               </Link>
-              <button
-                type="button"
-                onClick={scrollToJourney}
-                className="btn glass"
+              <a
+                href="#journey"
+                onClick={(e) => {
+                  e.preventDefault();
+                  scrollToJourney();
+                }}
+                className="hero-explore-link"
               >
                 <span>Explore the Vision</span>
                 <svg
-                  width="17"
-                  height="17"
+                  width="16"
+                  height="16"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
@@ -484,7 +537,7 @@ export function HeroDeal() {
                 >
                   <path d="m6 9 6 6 6-6" />
                 </svg>
-              </button>
+              </a>
             </div>
           </div>
 

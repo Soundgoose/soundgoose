@@ -11,7 +11,11 @@ interface AppShellProps {
 
 export function AppShell({ header, footer, children }: AppShellProps) {
   const pathname = usePathname();
-  const isStandalone = pathname === "/access" || pathname.startsWith("/access/");
+  const isStandalone =
+    pathname === "/access" ||
+    pathname.startsWith("/access/") ||
+    pathname === "/compare" ||
+    pathname.startsWith("/compare/");
 
   if (isStandalone) {
     return <div className="flex-1">{children}</div>;
