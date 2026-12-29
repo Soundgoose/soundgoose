@@ -10,7 +10,7 @@ const PORTRAITS = [
     glasses: false,
     skin: "#d6d0c9",
     hairC: "#8d7f6c",
-    shirt: "#7b7b7b",
+    shirt: "#64748b",
     bg: "#e6e3df",
   },
   {
@@ -19,8 +19,8 @@ const PORTRAITS = [
     glasses: true,
     skin: "#a7a19a",
     hairC: "#3d3c3a",
-    shirt: "#1f1f1f",
-    bg: "#cfcfcf",
+    shirt: "#1f2937",
+    bg: "#d7d5d0",
   },
   {
     hair: "bun",
@@ -28,7 +28,7 @@ const PORTRAITS = [
     glasses: true,
     skin: "#9a8f84",
     hairC: "#1e1d1c",
-    shirt: "#5a5a5a",
+    shirt: "#475569",
     bg: "#dedbd6",
   },
   {
@@ -37,7 +37,7 @@ const PORTRAITS = [
     glasses: false,
     skin: "#7f746a",
     hairC: "#1a1918",
-    shirt: "#8a8a8a",
+    shirt: "#52525b",
     bg: "#d3d0cb",
   },
   {
@@ -46,112 +46,239 @@ const PORTRAITS = [
     glasses: true,
     skin: "#c7c0b8",
     hairC: "#5b5650",
-    shirt: "#2c2c2c",
+    shirt: "#334155",
     bg: "#e1ded9",
   },
 ] as const;
 
 const AVATAR_NODES = [
-  { x: 58, y: 38, name: "Songwriter" },
-  { x: 104, y: 22, name: "Singer" },
-  { x: 150, y: 40, name: "Guitarist" },
-  { x: 46, y: 92, name: "Producer" },
-  { x: 146, y: 114, name: "Drummer" },
+  { x: 102, y: 34, name: "Songwriter" },
+  { x: 56, y: 66, name: "Vocalist" },
+  { x: 112, y: 95, name: "Producer" },
+  { x: 60, y: 128, name: "Guitarist" },
+  { x: 108, y: 158, name: "Drummer" },
 ] as const;
 
-const DIST_TOOLS = ["Track", "Artwork", "Release date", "Master"] as const;
-const DIST_NODES = [
-  { x: 66, y: 34 },
-  { x: 66, y: 116 },
-  { x: 234, y: 34 },
-  { x: 234, y: 116 },
+const EPK_SHEETS = [
+  {
+    artist: "ANAGH",
+    meta: "INDIE FOLK · EPK",
+    city: "Portland, OR",
+    tracks: [
+      { name: "Paper Lanterns", time: "03:18" },
+      { name: "Low Tide Demo", time: "02:47" },
+    ],
+  },
+  {
+    artist: "Jerry",
+    meta: "NEO-SOUL · EPK",
+    city: "Chicago, IL",
+    tracks: [
+      { name: "Midnight Tape", time: "03:42" },
+      { name: "Hold On Tight", time: "04:05" },
+    ],
+  },
+  {
+    artist: "Vollmun",
+    meta: "ALT POP · EPK",
+    city: "London, UK",
+    tracks: [
+      { name: "Static Skies", time: "02:54" },
+      { name: "Glass Harbour", time: "03:31" },
+    ],
+  },
 ] as const;
 
-const FEED_VALUES = [
-  22, 37, 25, 52, 34, 43, 33, 56, 46, 32, 58, 39, 28, 45, 31, 21,
-];
-const FORECAST_FROM = 10;
+const DISTRIBUTORS = [
+  { id: "spotify", label: "Spotify", x: 50, y: 26, side: "left" },
+  { id: "apple", label: "Apple Music", x: 50, y: 74, side: "left" },
+  { id: "youtube", label: "YouTube", x: 50, y: 122, side: "left" },
+  { id: "amazon", label: "Amazon", x: 250, y: 26, side: "right" },
+  { id: "tidal", label: "Tidal", x: 250, y: 74, side: "right" },
+  { id: "deezer", label: "Deezer", x: 250, y: 122, side: "right" },
+] as const;
 
-function GooseGlyph({ size = 16 }: { size?: number }) {
+const COLLAB_DEMOS = [
+  {
+    artist: "ANAGH",
+    initials: "AN",
+    title: "Paper Lanterns (v2)",
+    stage: "Demo",
+    duration: "1:42",
+    progress: 0.58,
+    bars: [6, 10, 14, 9, 16, 12, 8, 15, 11, 7, 13, 10, 15, 9, 12, 6, 9, 13],
+  },
+  {
+    artist: "Jerry",
+    initials: "JR",
+    title: "Bridge vocal idea",
+    stage: "Voice memo",
+    duration: "0:58",
+    progress: 0.34,
+    bars: [5, 8, 12, 15, 10, 7, 11, 14, 9, 12, 6, 8, 13, 11, 7, 9, 5, 8],
+  },
+  {
+    artist: "Vollmun",
+    initials: "VM",
+    title: "Rooftop guitar take",
+    stage: "Rough mix",
+    duration: "2:15",
+    progress: 0.45,
+    bars: [8, 13, 10, 15, 12, 16, 9, 11, 14, 8, 12, 15, 10, 7, 13, 11, 8, 6],
+  },
+] as const;
+
+const FEED_POSTS = [
+  {
+    id: "anagh-post",
+    author: "ANAGH",
+    initials: "AN",
+    handle: "@anagh",
+    time: "2m",
+    text: "Just bounced a new verse on Paper Lanterns — kept the room mic raw on the chorus. Leave the tape hiss in?",
+    replies: 4,
+    likes: 18,
+    reposts: 3,
+    reply: {
+      author: "Jerry",
+      initials: "JR",
+      handle: "@jerry",
+      time: "1m",
+      text: "Keep it. That warmth makes the chorus hit way harder than an overly clean take.",
+      likes: 9,
+    },
+  },
+  {
+    id: "vollmun-post",
+    author: "Vollmun",
+    initials: "VM",
+    handle: "@vollmun",
+    time: "14m",
+    text: "Tracking guitar straight through a cassette deck tonight. Anyone else ditching plugins for first demos?",
+    replies: 7,
+    likes: 24,
+    reposts: 5,
+    reply: null,
+  },
+] as const;
+
+/**
+ * Exact Soundgoose logomark geometry matching BrandLogo / InlineBrandMark.
+ */
+function SoundgooseMarkSvg({
+  x,
+  y,
+  width,
+  height,
+}: {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+}) {
   return (
     <svg
-      width={size}
-      height={size}
-      viewBox="0 0 112 72"
-      fill="none"
+      x={x}
+      y={y}
+      width={width}
+      height={height}
+      viewBox="60 112 392 300"
       aria-hidden="true"
     >
-      <rect
-        x="7"
-        y="34"
-        width="7.5"
-        height="18"
-        rx="3.75"
-        fill="currentColor"
-      />
-      <rect
-        x="19"
-        y="23"
-        width="7.5"
-        height="33"
-        rx="3.75"
-        fill="currentColor"
-      />
-      <rect
-        x="31"
-        y="13"
-        width="7.5"
-        height="45"
-        rx="3.75"
-        fill="currentColor"
-      />
-      <rect
-        x="43"
-        y="24"
-        width="7.5"
-        height="35"
-        rx="3.75"
-        fill="currentColor"
-      />
-      <rect
-        x="55"
-        y="17"
-        width="7.5"
-        height="46"
-        rx="3.75"
-        fill="currentColor"
-      />
-      <rect
-        x="67"
-        y="12"
-        width="7.5"
-        height="42"
-        rx="3.75"
-        fill="currentColor"
-      />
-      <rect
-        x="79"
-        y="20"
-        width="7.5"
-        height="24"
-        rx="3.75"
-        fill="currentColor"
-      />
-      <rect
-        x="91"
-        y="26"
-        width="7.5"
-        height="14"
-        rx="3.75"
-        fill="currentColor"
-      />
+      <g>
+        <g transform="translate(94, 288.5)">
+          <rect
+            fill="var(--ib-soft)"
+            x="-18"
+            y="-33.5"
+            width="36"
+            height="67"
+            rx="18"
+          />
+        </g>
+        <g transform="translate(142, 288.5)">
+          <rect
+            fill="var(--ib-soft)"
+            x="-17"
+            y="-60.5"
+            width="34"
+            height="121"
+            rx="17"
+          />
+        </g>
+        <g transform="translate(192, 289.5)">
+          <rect
+            fill="var(--ib-soft)"
+            x="-18"
+            y="-94.5"
+            width="36"
+            height="189"
+            rx="18"
+          />
+        </g>
+        <g transform="translate(240, 293.5)">
+          <rect
+            fill="var(--ib-soft)"
+            x="-17"
+            y="-76.5"
+            width="34"
+            height="153"
+            rx="17"
+          />
+        </g>
+        <g transform="translate(289, 292)">
+          <rect
+            fill="var(--ib-soft)"
+            x="-17"
+            y="-53"
+            width="34"
+            height="106"
+            rx="17"
+          />
+        </g>
+        <g transform="translate(336.5, 319.5)">
+          <path
+            fill="#008FC8"
+            d="M -17.5 -157.5
+              C -17.5 -177.5 -4.5 -192.5 15.5 -192.5
+              C 29.5 -192.5 39.5 -185.5 45.5 -175.5
+              C 49.5 -170 57.5 -167 63.5 -161.5
+              C 64 -159.5 63.5 -158.5 60.5 -158.5
+              L 28.5 -158.5
+              C 21.5 -158.5 17.5 -153.5 17.5 -143.5
+              L 17.5 19
+              A 17.5 17.5 0 0 1 -17.5 19
+              Z"
+          />
+        </g>
+        <g transform="translate(385, 290)">
+          <rect
+            fill="var(--ib-soft)"
+            x="-17"
+            y="-46"
+            width="34"
+            height="92"
+            rx="17"
+          />
+        </g>
+        <g transform="translate(426, 288.5)">
+          <rect
+            fill="var(--ib-soft)"
+            x="-11"
+            y="-24.5"
+            width="22"
+            height="49"
+            rx="11"
+          />
+        </g>
+      </g>
     </svg>
   );
 }
 
 function Portrait({
   index,
-  size = 22,
+  size = 24,
   uid,
 }: {
   index: number;
@@ -165,7 +292,7 @@ function Portrait({
       <defs>
         <linearGradient id={gradId} x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor={o.bg} />
-          <stop offset="1" stopColor="#9d9a96" />
+          <stop offset="1" stopColor="#b4b0aa" />
         </linearGradient>
       </defs>
       <rect width="64" height="64" fill={`url(#${gradId})`} />
@@ -243,121 +370,160 @@ function Portrait({
   );
 }
 
-function ToolIcon({ index }: { index: number }) {
-  if (index === 0) {
+function DistributorIcon({ id }: { id: (typeof DISTRIBUTORS)[number]["id"] }) {
+  if (id === "spotify") {
     return (
       <svg
-        x="-8"
-        y="-8"
-        width="16"
-        height="16"
+        x="-7"
+        y="-7"
+        width="14"
+        height="14"
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
-        strokeWidth="1.6"
+        strokeWidth="2"
+        strokeLinecap="round"
         aria-hidden="true"
       >
-        <path d="M9 18V5l12-2v13" />
-        <circle cx="6" cy="18" r="3" />
-        <circle cx="18" cy="16" r="3" />
+        <path d="M6.5 9.5c3.8-1 7.8-.7 11 1.1" />
+        <path d="M7.5 13c3-.8 6.2-.5 8.8.9" />
+        <path d="M8.5 16.4c2.3-.5 4.7-.3 6.7.7" />
       </svg>
     );
   }
-  if (index === 1) {
+  if (id === "apple") {
     return (
       <svg
-        x="-8"
-        y="-8"
-        width="16"
-        height="16"
+        x="-6.5"
+        y="-6.5"
+        width="13"
+        height="13"
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
-        strokeWidth="1.6"
+        strokeWidth="1.9"
+        strokeLinecap="round"
+        strokeLinejoin="round"
         aria-hidden="true"
       >
-        <rect x="3" y="3" width="18" height="18" rx="3" />
-        <circle cx="9" cy="9" r="2" />
-        <path d="m21 15-5-5L5 21" />
+        <path d="M9 18V6l11-2v12" />
+        <circle cx="6.5" cy="18" r="2.5" />
+        <circle cx="17.5" cy="16" r="2.5" />
       </svg>
     );
   }
-  if (index === 2) {
+  if (id === "youtube") {
     return (
       <svg
-        x="-8"
-        y="-8"
-        width="16"
-        height="16"
+        x="-6.5"
+        y="-6.5"
+        width="13"
+        height="13"
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
-        strokeWidth="1.6"
+        strokeWidth="1.9"
+        strokeLinejoin="round"
         aria-hidden="true"
       >
-        <rect x="3" y="4" width="18" height="18" rx="2" />
-        <path d="M16 2v4M8 2v4M3 10h18" />
+        <rect x="2.5" y="5" width="19" height="14" rx="4" />
+        <path d="m10 9 5.5 3L10 15V9Z" fill="currentColor" stroke="none" />
+      </svg>
+    );
+  }
+  if (id === "amazon") {
+    return (
+      <svg
+        x="-6.5"
+        y="-6.5"
+        width="13"
+        height="13"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.9"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M4.5 14c4.2 3.8 10.6 3.9 15 .2" />
+        <path d="m16.5 13.5 3.3.5-.7 3.2" />
+        <path d="M9 7.5a3 3 0 0 1 6 0v3.5" />
+      </svg>
+    );
+  }
+  if (id === "tidal") {
+    return (
+      <svg
+        x="-6.5"
+        y="-6.5"
+        width="13"
+        height="13"
+        viewBox="0 0 24 24"
+        fill="currentColor"
+        aria-hidden="true"
+      >
+        <rect
+          x="4.5"
+          y="7"
+          width="3.6"
+          height="3.6"
+          transform="rotate(45 6.3 8.8)"
+        />
+        <rect
+          x="10.2"
+          y="7"
+          width="3.6"
+          height="3.6"
+          transform="rotate(45 12 8.8)"
+        />
+        <rect
+          x="15.9"
+          y="7"
+          width="3.6"
+          height="3.6"
+          transform="rotate(45 17.7 8.8)"
+        />
+        <rect
+          x="10.2"
+          y="12.7"
+          width="3.6"
+          height="3.6"
+          transform="rotate(45 12 14.5)"
+        />
       </svg>
     );
   }
   return (
     <svg
-      x="-8"
-      y="-8"
-      width="16"
-      height="16"
+      x="-6.5"
+      y="-6.5"
+      width="13"
+      height="13"
       viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.6"
+      fill="currentColor"
       aria-hidden="true"
     >
-      <circle cx="12" cy="12" r="9" />
-      <circle cx="12" cy="12" r="2.5" />
+      <rect x="4" y="13" width="3" height="6" rx="1" />
+      <rect x="8.5" y="9" width="3" height="10" rx="1" />
+      <rect x="13" y="11" width="3" height="8" rx="1" />
+      <rect x="17.5" y="6" width="3" height="13" rx="1" />
     </svg>
   );
 }
 
-function buildChartPath(
-  values: number[],
-  width: number,
-  height: number,
-  pad: number,
-) {
-  const min = Math.min(...values);
-  const max = Math.max(...values);
-  const range = Math.max(1, max - min);
-  const points: Array<[number, number]> = values.map((v, idx) => [
-    pad + (idx / Math.max(1, values.length - 1)) * (width - pad * 2),
-    height - pad - ((v - min) / range) * (height - pad * 2.4),
-  ]);
-  let line = `M${points[0]![0].toFixed(1)},${points[0]![1].toFixed(1)}`;
-  for (let i = 1; i < points.length; i++) {
-    const prev = points[i - 1]!;
-    const curr = points[i]!;
-    const cx = (prev[0] + curr[0]) / 2;
-    line += ` C${cx.toFixed(1)},${prev[1].toFixed(1)} ${cx.toFixed(1)},${curr[1].toFixed(1)} ${curr[0].toFixed(1)},${curr[1].toFixed(1)}`;
-  }
-  const last = points[points.length - 1]!;
-  const first = points[0]!;
-  const area = `${line} L${last[0].toFixed(1)},${height - pad} L${first[0].toFixed(1)},${height - pad} Z`;
-  return { line, area, points };
-}
-
-function clamp(n: number, min: number, max: number) {
-  return Math.min(max, Math.max(min, n));
-}
-
 export function JourneySection() {
   const rawUid = useId().replace(/[^a-zA-Z0-9]/g, "");
+  const secRef = useRef<HTMLDivElement>(null);
   const [reduced, setReduced] = useState(false);
+  const [inView, setInView] = useState(false);
   const [epkStep, setEpkStep] = useState(0);
-  const [epkHover, setEpkHover] = useState<"" | "left" | "right">("");
+  const [epkHoverPerson, setEpkHoverPerson] = useState(-1);
+  const [epkHoverRight, setEpkHoverRight] = useState(false);
   const [distHover, setDistHover] = useState(-1);
   const [distAuto, setDistAuto] = useState(0);
-  const [chartIdx, setChartIdx] = useState(-1);
-  const [chartInView, setChartInView] = useState(false);
-  const chartFrameRef = useRef<HTMLDivElement>(null);
+  const [feedHover, setFeedHover] = useState(-1);
+  const [feedAuto, setFeedAuto] = useState(0);
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -368,75 +534,90 @@ export function JourneySection() {
   }, []);
 
   useEffect(() => {
-    const el = chartFrameRef.current;
-    if (!el) return;
+    const el = secRef.current;
+    if (!el || reduced) {
+      setInView(true);
+      return;
+    }
     const io = new IntersectionObserver(
       ([entry]) => {
-        if (entry?.isIntersecting) setChartInView(true);
+        if (entry?.isIntersecting) {
+          setInView(true);
+          io.disconnect();
+        }
       },
-      { threshold: 0.28 },
+      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" },
     );
     io.observe(el);
     return () => io.disconnect();
-  }, []);
+  }, [reduced]);
 
   useEffect(() => {
     if (reduced) return;
-    const t = window.setInterval(() => setEpkStep((s) => s + 1), 2800);
+    const t = window.setInterval(() => setEpkStep((s) => s + 1), 3200);
     return () => window.clearInterval(t);
   }, [reduced]);
 
   useEffect(() => {
     if (reduced || distHover >= 0) return;
-    const t = window.setInterval(() => setDistAuto((i) => (i + 1) % 4), 1700);
+    const t = window.setInterval(
+      () => setDistAuto((i) => (i + 1) % DISTRIBUTORS.length),
+      1500,
+    );
     return () => window.clearInterval(t);
   }, [reduced, distHover]);
 
+  useEffect(() => {
+    if (reduced || feedHover >= 0) return;
+    const t = window.setInterval(
+      () => setFeedAuto((i) => (i + 1) % COLLAB_DEMOS.length),
+      2800,
+    );
+    return () => window.clearInterval(t);
+  }, [reduced, feedHover]);
+
   const activeDist = distHover >= 0 ? distHover : reduced ? -1 : distAuto;
+  const activeFeed = feedHover >= 0 ? feedHover : feedAuto;
+
+  // EPK diagram geometry: people on the left connect straight to ONE center Soundgoose logo,
+  // and EPK sheets stack on the right.
+  const hubX = 292;
+  const hubY = 95;
+  const hubW = 68;
+  const hubH = 56;
+
+  const personPath = (node: (typeof AVATAR_NODES)[number]) => {
+    const startX = node.x + 15;
+    const endX = hubX - hubW / 2;
+    const midX = startX + (endX - startX) * 0.55;
+    return `M${startX},${node.y} C${midX},${node.y} ${midX},${hubY} ${endX},${hubY}`;
+  };
+
+  const epkOutPaths = [
+    `M${hubX + hubW / 2},${hubY - 8} C362,${hubY - 8} 382,76 416,76`,
+    `M${hubX + hubW / 2},${hubY + 8} C362,${hubY + 8} 382,114 416,114`,
+  ];
+
+  // Distribution diagram geometry: center Soundgoose logo sends the track outward to 6 distributors.
   const distPath = (idx: number) => {
-    const node = DIST_NODES[idx]!;
-    const dir = node.x < 150 ? -1 : 1;
-    return `M${150 + dir * 17},75 H${150 + dir * 42} V${node.y} H${node.x - dir * 15}`;
+    const d = DISTRIBUTORS[idx]!;
+    const isLeft = d.side === "left";
+    const startX = isLeft ? 126 : 174;
+    const endX = isLeft ? d.x + 16 : d.x - 16;
+    const midX = isLeft ? 102 : 198;
+    return `M${startX},74 H${midX} V${d.y} H${endX}`;
   };
 
-  const chartW = 300;
-  const chartH = 130;
-  const { line, area, points } = buildChartPath(
-    FEED_VALUES,
-    chartW,
-    chartH,
-    14,
-  );
-  const activePointIdx = chartIdx >= 0 ? chartIdx : points.length - 1;
-  const activePt = points[activePointIdx]!;
-  const lastPt = points[points.length - 1]!;
-  const forecastPt = points[FORECAST_FROM]!;
-  const timeLabel = new Date(activePointIdx * 3000).toISOString().slice(14, 19);
-
-  const onChartMove = (e: React.PointerEvent<SVGSVGElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const x = ((e.clientX - rect.left) / rect.width) * chartW;
-    let best = 0;
-    let bestDist = Infinity;
-    points.forEach((pt, idx) => {
-      const d = Math.abs(pt[0] - x);
-      if (d < bestDist) {
-        bestDist = d;
-        best = idx;
-      }
-    });
-    setChartIdx(best);
-  };
-
-  const rPath = "M117,67 C196,67 210,100 262,100";
-  const dPath = "M117,73 C186,73 206,120 262,120";
-  const fPath = "M378,100 C412,100 418,86 450,86";
-  const mPath = "M378,120 C412,120 418,134 450,134";
+  const currentEpk = EPK_SHEETS[epkStep % EPK_SHEETS.length]!;
 
   return (
     <section id="journey" className="ib-root">
       <div className="ib-shell">
-        <div className="ib-sec">
+        <div
+          ref={secRef}
+          className="ib-sec"
+          data-in={inView || reduced ? "1" : "0"}
+        >
           <div className="ib-head">
             <span className="kicker">The artist journey</span>
             <h2 className="ib-h2">
@@ -446,623 +627,651 @@ export function JourneySection() {
           </div>
 
           <div className="ib-bento">
-            {/* EPK wide card */}
-            <div id="epk" className="ib-frame ib-frame-hover ib-wide">
-              <div
-                className="ib-card"
-                style={{ padding: 0, overflow: "hidden" }}
-              >
+            {/* EPK — col-span-2 */}
+            <div id="epk" className="ib-bento-card ib-span-2">
+              <div className="ib-bento-bg ib-bento-bg-epk">
                 <svg
                   className="ib-diagram"
-                  viewBox="0 0 640 178"
+                  viewBox="0 0 640 190"
                   role="img"
-                  aria-label="Artists bring their stories and music together in a Soundgoose press kit"
+                  aria-label="Artists and collaborators connect through the Soundgoose logo into shareable EPKs"
                 >
-                  <defs>
-                    <radialGradient
-                      id={`${rawUid}glow`}
-                      cx="320"
-                      cy="110"
-                      r="190"
-                      gradientUnits="userSpaceOnUse"
-                    >
-                      <stop
-                        offset="0"
-                        stopColor="var(--ib-raise)"
-                        stopOpacity="1"
-                      />
-                      <stop
-                        offset="1"
-                        stopColor="var(--ib-raise)"
-                        stopOpacity="0"
-                      />
-                    </radialGradient>
-                    <linearGradient
-                      id={`${rawUid}rays`}
-                      x1="0"
-                      y1="0"
-                      x2="0"
-                      y2="1"
-                    >
-                      <stop
-                        offset="0"
-                        stopColor="var(--ib-line-strong)"
-                        stopOpacity=".55"
-                      />
-                      <stop
-                        offset="1"
-                        stopColor="var(--ib-line-strong)"
-                        stopOpacity="0"
-                      />
-                    </linearGradient>
-                  </defs>
+                  {/* Lines from people directly into the single center Soundgoose logo */}
+                  {AVATAR_NODES.map((node, idx) => {
+                    const p = personPath(node);
+                    const isHot = epkHoverPerson === idx;
+                    return (
+                      <g key={node.name}>
+                        <path
+                          d={p}
+                          className={`ib-flow${isHot ? " ib-flow-on" : ""}`}
+                        />
+                        {!reduced && (
+                          <circle
+                            r="2.1"
+                            className="ib-pkt"
+                            opacity={isHot ? 1 : 0.72}
+                          >
+                            <animateMotion
+                              dur={`${2.6 + (idx % 3) * 0.45}s`}
+                              begin={`${idx * 0.42}s`}
+                              repeatCount="indefinite"
+                              path={p}
+                            />
+                          </circle>
+                        )}
+                      </g>
+                    );
+                  })}
 
-                  <rect
-                    x="0"
-                    y="0"
-                    width="640"
-                    height="178"
-                    fill={`url(#${rawUid}glow)`}
-                  />
-                  {[-62, -38, -14, 14, 38, 62].map((deg, idx) => (
-                    <path
-                      key={idx}
-                      d={`M320,110 L${320 + Math.sin((deg * Math.PI) / 180) * 260},${110 - Math.cos((deg * Math.PI) / 180) * 260} L${320 + Math.sin(((deg + 7) * Math.PI) / 180) * 260},${110 - Math.cos(((deg + 7) * Math.PI) / 180) * 260}Z`}
-                      fill={`url(#${rawUid}rays)`}
-                      opacity=".5"
-                    />
+                  {/* Lines from the center Soundgoose logo out to the EPK cards */}
+                  {epkOutPaths.map((p, idx) => (
+                    <g key={p}>
+                      <path
+                        d={p}
+                        className={`ib-flow${epkHoverRight ? " ib-flow-on" : ""}${idx === 1 ? " ib-dash" : ""}`}
+                      />
+                      {!reduced && (
+                        <circle r="2.2" className="ib-pkt">
+                          <animateMotion
+                            dur={`${2.1 + idx * 0.45}s`}
+                            begin={`${idx * 0.5}s`}
+                            repeatCount="indefinite"
+                            path={p}
+                          />
+                        </circle>
+                      )}
+                    </g>
                   ))}
 
-                  {/* Left avatars cluster */}
-                  <g
-                    onMouseEnter={() => setEpkHover("left")}
-                    onMouseLeave={() => setEpkHover("")}
-                  >
-                    <rect
-                      x="20"
-                      y="8"
-                      width="170"
-                      height="130"
-                      fill="transparent"
-                    />
-                    {AVATAR_NODES.map((node, idx) => (
-                      <line
-                        key={idx}
-                        x1={node.x}
-                        y1={node.y}
-                        x2="104"
-                        y2="70"
-                        stroke="var(--ib-line-strong)"
-                        strokeDasharray="2 3"
-                      />
-                    ))}
-                    <g transform="translate(91,57)">
-                      <rect width="26" height="26" rx="5" className="ib-node" />
-                      <g
-                        transform="translate(5,5)"
-                        style={{ color: "var(--ib-ink)" }}
+                  {/* People nodes on the left */}
+                  {AVATAR_NODES.map((node, idx) => (
+                    <g
+                      key={node.name}
+                      className="ib-av"
+                      tabIndex={0}
+                      role="img"
+                      aria-label={node.name}
+                      onMouseEnter={() => setEpkHoverPerson(idx)}
+                      onMouseLeave={() => setEpkHoverPerson(-1)}
+                      onFocus={() => setEpkHoverPerson(idx)}
+                      onBlur={() => setEpkHoverPerson(-1)}
+                    >
+                      <svg
+                        x={node.x - 14}
+                        y={node.y - 14}
+                        width="28"
+                        height="28"
+                        viewBox="0 0 28 28"
+                        overflow="visible"
                       >
-                        <GooseGlyph size={16} />
+                        <clipPath id={`${rawUid}avc${idx}`}>
+                          <circle cx="14" cy="14" r="14" />
+                        </clipPath>
+                        <g clipPath={`url(#${rawUid}avc${idx})`}>
+                          <Portrait index={idx} size={28} uid={`${rawUid}f`} />
+                        </g>
+                        <circle
+                          cx="14"
+                          cy="14"
+                          r="13.25"
+                          fill="none"
+                          stroke={
+                            epkHoverPerson === idx
+                              ? "var(--ib-ink)"
+                              : "var(--ib-line-strong)"
+                          }
+                          strokeWidth="1.5"
+                        />
+                      </svg>
+                      <g
+                        className="ib-av-tip"
+                        transform={`translate(${node.x},${node.y - 21})`}
+                      >
+                        <rect
+                          x={-node.name.length * 2.7 - 7}
+                          y="-9"
+                          width={node.name.length * 5.4 + 14}
+                          height="15"
+                          rx="4"
+                          fill="var(--ib-inv)"
+                        />
+                        <text
+                          x="0"
+                          y="1.5"
+                          textAnchor="middle"
+                          fontSize="8.5"
+                          fontWeight="500"
+                          fill="var(--ib-inv-ink)"
+                          fontFamily="var(--ib-sans)"
+                        >
+                          {node.name}
+                        </text>
                       </g>
                     </g>
-                    {AVATAR_NODES.map((node, idx) => (
-                      <g
-                        key={node.name}
-                        className="ib-av"
-                        tabIndex={0}
-                        role="img"
-                        aria-label={node.name}
-                      >
-                        <svg
-                          x={node.x - 11}
-                          y={node.y - 11}
-                          width="22"
-                          height="22"
-                          viewBox="0 0 22 22"
-                          overflow="visible"
-                        >
-                          <clipPath id={`${rawUid}avc${idx}`}>
-                            <circle cx="11" cy="11" r="11" />
-                          </clipPath>
-                          <g clipPath={`url(#${rawUid}avc${idx})`}>
-                            <Portrait
-                              index={idx}
-                              size={22}
-                              uid={`${rawUid}f`}
-                            />
-                          </g>
-                          <circle
-                            cx="11"
-                            cy="11"
-                            r="10.5"
-                            fill="none"
-                            stroke="var(--ib-paper)"
-                            strokeWidth="1.5"
-                          />
-                        </svg>
-                        <circle
-                          cx={node.x + 8}
-                          cy={node.y + 8}
-                          r="2.6"
-                          fill={idx === 4 ? "var(--ib-faint)" : "#22c55e"}
-                          stroke="var(--ib-paper)"
-                          className={idx === 4 ? undefined : "ib-presence"}
-                        />
-                        <g
-                          className="ib-av-tip"
-                          transform={`translate(${node.x},${node.y - 18})`}
-                        >
-                          <rect
-                            x={-node.name.length * 2.45 - 6}
-                            y="-9"
-                            width={node.name.length * 4.9 + 12}
-                            height="14"
-                            rx="2"
-                            fill="var(--ib-inv)"
-                          />
-                          <text
-                            x="0"
-                            y="1"
-                            textAnchor="middle"
-                            fontSize="8.5"
-                            fill="var(--ib-inv-ink)"
-                            fontFamily="var(--ib-sans)"
-                          >
-                            {node.name}
-                          </text>
-                        </g>
-                      </g>
-                    ))}
-                  </g>
-
-                  {[rPath, dPath].map((p, idx) => (
-                    <path
-                      key={p}
-                      d={p}
-                      className={`ib-flow${epkHover === "left" ? " ib-flow-on" : ""}${idx ? " ib-dash" : ""}`}
-                    />
-                  ))}
-                  {[fPath, mPath].map((p, idx) => (
-                    <path
-                      key={p}
-                      d={p}
-                      className={`ib-flow${epkHover === "right" ? " ib-flow-on" : ""}${idx ? " ib-dash" : ""}`}
-                    />
                   ))}
 
-                  {!reduced &&
-                    [rPath, dPath, fPath, mPath].map((p, idx) => (
-                      <circle key={p} r="2.2" className="ib-pkt">
-                        <animateMotion
-                          dur={`${2.2 + (idx % 2) * 0.6}s`}
-                          begin={`${idx * 0.35}s`}
-                          repeatCount="indefinite"
-                          path={p}
-                        />
-                      </circle>
-                    ))}
-
-                  {/* Center Soundgoose hub */}
-                  <g transform="translate(262,88)">
+                  {/* Single center Soundgoose logo mark */}
+                  <g
+                    transform={`translate(${hubX - hubW / 2},${hubY - hubH / 2})`}
+                  >
                     <rect
-                      x="-4"
-                      y="-4"
-                      width="124"
-                      height="52"
-                      rx="8"
-                      fill="none"
-                      stroke="var(--ib-line)"
-                      className={reduced ? undefined : "ib-glow"}
-                    />
-                    <rect
-                      width="116"
-                      height="44"
-                      rx="6"
+                      width={hubW}
+                      height={hubH}
+                      rx="14"
                       className="ib-node"
                       style={{
-                        filter: "drop-shadow(0 6px 10px rgba(0,0,0,.08))",
+                        filter: "drop-shadow(0 8px 18px rgba(18,38,59,0.08))",
                       }}
                     />
-                    <g
-                      transform="translate(13,14)"
-                      style={{ color: "var(--ib-ink)" }}
-                    >
-                      <GooseGlyph size={16} />
-                    </g>
-                    <text
-                      x="36"
-                      y="26"
-                      fontSize="8.5"
-                      letterSpacing="1.4"
-                      fontWeight="600"
-                      fill="var(--ib-soft)"
-                      fontFamily="var(--ib-sans)"
-                      textLength="58"
-                      lengthAdjust="spacingAndGlyphs"
-                    >
-                      SOUNDGOOSE
-                    </text>
-                    <path
-                      d="M100 18l4 4-4 4"
-                      fill="none"
-                      stroke="var(--ib-muted)"
-                      strokeWidth="1.3"
-                    />
+                    <SoundgooseMarkSvg x={15} y={13} width={38} height={30} />
                   </g>
 
-                  {/* Fanned EPK sheet stack */}
+                  {/* Fanned EPK sheets on the right */}
                   <g
-                    onMouseEnter={() => setEpkHover("right")}
-                    onMouseLeave={() => setEpkHover("")}
+                    onMouseEnter={() => setEpkHoverRight(true)}
+                    onMouseLeave={() => setEpkHoverRight(false)}
                   >
-                    {[2, 1, 0].map((c) => (
-                      <g
-                        key={epkStep - c}
-                        transform={`translate(${450 + c * 12},${40 - c * 10})`}
-                        opacity={1 - c * 0.25}
-                      >
-                        <g className={c === 0 ? "ib-sheet-new" : undefined}>
-                          <rect
-                            width="138"
-                            height="102"
-                            rx="3"
-                            fill="var(--ib-raise)"
-                            stroke="var(--ib-line-strong)"
-                          />
-                          {c === 0 && (
-                            <>
-                              <text
-                                x="10"
-                                y="16"
-                                fontSize="8"
-                                fill="var(--ib-muted)"
-                                fontFamily="var(--ib-mono)"
-                              >
-                                {`ARTIST EPK   /   ${["BIO", "TRACKS", "STORY"][epkStep % 3]}`}
-                              </text>
-                              <rect
-                                x="10"
-                                y="24"
-                                width="64"
-                                height="5"
-                                rx="1"
-                                fill="var(--ib-ink)"
-                                opacity=".75"
-                              />
-                              <rect
-                                x="10"
-                                y="33"
-                                width="92"
-                                height="3"
-                                rx="1"
-                                fill="var(--ib-line-strong)"
-                              />
-                              <rect
-                                x="10"
-                                y="39"
-                                width="80"
-                                height="3"
-                                rx="1"
-                                fill="var(--ib-line-strong)"
-                              />
-                              {[18, 26, 14, 30, 22, 34].map((h, bIdx) => (
-                                <rect
-                                  key={bIdx}
-                                  x={12 + bIdx * 13}
-                                  y={92 - h}
-                                  width="8"
-                                  height={h}
-                                  fill="var(--ib-ink)"
-                                  opacity={0.25 + bIdx * 0.12}
+                    {[2, 1, 0].map((c) => {
+                      const sheetIdx =
+                        (epkStep - c + EPK_SHEETS.length * 10) %
+                        EPK_SHEETS.length;
+                      const isFront = c === 0;
+                      return (
+                        <g
+                          key={
+                            isFront
+                              ? `front-${epkStep}`
+                              : `back-${c}-${sheetIdx}`
+                          }
+                          transform={`translate(${416 + c * 13},${36 - c * 8})`}
+                          opacity={isFront ? 1 : c === 1 ? 0.65 : 0.35}
+                        >
+                          <g className={isFront ? "ib-sheet-new" : undefined}>
+                            <rect
+                              width="166"
+                              height="118"
+                              rx="10"
+                              fill="var(--ib-raise)"
+                              stroke={
+                                epkHoverRight && isFront
+                                  ? "var(--ib-ink)"
+                                  : "var(--ib-line-strong)"
+                              }
+                            />
+                            {isFront && (
+                              <>
+                                <svg
+                                  x="13"
+                                  y="13"
+                                  width="28"
+                                  height="28"
+                                  viewBox="0 0 28 28"
+                                >
+                                  <clipPath id={`${rawUid}epkcov`}>
+                                    <rect width="28" height="28" rx="6" />
+                                  </clipPath>
+                                  <g clipPath={`url(#${rawUid}epkcov)`}>
+                                    <Portrait
+                                      index={epkStep % PORTRAITS.length}
+                                      size={28}
+                                      uid={`${rawUid}e`}
+                                    />
+                                  </g>
+                                </svg>
+                                <text
+                                  x="49"
+                                  y="25"
+                                  fontSize="10.5"
+                                  fontWeight="600"
+                                  fill="var(--ib-soft)"
+                                  fontFamily="var(--ib-sans)"
+                                >
+                                  {currentEpk.artist}
+                                </text>
+                                <text
+                                  x="49"
+                                  y="36"
+                                  fontSize="6.8"
+                                  letterSpacing="0.7"
+                                  fill="var(--ib-muted)"
+                                  fontFamily="var(--ib-mono)"
+                                >
+                                  {currentEpk.meta}
+                                </text>
+
+                                <line
+                                  x1="13"
+                                  y1="49"
+                                  x2="153"
+                                  y2="49"
+                                  stroke="var(--ib-line)"
                                 />
-                              ))}
-                              <path
-                                d="M92 64h34M92 72h28M92 80h32"
-                                stroke="var(--ib-line-strong)"
-                                strokeWidth="2.5"
-                              />
-                            </>
-                          )}
+
+                                {currentEpk.tracks.map((track, tIdx) => {
+                                  const rowY = 60 + tIdx * 20;
+                                  return (
+                                    <g key={track.name}>
+                                      <rect
+                                        x="13"
+                                        y={rowY - 2}
+                                        width="140"
+                                        height="16"
+                                        rx="4"
+                                        fill="var(--ib-line)"
+                                        opacity={tIdx === 0 ? 0.55 : 0.25}
+                                      />
+                                      <path
+                                        d={`M20,${rowY + 3} l5,3 -5,3 Z`}
+                                        fill="var(--ib-ink)"
+                                      />
+                                      <text
+                                        x="30"
+                                        y={rowY + 8.5}
+                                        fontSize="8"
+                                        fill="var(--ib-soft)"
+                                        fontFamily="var(--ib-sans)"
+                                      >
+                                        {track.name}
+                                      </text>
+                                      <text
+                                        x="146"
+                                        y={rowY + 8.5}
+                                        textAnchor="end"
+                                        fontSize="7"
+                                        fill="var(--ib-muted)"
+                                        fontFamily="var(--ib-mono)"
+                                      >
+                                        {track.time}
+                                      </text>
+                                    </g>
+                                  );
+                                })}
+
+                                <text
+                                  x="13"
+                                  y="108"
+                                  fontSize="6.8"
+                                  fill="var(--ib-muted)"
+                                  fontFamily="var(--ib-sans)"
+                                >
+                                  {currentEpk.city}
+                                </text>
+                                <rect
+                                  x="112"
+                                  y="99"
+                                  width="41"
+                                  height="12"
+                                  rx="6"
+                                  fill="var(--ib-ink)"
+                                  opacity="0.12"
+                                />
+                                <text
+                                  x="132.5"
+                                  y="107.2"
+                                  textAnchor="middle"
+                                  fontSize="6.3"
+                                  fontWeight="600"
+                                  fill="var(--ib-ink)"
+                                  fontFamily="var(--ib-mono)"
+                                >
+                                  PRESS KIT
+                                </text>
+                              </>
+                            )}
+                          </g>
                         </g>
-                      </g>
-                    ))}
+                      );
+                    })}
                   </g>
                 </svg>
+              </div>
 
-                <div className="ib-wide-copy">
-                  <div>
-                    <h3>Your identity. Your EPK.</h3>
-                    <p>
-                      Give people a way to get to know you. Bring your story,
-                      artist identity and selected music together in an
-                      electronic press kit.
-                    </p>
-                  </div>
-                  <div>
-                    <h3>A professional introduction</h3>
-                    <p>
-                      Share one place where people can hear your work and
-                      discover the story behind it.
-                    </p>
-                    <Link
-                      href="/waitlist?interest=Electronic%20Press%20Kit%20(EPK)"
-                      className="btn soft"
-                    >
-                      Explore EPK
-                    </Link>
-                  </div>
+              <div className="ib-bento-body">
+                <div className="ib-bento-copy">
+                  <h3>Your identity. Your EPK.</h3>
+                  <p>
+                    Bring your story, press photos, and selected tracks together
+                    in one shareable electronic press kit.
+                  </p>
                 </div>
+                <Link href="/epk" className="btn soft ib-bento-cta">
+                  Explore EPK
+                </Link>
               </div>
             </div>
 
-            {/* Music Distribution card */}
-            <div id="distribution" className="ib-frame ib-frame-hover">
-              <div className="ib-card">
+            {/* Music Distribution — col-span-1 */}
+            <div id="distribution" className="ib-bento-card">
+              <div className="ib-bento-bg ib-bento-bg-dist">
                 <svg
                   className="ib-diagram"
-                  viewBox="0 0 300 150"
+                  viewBox="0 0 300 156"
                   role="group"
-                  aria-label="Music distribution workflow diagram"
+                  aria-label="Distribute your track from Soundgoose to major streaming platforms"
                 >
-                  {DIST_NODES.map((_, idx) => (
+                  {DISTRIBUTORS.map((d, idx) => (
                     <path
-                      key={idx}
+                      key={d.id}
                       d={distPath(idx)}
                       className={`ib-flow${activeDist === idx ? " ib-flow-on" : ""}`}
                     />
                   ))}
                   {!reduced && activeDist >= 0 && (
-                    <circle key={activeDist} r="2.2" className="ib-pkt">
+                    <circle key={activeDist} r="2.3" className="ib-pkt">
                       <animateMotion
-                        dur="1.1s"
+                        dur="1.05s"
                         repeatCount="indefinite"
                         path={distPath(activeDist)}
                       />
                     </circle>
                   )}
-                  <g transform="translate(133,58)">
+                  <g transform="translate(126,52)">
                     <rect
-                      width="34"
-                      height="34"
-                      rx="7"
+                      width="48"
+                      height="44"
+                      rx="11"
                       className="ib-node"
                       style={{
-                        filter: "drop-shadow(0 4px 8px rgba(0,0,0,.08))",
+                        filter: "drop-shadow(0 6px 14px rgba(18,38,59,0.08))",
                       }}
                     />
-                    <g
-                      transform="translate(8,8)"
-                      style={{ color: "var(--ib-ink)" }}
-                    >
-                      <GooseGlyph size={18} />
-                    </g>
+                    <SoundgooseMarkSvg x={9} y={10} width={30} height={24} />
                   </g>
-                  {DIST_NODES.map((node, idx) => (
-                    <g
-                      key={DIST_TOOLS[idx]}
-                      className={`ib-tool${activeDist === idx ? " ib-tool-on" : ""}`}
-                      tabIndex={0}
-                      role="button"
-                      aria-label={DIST_TOOLS[idx]}
-                      onMouseEnter={() => setDistHover(idx)}
-                      onMouseLeave={() => setDistHover(-1)}
-                      onFocus={() => setDistHover(idx)}
-                      onBlur={() => setDistHover(-1)}
-                      onClick={() => setDistHover(idx)}
-                    >
-                      <rect
-                        x={node.x - 15}
-                        y={node.y - 15}
-                        width="30"
-                        height="30"
-                        rx="6"
-                        className="ib-node"
-                      />
-                      <g
-                        transform={`translate(${node.x},${node.y})`}
-                        style={{ color: "var(--ib-ink)" }}
-                      >
-                        <ToolIcon index={idx} />
-                      </g>
-                      <text
-                        x={node.x}
-                        y={node.y + (node.y < 75 ? -21 : 28)}
-                        textAnchor="middle"
-                        fontSize="8"
-                        fill="var(--ib-muted)"
-                        fontFamily="var(--ib-sans)"
-                        opacity={activeDist === idx ? 1 : 0}
-                        style={{ transition: "opacity .25s" }}
-                      >
-                        {DIST_TOOLS[idx]}
-                      </text>
-                    </g>
-                  ))}
                   <text
                     x="150"
                     y="112"
                     textAnchor="middle"
-                    fontSize="8"
+                    fontSize="7.5"
+                    letterSpacing="0.06em"
                     fill="var(--ib-faint)"
                     fontFamily="var(--ib-mono)"
                   >
-                    {activeDist >= 0 ? DIST_TOOLS[activeDist] : "Your release"}
+                    YOUR TRACK
                   </text>
+                  {DISTRIBUTORS.map((d, idx) => {
+                    const isOn = activeDist === idx;
+                    return (
+                      <g
+                        key={d.id}
+                        className={`ib-tool${isOn ? " ib-tool-on" : ""}`}
+                        tabIndex={0}
+                        role="button"
+                        aria-label={d.label}
+                        onMouseEnter={() => setDistHover(idx)}
+                        onMouseLeave={() => setDistHover(-1)}
+                        onFocus={() => setDistHover(idx)}
+                        onBlur={() => setDistHover(-1)}
+                        onClick={() => setDistHover(idx)}
+                      >
+                        <rect
+                          x={d.x - 16}
+                          y={d.y - 14}
+                          width="32"
+                          height="28"
+                          rx="8"
+                          className="ib-node"
+                        />
+                        <g
+                          transform={`translate(${d.x},${d.y})`}
+                          style={{
+                            color: isOn ? "var(--ib-ink)" : "var(--ib-soft)",
+                          }}
+                        >
+                          <DistributorIcon id={d.id} />
+                        </g>
+                        <text
+                          x={d.x}
+                          y={d.y + 23}
+                          textAnchor="middle"
+                          fontSize="7.5"
+                          fontWeight={isOn ? "600" : "450"}
+                          fill={isOn ? "var(--ib-ink)" : "var(--ib-muted)"}
+                          fontFamily="var(--ib-sans)"
+                          style={{ transition: "fill .25s" }}
+                        >
+                          {d.label}
+                        </text>
+                      </g>
+                    );
+                  })}
                 </svg>
+              </div>
 
-                <div style={{ marginTop: "auto" }}>
-                  <h3>Music Distribution</h3>
-                  <p>
-                    From the final recording to release day, we are building a
-                    distribution experience around the needs of independent
-                    artists.
-                  </p>
+              <div className="ib-bento-body">
+                <div className="ib-bento-copy">
+                  <div className="ib-title-row">
+                    <h3>Distribution</h3>
+                    <span className="ib-badge">Coming soon</span>
+                  </div>
+                  <p>Take your final master from studio to release day.</p>
                 </div>
-                <Link
-                  href="/waitlist?interest=Music%20Distribution"
-                  className="btn soft"
-                >
+                <Link href="/distribute" className="btn soft ib-bento-cta">
                   Explore Distribution
                 </Link>
               </div>
             </div>
 
-            {/* Artist Feed card */}
-            <div
-              id="artist-feed"
-              ref={chartFrameRef}
-              className="ib-frame ib-frame-hover"
-              data-in={chartInView}
-            >
-              <div className="ib-card">
-                <svg
-                  className="ib-diagram ib-chart"
-                  viewBox={`0 0 ${chartW} ${chartH + 6}`}
-                  onPointerMove={onChartMove}
-                  onPointerLeave={() => setChartIdx(-1)}
-                  role="slider"
-                  aria-label="Sample recording timeline"
-                  aria-valuemin={0}
-                  aria-valuemax={FEED_VALUES.length - 1}
-                  aria-valuenow={activePointIdx}
-                  aria-valuetext={timeLabel}
-                  tabIndex={0}
-                  onKeyDown={(e) => {
-                    if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
-                      e.preventDefault();
-                      setChartIdx(
-                        clamp(
-                          activePointIdx + (e.key === "ArrowRight" ? 1 : -1),
-                          0,
-                          FEED_VALUES.length - 1,
-                        ),
-                      );
-                    }
-                  }}
-                  onBlur={() => setChartIdx(-1)}
+            {/* Collabs — col-span-1 */}
+            <div id="collaborations" className="ib-bento-card">
+              <div className="ib-bento-bg ib-bento-bg-collabs">
+                <div
+                  className="ib-feed-preview"
+                  role="list"
+                  aria-label="Recent collaboration demo tracks"
+                  onMouseLeave={() => setFeedHover(-1)}
                 >
-                  <defs>
-                    <linearGradient
-                      id={`${rawUid}area`}
-                      x1="0"
-                      y1="0"
-                      x2="0"
-                      y2="1"
-                    >
-                      <stop
-                        offset="0"
-                        stopColor="var(--ib-ink)"
-                        stopOpacity=".14"
-                      />
-                      <stop
-                        offset="1"
-                        stopColor="var(--ib-ink)"
-                        stopOpacity="0"
-                      />
-                    </linearGradient>
-                  </defs>
-                  {[0.25, 0.5, 0.75].map((ratio) => (
-                    <line
-                      key={ratio}
-                      x1="14"
-                      x2={chartW - 14}
-                      y1={chartH * ratio}
-                      y2={chartH * ratio}
-                      stroke="var(--ib-line)"
-                    />
-                  ))}
-                  <path d={area} fill={`url(#${rawUid}area)`} />
-                  <path
-                    d={line}
-                    fill="none"
-                    stroke="var(--ib-ink)"
-                    strokeWidth="1.4"
-                    pathLength={1}
-                    className="ib-line-draw"
-                    opacity=".85"
-                  />
-                  <line
-                    x1={forecastPt[0]}
-                    x2={forecastPt[0]}
-                    y1="10"
-                    y2={chartH - 14}
-                    stroke="var(--ib-line-strong)"
-                    strokeDasharray="2 3"
-                  />
-                  <text
-                    x={forecastPt[0] - 4}
-                    y={chartH - 18}
-                    textAnchor="end"
-                    fontSize="8"
-                    fill="var(--ib-faint)"
-                    fontFamily="var(--ib-mono)"
-                  >
-                    LIVE TAKE
-                  </text>
-                  {chartIdx >= 0 && (
-                    <line
-                      x1={activePt[0]}
-                      x2={activePt[0]}
-                      y1="8"
-                      y2={chartH - 14}
-                      stroke="var(--ib-ink)"
-                      strokeOpacity=".35"
-                    />
-                  )}
-                  {!reduced && chartIdx < 0 && (
-                    <circle
-                      cx={lastPt[0]}
-                      cy={lastPt[1]}
-                      r="7"
-                      fill="var(--ib-ink)"
-                      opacity=".18"
-                      className="ib-glow"
-                    />
-                  )}
-                  <circle
-                    cx={activePt[0]}
-                    cy={activePt[1]}
-                    r="3.2"
-                    fill="var(--ib-raise)"
-                    stroke="var(--ib-ink)"
-                    strokeWidth="1.5"
-                  />
-                  <g
-                    transform={`translate(${clamp(activePt[0], 40, chartW - 40)},${activePt[1] < 34 ? activePt[1] + 22 : activePt[1] - 12})`}
-                  >
-                    <rect
-                      x="-30"
-                      y="-11"
-                      width="60"
-                      height="15"
-                      rx="2"
-                      fill="var(--ib-inv)"
-                    />
-                    <text
-                      x="0"
-                      y="-1"
-                      textAnchor="middle"
-                      fontSize="8.5"
-                      fill="var(--ib-inv-ink)"
-                      fontFamily="var(--ib-mono)"
-                    >
-                      {timeLabel}
-                    </text>
-                  </g>
-                </svg>
+                  {COLLAB_DEMOS.map((item, idx) => {
+                    const isActive = activeFeed === idx;
+                    const playedCount = Math.round(
+                      item.bars.length * item.progress,
+                    );
+                    return (
+                      <button
+                        key={item.title}
+                        type="button"
+                        role="listitem"
+                        aria-pressed={isActive}
+                        className={`ib-feed-row${isActive ? " is-active" : ""}`}
+                        onMouseEnter={() => setFeedHover(idx)}
+                        onFocus={() => setFeedHover(idx)}
+                        onClick={() => setFeedHover(idx)}
+                      >
+                        <span className="ib-feed-avatar" aria-hidden="true">
+                          {item.initials}
+                        </span>
+                        <span className="ib-feed-meta">
+                          <span className="ib-feed-top">
+                            <span className="ib-feed-artist">{item.artist}</span>
+                            <span className="ib-feed-tag">{item.stage}</span>
+                          </span>
+                          <span className="ib-feed-track">
+                            <span className="ib-feed-play" aria-hidden="true">
+                              {isActive ? (
+                                <svg
+                                  width="8"
+                                  height="8"
+                                  viewBox="0 0 10 10"
+                                  fill="currentColor"
+                                >
+                                  <rect
+                                    x="2"
+                                    y="1.5"
+                                    width="2.2"
+                                    height="7"
+                                    rx="0.6"
+                                  />
+                                  <rect
+                                    x="5.8"
+                                    y="1.5"
+                                    width="2.2"
+                                    height="7"
+                                    rx="0.6"
+                                  />
+                                </svg>
+                              ) : (
+                                <svg
+                                  width="8"
+                                  height="8"
+                                  viewBox="0 0 10 10"
+                                  fill="currentColor"
+                                >
+                                  <path d="M2.5 1.5l6 3.5-6 3.5v-7z" />
+                                </svg>
+                              )}
+                            </span>
+                            <span className="ib-feed-title">{item.title}</span>
+                          </span>
+                        </span>
+                        <span className="ib-feed-wave" aria-hidden="true">
+                          {item.bars.slice(0, 12).map((h, bIdx) => (
+                            <span
+                              key={bIdx}
+                              className={
+                                isActive && bIdx < playedCount
+                                  ? "ib-feed-bar is-played"
+                                  : "ib-feed-bar"
+                              }
+                              style={{ height: `${Math.min(h, 14)}px` }}
+                            />
+                          ))}
+                        </span>
+                        <span className="ib-feed-time">{item.duration}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
 
-                <div style={{ marginTop: "auto" }}>
-                  <h3>Artist Feed</h3>
+              <div className="ib-bento-body">
+                <div className="ib-bento-copy">
+                  <h3>Collabs</h3>
                   <p>
-                    Share a first verse, a rough demo, a studio clip or a live
-                    performance. Give listeners a glimpse of how your songs come
-                    together.
+                    Share demos and stems with artists, producers, and vocalists.
                   </p>
                 </div>
-                <Link
-                  href="/waitlist?interest=Artist%20Feed"
-                  className="btn soft"
+                <Link href="/collaborations" className="btn soft ib-bento-cta">
+                  Explore Collabs
+                </Link>
+              </div>
+            </div>
+
+            {/* Artist Feed — col-span-2 (Reddit / X style chat) */}
+            <div id="artist-feed" className="ib-bento-card ib-span-2">
+              <div className="ib-bento-bg ib-bento-bg-chat">
+                <div
+                  className="ib-chat-feed"
+                  role="feed"
+                  aria-label="Artist Feed conversations"
                 >
+                  {FEED_POSTS.map((post) => (
+                    <article key={post.id} className="ib-chat-post">
+                      <span className="ib-feed-avatar" aria-hidden="true">
+                        {post.initials}
+                      </span>
+                      <div className="ib-chat-body">
+                        <div className="ib-chat-header">
+                          <span className="ib-chat-author">{post.author}</span>
+                          <span className="ib-chat-handle">{post.handle}</span>
+                          <span className="ib-chat-dot" aria-hidden="true">
+                            ·
+                          </span>
+                          <span className="ib-chat-time">{post.time}</span>
+                        </div>
+                        <p className="ib-chat-text">{post.text}</p>
+                        <div className="ib-chat-actions" aria-hidden="true">
+                          <span className="ib-chat-stat">
+                            <svg
+                              width="11"
+                              height="11"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="1.8"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                            >
+                              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                            </svg>
+                            {post.replies}
+                          </span>
+                          <span className="ib-chat-stat">
+                            <svg
+                              width="11"
+                              height="11"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="1.8"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                            >
+                              <path d="M17 1l4 4-4 4" />
+                              <path d="M3 11V9a4 4 0 0 1 4-4h14" />
+                              <path d="M7 23l-4-4 4-4" />
+                              <path d="M21 13v2a4 4 0 0 1-4 4H3" />
+                            </svg>
+                            {post.reposts}
+                          </span>
+                          <span className="ib-chat-stat">
+                            <svg
+                              width="11"
+                              height="11"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              strokeWidth="1.8"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                            >
+                              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                            </svg>
+                            {post.likes}
+                          </span>
+                        </div>
+
+                        {post.reply && (
+                          <div className="ib-chat-reply">
+                            <span
+                              className="ib-feed-avatar ib-chat-avatar-sm"
+                              aria-hidden="true"
+                            >
+                              {post.reply.initials}
+                            </span>
+                            <div className="ib-chat-body">
+                              <div className="ib-chat-header">
+                                <span className="ib-chat-author">
+                                  {post.reply.author}
+                                </span>
+                                <span className="ib-chat-handle">
+                                  {post.reply.handle}
+                                </span>
+                                <span className="ib-chat-dot" aria-hidden="true">
+                                  ·
+                                </span>
+                                <span className="ib-chat-time">
+                                  {post.reply.time}
+                                </span>
+                              </div>
+                              <p className="ib-chat-text">{post.reply.text}</p>
+                            </div>
+                          </div>
+                        )}
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              </div>
+
+              <div className="ib-bento-body">
+                <div className="ib-bento-copy">
+                  <h3>Artist Feed</h3>
+                  <p>
+                    Share first verses, trade feedback on rough takes, and chat
+                    with other independent artists.
+                  </p>
+                </div>
+                <Link href="/artist-feed" className="btn soft ib-bento-cta">
                   Discover Artist Feed
                 </Link>
               </div>

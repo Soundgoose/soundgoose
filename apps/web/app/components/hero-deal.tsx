@@ -579,16 +579,21 @@ export function HeroDeal() {
         {/* Hero intro */}
         <div className="intro center" data-intro="">
           <div className="hero-copy">
-            <h1 className="rise">
-              Your music journey <em>deserves more.</em>
+            <h1 className="hero-headline">
+              <span className="hero-line">
+                <span className="hero-line-inner">Your music journey</span>
+              </span>
+              <span className="hero-line">
+                <em className="hero-line-inner hero-line-em">deserves more.</em>
+              </span>
             </h1>
-            <p className="rise">
+            <p className="hero-sub">
               A home for independent artists to share their story, release their
               music and show how each song comes together.
             </p>
             <div className="actions rise">
               <Link href="/waitlist" className="btn hero-cta-pop hero-cta-fly">
-                Join the Waitlist
+                Join Waitlist
               </Link>
               <a
                 href="#journey"

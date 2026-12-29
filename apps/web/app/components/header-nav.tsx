@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatedThemeToggler } from "./animated-theme-toggler";
 import { InlineBrandMark } from "./brand-logo";
+import { NavMusicPlayer } from "./nav-music-player";
 import { useTheme } from "./theme-provider";
 
 interface SubLink {
@@ -272,6 +273,7 @@ export function HeaderNav() {
         </nav>
 
         <div className={`nav-tools ${showNavCta ? "has-cta" : "cta-hidden"}`}>
+          <NavMusicPlayer />
           <AnimatedThemeToggler className="glass" />
 
           <Link

@@ -5,39 +5,27 @@ import { useState } from "react";
 const FAQ_ITEMS = [
   {
     q: "What is Soundgoose?",
-    a: "Soundgoose is a platform we are building for independent music artists, bringing together an Electronic Press Kit (EPK), music distribution and Artist Feed.",
+    a: "A platform for independent artists combining an EPK, music distribution, collaborations, and an Artist Feed.",
   },
   {
-    q: "Who is Soundgoose being built for?",
-    a: "Independent singers, songwriters, musicians, producers and creators who want a dedicated home for their identity, their releases and the work behind their songs.",
+    q: "Who is it for?",
+    a: "Independent singers, songwriters, producers, and musicians who want one home for their identity and releases.",
   },
   {
-    q: "What is an Electronic Press Kit?",
-    a: "An Electronic Press Kit (EPK) is a clean, shareable introduction to who you are as an artist. It brings together your story, identity and selected music so people can get to know your work quickly.",
+    q: "What is an EPK?",
+    a: "A clean, shareable Electronic Press Kit with your bio, press photos, and top tracks in one link.",
   },
   {
     q: "What is music distribution?",
-    a: "Music distribution is how finished tracks move from the studio towards release. We are working on a distribution experience built with independent artists and release prep in mind.",
+    a: "How finished tracks reach streaming platforms. We are building a simpler, artist-first release flow.",
   },
   {
-    q: "What is the Soundgoose Artist Feed?",
-    a: "Artist Feed is our working name for a music-first social space focused on your creative process, separate from your finished release discography.",
+    q: "What is the Artist Feed?",
+    a: "A music-first space to share demos, rough mixes, and work-in-progress ideas separately from your releases.",
   },
   {
-    q: "Can artists share unfinished music and demos?",
-    a: "Yes, that is the whole point of Artist Feed. It is being built for demos, unreleased ideas, verses, short singing or performance videos, production clips and rough experiments.",
-  },
-  {
-    q: "Is Soundgoose available yet?",
-    a: "Not yet. We are still building the MVP and it is not open to the public. Right now you can read about what is coming and join the waitlist.",
-  },
-  {
-    q: "How can I join the waitlist?",
-    a: 'Select "Join the Waitlist" and add your details. The first 100 artists get free early pro access.',
-  },
-  {
-    q: "When will Soundgoose launch?",
-    a: "We have not set a public launch date yet. Join the waitlist and we will let you know as soon as early access opens.",
+    q: "When can I join?",
+    a: "We are still building. Join the waitlist now—the first 100 artists get free early pro access.",
   },
 ] as const;
 
