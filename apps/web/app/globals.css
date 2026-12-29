@@ -11,7 +11,7 @@
   scroll-behavior: smooth;
   color-scheme: light;
   --font-sans: var(--font-host-grotesk), "Host Grotesk Variable", system-ui, sans-serif;
-  --font-brand: var(--font-plus-jakarta-sans), "Plus Jakarta Sans Variable", system-ui, sans-serif;
+  --font-brand: var(--font-sans);
   --font-serif: var(--font-instrument-serif), "Instrument Serif", Georgia, serif;
   --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
@@ -147,30 +147,6 @@ html[data-theme="dark"] .brand-only-dark {
 .wrap {
   width: min(88%, 1110px);
   margin-inline: auto;
-}
-
-/* Preloader */
-.welcome {
-  z-index: 50;
-  background: var(--paper);
-  color: var(--blue);
-  pointer-events: none;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  gap: 20px;
-  display: flex;
-  position: fixed;
-  inset: 0;
-}
-.welcome.finish {
-  animation: 0.38s 0.1s both dissolve;
-}
-@keyframes dissolve {
-  to {
-    opacity: 0;
-    visibility: hidden;
-  }
 }
 
 /* Glass & Buttons */
@@ -331,9 +307,9 @@ button.glass:active {
   gap: 13px;
 }
 .brand {
-  letter-spacing: -0.047em;
+  letter-spacing: -0.02em;
   gap: 9px;
-  font: 750 clamp(1.25rem, 1.56vw, 1.62rem)/1.1 var(--font-brand);
+  font: 600 clamp(1.25rem, 1.56vw, 1.62rem)/1.1 var(--font-brand);
   display: inline-flex;
   text-decoration: none;
   color: inherit;
@@ -2549,9 +2525,6 @@ details p {
     scroll-behavior: auto !important;
     transition: none !important;
     animation: none !important;
-  }
-  .welcome {
-    display: none;
   }
   .deal,
   .stage {

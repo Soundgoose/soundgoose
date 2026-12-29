@@ -174,7 +174,9 @@ export function HeaderNav() {
           onClick={handleHomeClick}
         >
           <InlineBrandMark forceVariant={useLightLogo ? "light" : "dark"} />
-          <span>Soundgoose</span>
+          <span style={{ color: useLightLogo ? "#EDF8FF" : "#12263B" }}>
+            So<span style={{ color: "#008FC8" }}>u</span>ndgoose
+          </span>
         </Link>
 
         <nav

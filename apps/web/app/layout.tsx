@@ -3,7 +3,6 @@ import {
   Host_Grotesk,
   Instrument_Serif,
   JetBrains_Mono,
-  Plus_Jakarta_Sans,
 } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { AppShell } from "./components/app-shell";
@@ -21,12 +20,6 @@ export const viewport: Viewport = {
 const hostGrotesk = Host_Grotesk({
   subsets: ["latin"],
   variable: "--font-host-grotesk",
-  display: "swap",
-});
-
-const plusJakartaSans = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  variable: "--font-plus-jakarta-sans",
   display: "swap",
 });
 
@@ -106,7 +99,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${hostGrotesk.variable} ${plusJakartaSans.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable}`}
+      className={`${hostGrotesk.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />

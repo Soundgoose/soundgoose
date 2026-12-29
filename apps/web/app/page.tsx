@@ -1,4 +1,3 @@
-import { Preloader } from "./components/preloader";
 import { HeroDeal } from "./components/hero-deal";
 import { JourneySection } from "./components/journey-section";
 import { FaqSection } from "./components/faq-section";
@@ -6,7 +5,6 @@ import { FaqSection } from "./components/faq-section";
 export default function HomePage() {
   return (
     <main>
-      <Preloader />
       <HeroDeal />
       <JourneySection />
 
