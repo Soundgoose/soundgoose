@@ -5,8 +5,7 @@ import { flushSync } from "react-dom";
 import { cn } from "../lib/utils";
 import { useTheme } from "./theme-provider";
 
-interface AnimatedThemeTogglerProps
-  extends ButtonHTMLAttributes<HTMLButtonElement> {
+interface AnimatedThemeTogglerProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   duration?: number;
 }
 

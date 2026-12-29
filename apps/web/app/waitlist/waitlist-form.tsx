@@ -21,7 +21,9 @@ export function WaitlistForm({ initialInterest }: WaitlistFormProps) {
   const [email, setEmail] = useState("");
   const [role, setRole] = useState("");
   const [interest, setInterest] = useState(
-    INTEREST_OPTIONS.includes(initialInterest as (typeof INTEREST_OPTIONS)[number])
+    INTEREST_OPTIONS.includes(
+      initialInterest as (typeof INTEREST_OPTIONS)[number],
+    )
       ? (initialInterest as string)
       : "",
   );
@@ -102,7 +104,13 @@ export function WaitlistForm({ initialInterest }: WaitlistFormProps) {
             ? "You are already on the list."
             : "Welcome to Soundgoose."}
         </h2>
-        <p style={{ color: "var(--secondary)", fontSize: "1.05rem", lineHeight: 1.55 }}>
+        <p
+          style={{
+            color: "var(--secondary)",
+            fontSize: "1.05rem",
+            lineHeight: 1.55,
+          }}
+        >
           {status === "already"
             ? `We already have ${email.trim()} saved for early access updates.`
             : `We have saved ${email.trim()}. We will reach out as soon as early access opens.`}
@@ -155,7 +163,10 @@ export function WaitlistForm({ initialInterest }: WaitlistFormProps) {
         />
       </label>
 
-      <label htmlFor="wl-email" style={{ fontSize: "0.92rem", fontWeight: 440 }}>
+      <label
+        htmlFor="wl-email"
+        style={{ fontSize: "0.92rem", fontWeight: 440 }}
+      >
         Email address
         <input
           id="wl-email"
@@ -171,7 +182,10 @@ export function WaitlistForm({ initialInterest }: WaitlistFormProps) {
       </label>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <label htmlFor="wl-role" style={{ fontSize: "0.92rem", fontWeight: 440 }}>
+        <label
+          htmlFor="wl-role"
+          style={{ fontSize: "0.92rem", fontWeight: 440 }}
+        >
           I am a... (optional)
           <span className="relative mt-1.5 block">
             <select
@@ -180,7 +194,12 @@ export function WaitlistForm({ initialInterest }: WaitlistFormProps) {
               disabled={submitting}
               value={role}
               onChange={(e) => setRole(e.target.value)}
-              style={{ ...inputStyle, marginTop: 0, appearance: "none", paddingRight: "38px" }}
+              style={{
+                ...inputStyle,
+                marginTop: 0,
+                appearance: "none",
+                paddingRight: "38px",
+              }}
             >
               <option value="">Select role</option>
               {ROLE_OPTIONS.map((opt) => (
@@ -207,7 +226,10 @@ export function WaitlistForm({ initialInterest }: WaitlistFormProps) {
           </span>
         </label>
 
-        <label htmlFor="wl-interest" style={{ fontSize: "0.92rem", fontWeight: 440 }}>
+        <label
+          htmlFor="wl-interest"
+          style={{ fontSize: "0.92rem", fontWeight: 440 }}
+        >
           Most interested in (optional)
           <span className="relative mt-1.5 block">
             <select
@@ -216,7 +238,12 @@ export function WaitlistForm({ initialInterest }: WaitlistFormProps) {
               disabled={submitting}
               value={interest}
               onChange={(e) => setInterest(e.target.value)}
-              style={{ ...inputStyle, marginTop: 0, appearance: "none", paddingRight: "38px" }}
+              style={{
+                ...inputStyle,
+                marginTop: 0,
+                appearance: "none",
+                paddingRight: "38px",
+              }}
             >
               <option value="">Select focus</option>
               {INTEREST_OPTIONS.map((opt) => (
@@ -261,7 +288,11 @@ export function WaitlistForm({ initialInterest }: WaitlistFormProps) {
       <label
         htmlFor="wl-consent"
         className="flex items-start gap-3 py-1"
-        style={{ fontSize: "0.92rem", color: "var(--secondary)", lineHeight: 1.45 }}
+        style={{
+          fontSize: "0.92rem",
+          color: "var(--secondary)",
+          lineHeight: 1.45,
+        }}
       >
         <input
           id="wl-consent"
@@ -289,7 +320,8 @@ export function WaitlistForm({ initialInterest }: WaitlistFormProps) {
           style={{
             color: "var(--error)",
             background: "var(--error-bg)",
-            border: "1px solid color-mix(in srgb, var(--error) 35%, transparent)",
+            border:
+              "1px solid color-mix(in srgb, var(--error) 35%, transparent)",
             borderRadius: "14px",
             padding: "12px 16px",
             fontSize: "0.92rem",
@@ -299,7 +331,11 @@ export function WaitlistForm({ initialInterest }: WaitlistFormProps) {
         </p>
       )}
 
-      <button type="submit" disabled={submitting} className="btn hero-cta-pop mt-1 w-full">
+      <button
+        type="submit"
+        disabled={submitting}
+        className="btn hero-cta-pop mt-1 w-full"
+      >
         {submitting ? "Submitting..." : "Join the Waitlist"}
       </button>
     </form>

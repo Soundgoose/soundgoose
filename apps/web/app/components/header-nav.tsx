@@ -48,7 +48,9 @@ export function HeaderNav() {
   const [onDarkStage, setOnDarkStage] = useState(false);
   const [showNavCta, setShowNavCta] = useState(!isHome);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [openDropdown, setOpenDropdown] = useState<"features" | "resources" | null>(null);
+  const [openDropdown, setOpenDropdown] = useState<
+    "features" | "resources" | null
+  >(null);
   const [introAnimating, setIntroAnimating] = useState(true);
   const navRef = useRef<HTMLElement | null>(null);
   const closeTimerRef = useRef<number | null>(null);
@@ -196,8 +198,7 @@ export function HeaderNav() {
             const isOpen = openDropdown === group.id;
             const isGroupActive = group.items.some(
               (item) =>
-                pathname === item.href ||
-                pathname.startsWith(`${item.href}/`),
+                pathname === item.href || pathname.startsWith(`${item.href}/`),
             );
 
             return (

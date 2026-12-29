@@ -76,7 +76,8 @@ export function AccessForm({ nextPath }: AccessFormProps) {
           style={{
             color: "var(--error)",
             background: "var(--error-bg)",
-            border: "1px solid color-mix(in srgb, var(--error) 35%, transparent)",
+            border:
+              "1px solid color-mix(in srgb, var(--error) 35%, transparent)",
           }}
         >
           {state.error}

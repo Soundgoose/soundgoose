@@ -64,7 +64,9 @@ function getTypeState(phrases: string[], elapsedMs: number) {
   const gapMs = 420;
   const list = phrases.filter((p) => p.length > 0);
   if (list.length === 0) return "";
-  const lengths = list.map((p) => p.length * typeMs + holdMs + p.length * eraseMs + gapMs);
+  const lengths = list.map(
+    (p) => p.length * typeMs + holdMs + p.length * eraseMs + gapMs,
+  );
   const total = lengths.reduce((a, b) => a + b, 0);
   let t = ((elapsedMs % total) + total) % total;
   let idx = 0;
@@ -72,11 +74,13 @@ function getTypeState(phrases: string[], elapsedMs: number) {
     t -= lengths[idx++]!;
   }
   const phrase = list[idx]!;
-  if (t < phrase.length * typeMs) return phrase.slice(0, Math.floor(t / typeMs) + 1);
+  if (t < phrase.length * typeMs)
+    return phrase.slice(0, Math.floor(t / typeMs) + 1);
   t -= phrase.length * typeMs;
   if (t < holdMs) return phrase;
   t -= holdMs;
-  if (t < phrase.length * eraseMs) return phrase.slice(0, phrase.length - Math.floor(t / eraseMs));
+  if (t < phrase.length * eraseMs)
+    return phrase.slice(0, phrase.length - Math.floor(t / eraseMs));
   return "";
 }
 
@@ -94,12 +98,21 @@ function scrambleText(text: string, progress: number, frame: number) {
   for (let i = 0; i < text.length; i++) {
     const ch = text[i]!;
     if (/\s/.test(ch) || progress * 1.3 - 0.3 > i / text.length) out += ch;
-    else out += SCRAMBLE_CHARS[Math.floor(hashInt(i * 131 + frame * 7919) * SCRAMBLE_CHARS.length)];
+    else
+      out +=
+        SCRAMBLE_CHARS[
+          Math.floor(hashInt(i * 131 + frame * 7919) * SCRAMBLE_CHARS.length)
+        ];
   }
   return out;
 }
 
-function projectSphere(a: number, spin: number, tiltX: number, tiltZ: number): [number, number, number] {
+function projectSphere(
+  a: number,
+  spin: number,
+  tiltX: number,
+  tiltZ: number,
+): [number, number, number] {
   const x0 = Math.cos(a) * Math.sin(spin);
   const y0 = Math.sin(a);
   const z0 = Math.cos(a) * Math.cos(spin);
@@ -112,11 +125,24 @@ function projectSphere(a: number, spin: number, tiltX: number, tiltZ: number): [
   return [x0 * cz - y1 * sz, x0 * sz + y1 * cz, z1];
 }
 
-function meridianPath(spin: number, tiltX: number, tiltZ: number, cx: number, cy: number, r: number, steps = 96) {
+function meridianPath(
+  spin: number,
+  tiltX: number,
+  tiltZ: number,
+  cx: number,
+  cy: number,
+  r: number,
+  steps = 96,
+) {
   let d = "";
   let pen = false;
   for (let i = 0; i <= steps; i++) {
-    const [px, py, pz] = projectSphere((i / steps) * Math.PI * 2, spin, tiltX, tiltZ);
+    const [px, py, pz] = projectSphere(
+      (i / steps) * Math.PI * 2,
+      spin,
+      tiltX,
+      tiltZ,
+    );
     if (pz < 0) {
       pen = false;
       continue;
@@ -149,12 +175,17 @@ function halftoneDensity(
   const ny = y / h;
   let u = 1 - smoothRange(opts.fade, 1.04, ny) * opts.depth;
   if (opts.wave) {
-    u += opts.wave * Math.sin((x / w) * 11 + opts.time * 1.3 + ny * 4) * smoothRange(opts.fade - 0.1, 1, ny);
+    u +=
+      opts.wave *
+      Math.sin((x / w) * 11 + opts.time * 1.3 + ny * 4) *
+      smoothRange(opts.fade - 0.1, 1, ny);
   }
   if (opts.lens > 0) {
     const dx = x - opts.lensX;
     const dy = y - opts.lensY;
-    u *= 1 - opts.lens * Math.exp(-(dx * dx + dy * dy) / (opts.lensR * opts.lensR));
+    u *=
+      1 -
+      opts.lens * Math.exp(-(dx * dx + dy * dy) / (opts.lensR * opts.lensR));
   }
   for (const ring of opts.rings) {
     const dr = Math.hypot(x - ring.x, y - ring.y) - ring.r;
@@ -215,7 +246,12 @@ function TypingEyebrow({
   return (
     <div className="tsf-eyebrow">
       <svg viewBox="0 0 12 12" aria-hidden="true" focusable="false">
-        <path d="M6 1 11 6 6 11 1 6Z" fill="none" stroke="currentColor" strokeWidth="1.2" />
+        <path
+          d="M6 1 11 6 6 11 1 6Z"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.2"
+        />
       </svg>
       <span className="sr-only">{phrases[0]}</span>
       <span className="tsf-type" aria-hidden="true">
@@ -322,7 +358,18 @@ function OrbitSphere({
       const r = Math.min(h * 1.42, w * 0.62);
       for (let k = 0; k < MERIDIANS; k++) {
         const el = pathRefs.current[k];
-        if (el) el.setAttribute("d", meridianPath(st.spin + (k * Math.PI) / MERIDIANS, TILT_X, TILT_Z, cx, cy, r));
+        if (el)
+          el.setAttribute(
+            "d",
+            meridianPath(
+              st.spin + (k * Math.PI) / MERIDIANS,
+              TILT_X,
+              TILT_Z,
+              cx,
+              cy,
+              r,
+            ),
+          );
       }
       for (let q = 0; q < 7; q++) {
         const dot = pktRefs.current[q];
@@ -332,7 +379,12 @@ function OrbitSphere({
           dot.setAttribute("opacity", "0");
           continue;
         }
-        const [px, py, pz] = projectSphere(pkt.theta, st.spin + (pkt.k * Math.PI) / MERIDIANS, TILT_X, TILT_Z);
+        const [px, py, pz] = projectSphere(
+          pkt.theta,
+          st.spin + (pkt.k * Math.PI) / MERIDIANS,
+          TILT_X,
+          TILT_Z,
+        );
         const sy = cy - r * py;
         dot.setAttribute("cx", (cx + r * px).toFixed(1));
         dot.setAttribute("cy", sy.toFixed(1));
@@ -363,9 +415,12 @@ function OrbitSphere({
         st.spin += st.vel * dt;
       }
       for (const pkt of st.packets) pkt.theta += pkt.speed * dt;
-      st.packets = st.packets.filter((p) => p.life === Infinity || p.theta < Math.PI * 1.5);
+      st.packets = st.packets.filter(
+        (p) => p.life === Infinity || p.theta < Math.PI * 1.5,
+      );
       for (const pkt of st.packets) {
-        if (pkt.life === Infinity && pkt.theta > Math.PI * 1.5) pkt.theta -= Math.PI * 2;
+        if (pkt.life === Infinity && pkt.theta > Math.PI * 1.5)
+          pkt.theta -= Math.PI * 2;
       }
       paint();
       raf = requestAnimationFrame(tick);
@@ -472,7 +527,17 @@ function HalftoneWordmark({
 
     const anim = animRef.current;
     const fontFamily = '"Instrument Serif", Georgia, serif';
-    const layout = { w: 1, h: 1, dpr: 1, font: "", size: 0, track: 0, x0: 0, base: 0, cell: 6 };
+    const layout = {
+      w: 1,
+      h: 1,
+      dpr: 1,
+      font: "",
+      size: 0,
+      track: 0,
+      x0: 0,
+      base: 0,
+      cell: 6,
+    };
 
     const setFont = (size: number, track: number) => {
       ctx.font = `400 ${size}px ${fontFamily}`;
@@ -530,7 +595,8 @@ function HalftoneWordmark({
       if (!w) return;
       setFont(100, -3);
       const m0 = ctx.measureText(word);
-      const naturalW = m0.actualBoundingBoxLeft + m0.actualBoundingBoxRight || m0.width;
+      const naturalW =
+        m0.actualBoundingBoxLeft + m0.actualBoundingBoxRight || m0.width;
       const naturalH = m0.actualBoundingBoxAscent || 72;
       const maxW = w * 0.995;
       const maxH = w * 0.2;
@@ -538,7 +604,8 @@ function HalftoneWordmark({
       let extra = 0;
       if (naturalH * (size / 100) > maxH) {
         size = (100 * maxH) / naturalH;
-        if (word.length > 1) extra = (maxW - (naturalW * size) / 100) / (word.length - 1);
+        if (word.length > 1)
+          extra = (maxW - (naturalW * size) / 100) / (word.length - 1);
       }
       layout.size = size;
       layout.track = -0.03 * size + (extra || 0);
@@ -555,14 +622,23 @@ function HalftoneWordmark({
       layout.cell = Math.max(3.5, Math.min(9, w / 170));
       canvas.width = Math.round(w * layout.dpr);
       canvas.height = Math.round(h * layout.dpr);
-      setHeight((prev) => (prev !== null && Math.abs(prev - h) < 0.5 ? prev : h));
+      setHeight((prev) =>
+        prev !== null && Math.abs(prev - h) < 0.5 ? prev : h,
+      );
       draw();
     };
 
     let raf = 0;
     let last = 0;
     const tick = (now: number) => {
-      if (last && now - last < 32 && !anim.rings.length && anim.lens < 0.01 && !anim.lensTarget && anim.reveal === 1) {
+      if (
+        last &&
+        now - last < 32 &&
+        !anim.rings.length &&
+        anim.lens < 0.01 &&
+        !anim.lensTarget &&
+        anim.reveal === 1
+      ) {
         raf = requestAnimationFrame(tick);
         return;
       }
@@ -599,7 +675,10 @@ function HalftoneWordmark({
     measure();
 
     let alive = true;
-    document.fonts?.load?.(`400 100px ${fontFamily}`, word).then(() => alive && measure()).catch(() => {});
+    document.fonts
+      ?.load?.(`400 100px ${fontFamily}`, word)
+      .then(() => alive && measure())
+      .catch(() => {});
     if (visible || reduced) anim.kick();
 
     return () => {
@@ -704,7 +783,9 @@ export function SiteFooter() {
         <button
           type="button"
           className="tsf-top"
-          onClick={() => window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" })}
+          onClick={() =>
+            window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" })
+          }
           aria-label="Back to top"
           title="Back to top"
         >
@@ -717,18 +798,34 @@ export function SiteFooter() {
           </svg>
         </button>
         {[2, 5, 6, 7].map((col) => (
-          <span key={`v${col}`} className="tsf-vl" style={{ gridColumn: col }} aria-hidden="true" />
+          <span
+            key={`v${col}`}
+            className="tsf-vl"
+            style={{ gridColumn: col }}
+            aria-hidden="true"
+          />
         ))}
         {[2, 3, 4, 5, 6].map((row) => (
-          <span key={`h${row}`} className="tsf-hl" style={{ gridRow: row }} aria-hidden="true" />
+          <span
+            key={`h${row}`}
+            className="tsf-hl"
+            style={{ gridRow: row }}
+            aria-hidden="true"
+          />
         ))}
 
         {/* Center hero CTA */}
         <div className="tsf-hero">
-          <TypingEyebrow phrases={EYEBROW_PHRASES} reduced={reduced} visible={visible} />
+          <TypingEyebrow
+            phrases={EYEBROW_PHRASES}
+            reduced={reduced}
+            visible={visible}
+          />
           <h2 className="tsf-h">
             <span>
-              <span style={{ transitionDelay: "0.12s" }}>Your next chapter</span>
+              <span style={{ transitionDelay: "0.12s" }}>
+                Your next chapter
+              </span>
             </span>
             <span>
               <span style={{ transitionDelay: "0.22s" }}>starts here.</span>
@@ -745,7 +842,12 @@ export function SiteFooter() {
           >
             <span>Join the Waitlist</span>
             <svg viewBox="0 0 14 14" aria-hidden="true" focusable="false">
-              <path d="M1 7h11M7.5 2.5 12 7l-4.5 4.5" fill="none" stroke="currentColor" strokeWidth="1.5" />
+              <path
+                d="M1 7h11M7.5 2.5 12 7l-4.5 4.5"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.5"
+              />
             </svg>
           </Link>
         </div>
@@ -753,7 +855,10 @@ export function SiteFooter() {
         {/* Right orbit & link groups */}
         <div className="tsf-side">
           <OrbitSphere reduced={reduced} visible={visible} pulse={pulse} />
-          <div className="tsf-links" style={{ ["--cols" as string]: LINK_GROUPS.length }}>
+          <div
+            className="tsf-links"
+            style={{ ["--cols" as string]: LINK_GROUPS.length }}
+          >
             {LINK_GROUPS.map((group) => (
               <div key={group.title}>
                 <h3>{group.title}</h3>
@@ -813,7 +918,10 @@ export function SiteFooter() {
             <div className="tsf-stats">
               <div className="tsf-stat">
                 <span className="tsf-stat-v">
-                  <span key={stampSpin} className={stampSpin ? "tsf-bump" : undefined}>
+                  <span
+                    key={stampSpin}
+                    className={stampSpin ? "tsf-bump" : undefined}
+                  >
                     <Odometer value={punches} />
                   </span>
                   <span className="sr-only">{formatCount(punches)}</span>
@@ -822,9 +930,18 @@ export function SiteFooter() {
               </div>
             </div>
             <span className="tsf-gutcell" aria-hidden="true" />
-            <ScrambleBlurb text={BLURB_TEXT} reduced={reduced} visible={visible} />
+            <ScrambleBlurb
+              text={BLURB_TEXT}
+              reduced={reduced}
+              visible={visible}
+            />
             <p className="sr-only">Soundgoose</p>
-            <HalftoneWordmark word="Soundgoose" color="#f3eee2" reduced={reduced} visible={visible} />
+            <HalftoneWordmark
+              word="Soundgoose"
+              color="#f3eee2"
+              reduced={reduced}
+              visible={visible}
+            />
           </div>
         </div>
 

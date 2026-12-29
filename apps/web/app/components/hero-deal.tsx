@@ -48,33 +48,72 @@ const CARDS: CardItem[] = [
 function CardIcon({ icon }: { icon: CardItem["icon"] }) {
   if (icon === "badge") {
     return (
-      <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+      <svg
+        viewBox="0 0 28 28"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        aria-hidden="true"
+      >
         <rect x="4" y="3" width="20" height="22" rx="4" />
         <circle cx="14" cy="11" r="3.2" />
-        <path d="M8.5 20c1.2-2.4 3.2-3.4 5.5-3.4s4.3 1 5.5 3.4" strokeLinecap="round" />
+        <path
+          d="M8.5 20c1.2-2.4 3.2-3.4 5.5-3.4s4.3 1 5.5 3.4"
+          strokeLinecap="round"
+        />
       </svg>
     );
   }
   if (icon === "disc") {
     return (
-      <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+      <svg
+        viewBox="0 0 28 28"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        aria-hidden="true"
+      >
         <circle cx="14" cy="14" r="10.5" />
         <circle cx="14" cy="14" r="3.5" />
-        <path d="M14 6.5a7.5 7.5 0 0 1 7.5 7.5" strokeLinecap="round" opacity="0.65" />
+        <path
+          d="M14 6.5a7.5 7.5 0 0 1 7.5 7.5"
+          strokeLinecap="round"
+          opacity="0.65"
+        />
       </svg>
     );
   }
   if (icon === "wave") {
     return (
-      <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <svg
+        viewBox="0 0 28 28"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.7"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+      >
         <path d="M3 14h2.5l2.5-6 3 12 3-9 2.5 6 2.5-3h6" />
       </svg>
     );
   }
   return (
-    <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+    <svg
+      viewBox="0 0 28 28"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      aria-hidden="true"
+    >
       <circle cx="14" cy="14" r="9.5" opacity="0.55" />
-      <ellipse cx="14" cy="14" rx="11.5" ry="4.5" transform="rotate(-24 14 14)" />
+      <ellipse
+        cx="14"
+        cy="14"
+        rx="11.5"
+        ry="4.5"
+        transform="rotate(-24 14 14)"
+      />
       <circle cx="23" cy="10" r="2" fill="currentColor" stroke="none" />
     </svg>
   );
@@ -104,7 +143,8 @@ function CardComposite({ card }: { card: CardItem }) {
         style={{
           ["--deal-bg" as string]: "var(--tint)",
           ["--deal-ink" as string]: "var(--tint-ink)",
-          ["--deal-mute" as string]: "color-mix(in srgb, var(--tint-ink) 78%, transparent)",
+          ["--deal-mute" as string]:
+            "color-mix(in srgb, var(--tint-ink) 78%, transparent)",
           maskImage:
             "radial-gradient(circle at 100% 0%, #000 calc(var(--fill, 0) * 150% - 40%), transparent calc(var(--fill, 0) * 150%))",
           WebkitMaskImage:
@@ -201,7 +241,9 @@ export function HeroDeal() {
     const stage = stageRef.current;
     if (!section || !stage) return;
 
-    const cardEls = Array.from(stage.querySelectorAll<HTMLElement>("[data-card]"));
+    const cardEls = Array.from(
+      stage.querySelectorAll<HTMLElement>("[data-card]"),
+    );
     const lightEl = stage.querySelector<HTMLElement>("[data-light]");
     const introEl = stage.querySelector<HTMLElement>("[data-intro]");
 
@@ -265,15 +307,21 @@ export function HeroDeal() {
       const availH = height * (1 - headroom - footroom);
       const w = isNarrow
         ? Math.min(maxW, 520)
-        : Math.min((maxW - gap * (cols - 1)) / cols, (availH - gap * (rows - 1)) / rows / aspect);
+        : Math.min(
+            (maxW - gap * (cols - 1)) / cols,
+            (availH - gap * (rows - 1)) / rows / aspect,
+          );
       cardSize = { w, h: w * aspect };
 
       const gridW = cols * w + (cols - 1) * gap;
       const gridH = rows * cardSize.h + (rows - 1) * gap;
       panMax = Math.max(0, gridH - availH);
-      const topY = height * headroom + Math.max(0, (availH - gridH) / 2) - height / 2;
+      const topY =
+        height * headroom + Math.max(0, (availH - gridH) / 2) - height / 2;
 
-      sides = cardEls.map((_, idx) => (cols === 1 ? (idx % 2 ? 1 : -1) : idx % cols < cols / 2 ? -1 : 1));
+      sides = cardEls.map((_, idx) =>
+        cols === 1 ? (idx % 2 ? 1 : -1) : idx % cols < cols / 2 ? -1 : 1,
+      );
       targets = cardEls.map((_, idx) => {
         const r = Math.floor(idx / cols);
         const c = idx % cols;
@@ -305,7 +353,9 @@ export function HeroDeal() {
       const start = 0.04;
       const dur = count > 1 ? (0.8 - start) / (1 + (count - 1) * 0.32) : 0.76;
       const stagger = dur * 0.32;
-      const panT = clamp01((progress - (start + dur * 0.8)) / (0.95 - (start + dur * 0.8)));
+      const panT = clamp01(
+        (progress - (start + dur * 0.8)) / (0.95 - (start + dur * 0.8)),
+      );
       const pan = panMax * smoothstep(panT);
       stage.style.setProperty("--pan", pan.toFixed(1));
 
@@ -318,12 +368,20 @@ export function HeroDeal() {
         const eased = 1 - Math.pow(1 - u, 1.45);
         const inv = 1 - eased;
 
-        const p0 = { x: tgt.x + side * width * 0.2, y: height / 2 + cardSize.h * 0.75 + height * 0.08 };
-        const p1 = { x: tgt.x + side * width * 0.03, y: tgt.y - pan + height * 0.3 };
+        const p0 = {
+          x: tgt.x + side * width * 0.2,
+          y: height / 2 + cardSize.h * 0.75 + height * 0.08,
+        };
+        const p1 = {
+          x: tgt.x + side * width * 0.03,
+          y: tgt.y - pan + height * 0.3,
+        };
         const p2 = { x: tgt.x, y: tgt.y - pan };
 
-        const x = inv * inv * p0.x + 2 * inv * eased * p1.x + eased * eased * p2.x;
-        const y = inv * inv * p0.y + 2 * inv * eased * p1.y + eased * eased * p2.y;
+        const x =
+          inv * inv * p0.x + 2 * inv * eased * p1.x + eased * eased * p2.x;
+        const y =
+          inv * inv * p0.y + 2 * inv * eased * p1.y + eased * eased * p2.y;
         const z = Math.sin(Math.PI * u) * 140;
         const k = Math.pow(1 - u, 1.5);
         const rx = 28 * k;
@@ -361,14 +419,26 @@ export function HeroDeal() {
           flatEl.style.visibility = nextFlatVis;
         }
 
-        el.style.setProperty("--r", (side < 0 ? openAngle : closedAngle).toFixed(3));
-        el.style.setProperty("--l", (side < 0 ? closedAngle : openAngle).toFixed(3));
-        const faceDot = Math.cos((ry * Math.PI) / 180) * Math.cos((rx * Math.PI) / 180);
-        el.style.setProperty("--sh", (0.35 * (1 - faceDot * faceDot)).toFixed(3));
+        el.style.setProperty(
+          "--r",
+          (side < 0 ? openAngle : closedAngle).toFixed(3),
+        );
+        el.style.setProperty(
+          "--l",
+          (side < 0 ? closedAngle : openAngle).toFixed(3),
+        );
+        const faceDot =
+          Math.cos((ry * Math.PI) / 180) * Math.cos((rx * Math.PI) / 180);
+        el.style.setProperty(
+          "--sh",
+          (0.35 * (1 - faceDot * faceDot)).toFixed(3),
+        );
         const edgeShade = Math.min(0.32, curlAmt / 320).toFixed(3);
         el.style.setProperty("--edge-r", side < 0 ? edgeShade : "0");
         el.style.setProperty("--edge-l", side < 0 ? "0" : edgeShade);
-        const fill = smoothstep(clamp01(u / 0.55)) * (1 - smoothstep(clamp01((raw - 0.95) / 0.4)));
+        const fill =
+          smoothstep(clamp01(u / 0.55)) *
+          (1 - smoothstep(clamp01((raw - 0.95) / 0.4)));
         el.style.setProperty("--fill", fill.toFixed(3));
         form += smoothstep(clamp01((u - 0.6) / 0.4)) / count;
       });
@@ -389,9 +459,14 @@ export function HeroDeal() {
       const dt = Math.min(0.05, (now - lastTime) / 1000);
       lastTime = now;
 
-      const targetP = clamp01((window.scrollY - sectionTop) / sectionScrollable);
+      const targetP = clamp01(
+        (window.scrollY - sectionTop) / sectionScrollable,
+      );
       if (dirty || Math.abs(progress - targetP) > 1e-4) {
-        progress = progress < 0 ? targetP : progress + (targetP - progress) * (1 - Math.exp(-dt * 7));
+        progress =
+          progress < 0
+            ? targetP
+            : progress + (targetP - progress) * (1 - Math.exp(-dt * 7));
         paint();
         dirty = false;
       }

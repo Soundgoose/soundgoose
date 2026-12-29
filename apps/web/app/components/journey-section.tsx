@@ -4,11 +4,51 @@ import { useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
 
 const PORTRAITS = [
-  { hair: "long", beard: false, glasses: false, skin: "#d6d0c9", hairC: "#8d7f6c", shirt: "#7b7b7b", bg: "#e6e3df" },
-  { hair: "buzz", beard: false, glasses: true, skin: "#a7a19a", hairC: "#3d3c3a", shirt: "#1f1f1f", bg: "#cfcfcf" },
-  { hair: "bun", beard: false, glasses: true, skin: "#9a8f84", hairC: "#1e1d1c", shirt: "#5a5a5a", bg: "#dedbd6" },
-  { hair: "curly", beard: false, glasses: false, skin: "#7f746a", hairC: "#1a1918", shirt: "#8a8a8a", bg: "#d3d0cb" },
-  { hair: "side", beard: true, glasses: true, skin: "#c7c0b8", hairC: "#5b5650", shirt: "#2c2c2c", bg: "#e1ded9" },
+  {
+    hair: "long",
+    beard: false,
+    glasses: false,
+    skin: "#d6d0c9",
+    hairC: "#8d7f6c",
+    shirt: "#7b7b7b",
+    bg: "#e6e3df",
+  },
+  {
+    hair: "buzz",
+    beard: false,
+    glasses: true,
+    skin: "#a7a19a",
+    hairC: "#3d3c3a",
+    shirt: "#1f1f1f",
+    bg: "#cfcfcf",
+  },
+  {
+    hair: "bun",
+    beard: false,
+    glasses: true,
+    skin: "#9a8f84",
+    hairC: "#1e1d1c",
+    shirt: "#5a5a5a",
+    bg: "#dedbd6",
+  },
+  {
+    hair: "curly",
+    beard: false,
+    glasses: false,
+    skin: "#7f746a",
+    hairC: "#1a1918",
+    shirt: "#8a8a8a",
+    bg: "#d3d0cb",
+  },
+  {
+    hair: "side",
+    beard: true,
+    glasses: true,
+    skin: "#c7c0b8",
+    hairC: "#5b5650",
+    shirt: "#2c2c2c",
+    bg: "#e1ded9",
+  },
 ] as const;
 
 const AVATAR_NODES = [
@@ -27,25 +67,97 @@ const DIST_NODES = [
   { x: 234, y: 116 },
 ] as const;
 
-const FEED_VALUES = [22, 37, 25, 52, 34, 43, 33, 56, 46, 32, 58, 39, 28, 45, 31, 21];
+const FEED_VALUES = [
+  22, 37, 25, 52, 34, 43, 33, 56, 46, 32, 58, 39, 28, 45, 31, 21,
+];
 const FORECAST_FROM = 10;
 
 function GooseGlyph({ size = 16 }: { size?: number }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 112 72" fill="none" aria-hidden="true">
-      <rect x="7" y="34" width="7.5" height="18" rx="3.75" fill="currentColor" />
-      <rect x="19" y="23" width="7.5" height="33" rx="3.75" fill="currentColor" />
-      <rect x="31" y="13" width="7.5" height="45" rx="3.75" fill="currentColor" />
-      <rect x="43" y="24" width="7.5" height="35" rx="3.75" fill="currentColor" />
-      <rect x="55" y="17" width="7.5" height="46" rx="3.75" fill="currentColor" />
-      <rect x="67" y="12" width="7.5" height="42" rx="3.75" fill="currentColor" />
-      <rect x="79" y="20" width="7.5" height="24" rx="3.75" fill="currentColor" />
-      <rect x="91" y="26" width="7.5" height="14" rx="3.75" fill="currentColor" />
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 112 72"
+      fill="none"
+      aria-hidden="true"
+    >
+      <rect
+        x="7"
+        y="34"
+        width="7.5"
+        height="18"
+        rx="3.75"
+        fill="currentColor"
+      />
+      <rect
+        x="19"
+        y="23"
+        width="7.5"
+        height="33"
+        rx="3.75"
+        fill="currentColor"
+      />
+      <rect
+        x="31"
+        y="13"
+        width="7.5"
+        height="45"
+        rx="3.75"
+        fill="currentColor"
+      />
+      <rect
+        x="43"
+        y="24"
+        width="7.5"
+        height="35"
+        rx="3.75"
+        fill="currentColor"
+      />
+      <rect
+        x="55"
+        y="17"
+        width="7.5"
+        height="46"
+        rx="3.75"
+        fill="currentColor"
+      />
+      <rect
+        x="67"
+        y="12"
+        width="7.5"
+        height="42"
+        rx="3.75"
+        fill="currentColor"
+      />
+      <rect
+        x="79"
+        y="20"
+        width="7.5"
+        height="24"
+        rx="3.75"
+        fill="currentColor"
+      />
+      <rect
+        x="91"
+        y="26"
+        width="7.5"
+        height="14"
+        rx="3.75"
+        fill="currentColor"
+      />
     </svg>
   );
 }
 
-function Portrait({ index, size = 22, uid }: { index: number; size?: number; uid: string }) {
+function Portrait({
+  index,
+  size = 22,
+  uid,
+}: {
+  index: number;
+  size?: number;
+  uid: string;
+}) {
   const o = PORTRAITS[index % PORTRAITS.length]!;
   const gradId = `${uid}pt${index}`;
   return (
@@ -76,22 +188,39 @@ function Portrait({ index, size = 22, uid }: { index: number; size?: number; uid
       <path d="M27.5 44c3 2.5 6 2.5 9 0v3h-9z" fill="#000" opacity=".12" />
       <ellipse cx="32" cy="28" rx="11" ry="13" fill={o.skin} />
       {o.hair === "buzz" && (
-        <path d="M21.5 24c.5-8 5-11.5 10.5-11.5S42 16 42.5 24c-3-3-6.5-4-10.5-4s-7.5 1-10.5 4z" fill={o.hairC} opacity=".85" />
+        <path
+          d="M21.5 24c.5-8 5-11.5 10.5-11.5S42 16 42.5 24c-3-3-6.5-4-10.5-4s-7.5 1-10.5 4z"
+          fill={o.hairC}
+          opacity=".85"
+        />
       )}
       {o.hair === "bun" && (
         <>
           <circle cx="32" cy="11" r="6" fill={o.hairC} />
-          <path d="M21 26c0-10 5-14 11-14s11 4 11 14c-2-5-6-7.5-11-7.5S23 21 21 26z" fill={o.hairC} />
+          <path
+            d="M21 26c0-10 5-14 11-14s11 4 11 14c-2-5-6-7.5-11-7.5S23 21 21 26z"
+            fill={o.hairC}
+          />
         </>
       )}
       {o.hair === "long" && (
-        <path d="M21 27c0-10 5-15 11-15s11 5 11 15c-3-6-8-8-14-7-3 .5-6 3-8 7z" fill={o.hairC} />
+        <path
+          d="M21 27c0-10 5-15 11-15s11 5 11 15c-3-6-8-8-14-7-3 .5-6 3-8 7z"
+          fill={o.hairC}
+        />
       )}
       {o.hair === "side" && (
-        <path d="M21 26c-1-9 5-14 12-14 6 0 11 4 10 12-4-5-10-6-17-3-2 1-4 3-5 5z" fill={o.hairC} />
+        <path
+          d="M21 26c-1-9 5-14 12-14 6 0 11 4 10 12-4-5-10-6-17-3-2 1-4 3-5 5z"
+          fill={o.hairC}
+        />
       )}
       {o.beard && (
-        <path d="M21.5 30c1 9 5 12 10.5 12s9.5-3 10.5-12c-2 4-5 5-10.5 5s-8.5-1-10.5-5z" fill={o.hairC} opacity=".9" />
+        <path
+          d="M21.5 30c1 9 5 12 10.5 12s9.5-3 10.5-12c-2 4-5 5-10.5 5s-8.5-1-10.5-5z"
+          fill={o.hairC}
+          opacity=".9"
+        />
       )}
       <circle cx="27.5" cy="28" r="1.2" fill="#1a1a1a" />
       <circle cx="36.5" cy="28" r="1.2" fill="#1a1a1a" />
@@ -102,7 +231,14 @@ function Portrait({ index, size = 22, uid }: { index: number; size?: number; uid
           <path d="M31.1 28h1.8" />
         </g>
       )}
-      <path d="M29 34.5c1.8 1.2 4.2 1.2 6 0" fill="none" stroke="#1a1a1a" strokeWidth="1" strokeLinecap="round" opacity=".7" />
+      <path
+        d="M29 34.5c1.8 1.2 4.2 1.2 6 0"
+        fill="none"
+        stroke="#1a1a1a"
+        strokeWidth="1"
+        strokeLinecap="round"
+        opacity=".7"
+      />
     </svg>
   );
 }
@@ -110,7 +246,17 @@ function Portrait({ index, size = 22, uid }: { index: number; size?: number; uid
 function ToolIcon({ index }: { index: number }) {
   if (index === 0) {
     return (
-      <svg x="-8" y="-8" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+      <svg
+        x="-8"
+        y="-8"
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        aria-hidden="true"
+      >
         <path d="M9 18V5l12-2v13" />
         <circle cx="6" cy="18" r="3" />
         <circle cx="18" cy="16" r="3" />
@@ -119,7 +265,17 @@ function ToolIcon({ index }: { index: number }) {
   }
   if (index === 1) {
     return (
-      <svg x="-8" y="-8" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+      <svg
+        x="-8"
+        y="-8"
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        aria-hidden="true"
+      >
         <rect x="3" y="3" width="18" height="18" rx="3" />
         <circle cx="9" cy="9" r="2" />
         <path d="m21 15-5-5L5 21" />
@@ -128,21 +284,46 @@ function ToolIcon({ index }: { index: number }) {
   }
   if (index === 2) {
     return (
-      <svg x="-8" y="-8" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+      <svg
+        x="-8"
+        y="-8"
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.6"
+        aria-hidden="true"
+      >
         <rect x="3" y="4" width="18" height="18" rx="2" />
         <path d="M16 2v4M8 2v4M3 10h18" />
       </svg>
     );
   }
   return (
-    <svg x="-8" y="-8" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+    <svg
+      x="-8"
+      y="-8"
+      width="16"
+      height="16"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.6"
+      aria-hidden="true"
+    >
       <circle cx="12" cy="12" r="9" />
       <circle cx="12" cy="12" r="2.5" />
     </svg>
   );
 }
 
-function buildChartPath(values: number[], width: number, height: number, pad: number) {
+function buildChartPath(
+  values: number[],
+  width: number,
+  height: number,
+  pad: number,
+) {
   const min = Math.min(...values);
   const max = Math.max(...values);
   const range = Math.max(1, max - min);
@@ -220,7 +401,12 @@ export function JourneySection() {
 
   const chartW = 300;
   const chartH = 130;
-  const { line, area, points } = buildChartPath(FEED_VALUES, chartW, chartH, 14);
+  const { line, area, points } = buildChartPath(
+    FEED_VALUES,
+    chartW,
+    chartH,
+    14,
+  );
   const activePointIdx = chartIdx >= 0 ? chartIdx : points.length - 1;
   const activePt = points[activePointIdx]!;
   const lastPt = points[points.length - 1]!;
@@ -262,7 +448,10 @@ export function JourneySection() {
           <div className="ib-bento">
             {/* EPK wide card */}
             <div id="epk" className="ib-frame ib-frame-hover ib-wide">
-              <div className="ib-card" style={{ padding: 0, overflow: "hidden" }}>
+              <div
+                className="ib-card"
+                style={{ padding: 0, overflow: "hidden" }}
+              >
                 <svg
                   className="ib-diagram"
                   viewBox="0 0 640 178"
@@ -270,17 +459,51 @@ export function JourneySection() {
                   aria-label="Artists bring their stories and music together in a Soundgoose press kit"
                 >
                   <defs>
-                    <radialGradient id={`${rawUid}glow`} cx="320" cy="110" r="190" gradientUnits="userSpaceOnUse">
-                      <stop offset="0" stopColor="var(--ib-raise)" stopOpacity="1" />
-                      <stop offset="1" stopColor="var(--ib-raise)" stopOpacity="0" />
+                    <radialGradient
+                      id={`${rawUid}glow`}
+                      cx="320"
+                      cy="110"
+                      r="190"
+                      gradientUnits="userSpaceOnUse"
+                    >
+                      <stop
+                        offset="0"
+                        stopColor="var(--ib-raise)"
+                        stopOpacity="1"
+                      />
+                      <stop
+                        offset="1"
+                        stopColor="var(--ib-raise)"
+                        stopOpacity="0"
+                      />
                     </radialGradient>
-                    <linearGradient id={`${rawUid}rays`} x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0" stopColor="var(--ib-line-strong)" stopOpacity=".55" />
-                      <stop offset="1" stopColor="var(--ib-line-strong)" stopOpacity="0" />
+                    <linearGradient
+                      id={`${rawUid}rays`}
+                      x1="0"
+                      y1="0"
+                      x2="0"
+                      y2="1"
+                    >
+                      <stop
+                        offset="0"
+                        stopColor="var(--ib-line-strong)"
+                        stopOpacity=".55"
+                      />
+                      <stop
+                        offset="1"
+                        stopColor="var(--ib-line-strong)"
+                        stopOpacity="0"
+                      />
                     </linearGradient>
                   </defs>
 
-                  <rect x="0" y="0" width="640" height="178" fill={`url(#${rawUid}glow)`} />
+                  <rect
+                    x="0"
+                    y="0"
+                    width="640"
+                    height="178"
+                    fill={`url(#${rawUid}glow)`}
+                  />
                   {[-62, -38, -14, 14, 38, 62].map((deg, idx) => (
                     <path
                       key={idx}
@@ -291,8 +514,17 @@ export function JourneySection() {
                   ))}
 
                   {/* Left avatars cluster */}
-                  <g onMouseEnter={() => setEpkHover("left")} onMouseLeave={() => setEpkHover("")}>
-                    <rect x="20" y="8" width="170" height="130" fill="transparent" />
+                  <g
+                    onMouseEnter={() => setEpkHover("left")}
+                    onMouseLeave={() => setEpkHover("")}
+                  >
+                    <rect
+                      x="20"
+                      y="8"
+                      width="170"
+                      height="130"
+                      fill="transparent"
+                    />
                     {AVATAR_NODES.map((node, idx) => (
                       <line
                         key={idx}
@@ -306,20 +538,47 @@ export function JourneySection() {
                     ))}
                     <g transform="translate(91,57)">
                       <rect width="26" height="26" rx="5" className="ib-node" />
-                      <g transform="translate(5,5)" style={{ color: "var(--ib-ink)" }}>
+                      <g
+                        transform="translate(5,5)"
+                        style={{ color: "var(--ib-ink)" }}
+                      >
                         <GooseGlyph size={16} />
                       </g>
                     </g>
                     {AVATAR_NODES.map((node, idx) => (
-                      <g key={node.name} className="ib-av" tabIndex={0} role="img" aria-label={node.name}>
-                        <svg x={node.x - 11} y={node.y - 11} width="22" height="22" viewBox="0 0 22 22" overflow="visible">
+                      <g
+                        key={node.name}
+                        className="ib-av"
+                        tabIndex={0}
+                        role="img"
+                        aria-label={node.name}
+                      >
+                        <svg
+                          x={node.x - 11}
+                          y={node.y - 11}
+                          width="22"
+                          height="22"
+                          viewBox="0 0 22 22"
+                          overflow="visible"
+                        >
                           <clipPath id={`${rawUid}avc${idx}`}>
                             <circle cx="11" cy="11" r="11" />
                           </clipPath>
                           <g clipPath={`url(#${rawUid}avc${idx})`}>
-                            <Portrait index={idx} size={22} uid={`${rawUid}f`} />
+                            <Portrait
+                              index={idx}
+                              size={22}
+                              uid={`${rawUid}f`}
+                            />
                           </g>
-                          <circle cx="11" cy="11" r="10.5" fill="none" stroke="var(--ib-paper)" strokeWidth="1.5" />
+                          <circle
+                            cx="11"
+                            cy="11"
+                            r="10.5"
+                            fill="none"
+                            stroke="var(--ib-paper)"
+                            strokeWidth="1.5"
+                          />
                         </svg>
                         <circle
                           cx={node.x + 8}
@@ -329,7 +588,10 @@ export function JourneySection() {
                           stroke="var(--ib-paper)"
                           className={idx === 4 ? undefined : "ib-presence"}
                         />
-                        <g className="ib-av-tip" transform={`translate(${node.x},${node.y - 18})`}>
+                        <g
+                          className="ib-av-tip"
+                          transform={`translate(${node.x},${node.y - 18})`}
+                        >
                           <rect
                             x={-node.name.length * 2.45 - 6}
                             y="-9"
@@ -397,9 +659,14 @@ export function JourneySection() {
                       height="44"
                       rx="6"
                       className="ib-node"
-                      style={{ filter: "drop-shadow(0 6px 10px rgba(0,0,0,.08))" }}
+                      style={{
+                        filter: "drop-shadow(0 6px 10px rgba(0,0,0,.08))",
+                      }}
                     />
-                    <g transform="translate(13,14)" style={{ color: "var(--ib-ink)" }}>
+                    <g
+                      transform="translate(13,14)"
+                      style={{ color: "var(--ib-ink)" }}
+                    >
                       <GooseGlyph size={16} />
                     </g>
                     <text
@@ -415,11 +682,19 @@ export function JourneySection() {
                     >
                       SOUNDGOOSE
                     </text>
-                    <path d="M100 18l4 4-4 4" fill="none" stroke="var(--ib-muted)" strokeWidth="1.3" />
+                    <path
+                      d="M100 18l4 4-4 4"
+                      fill="none"
+                      stroke="var(--ib-muted)"
+                      strokeWidth="1.3"
+                    />
                   </g>
 
                   {/* Fanned EPK sheet stack */}
-                  <g onMouseEnter={() => setEpkHover("right")} onMouseLeave={() => setEpkHover("")}>
+                  <g
+                    onMouseEnter={() => setEpkHover("right")}
+                    onMouseLeave={() => setEpkHover("")}
+                  >
                     {[2, 1, 0].map((c) => (
                       <g
                         key={epkStep - c}
@@ -436,12 +711,40 @@ export function JourneySection() {
                           />
                           {c === 0 && (
                             <>
-                              <text x="10" y="16" fontSize="8" fill="var(--ib-muted)" fontFamily="var(--ib-mono)">
+                              <text
+                                x="10"
+                                y="16"
+                                fontSize="8"
+                                fill="var(--ib-muted)"
+                                fontFamily="var(--ib-mono)"
+                              >
                                 {`ARTIST EPK   /   ${["BIO", "TRACKS", "STORY"][epkStep % 3]}`}
                               </text>
-                              <rect x="10" y="24" width="64" height="5" rx="1" fill="var(--ib-ink)" opacity=".75" />
-                              <rect x="10" y="33" width="92" height="3" rx="1" fill="var(--ib-line-strong)" />
-                              <rect x="10" y="39" width="80" height="3" rx="1" fill="var(--ib-line-strong)" />
+                              <rect
+                                x="10"
+                                y="24"
+                                width="64"
+                                height="5"
+                                rx="1"
+                                fill="var(--ib-ink)"
+                                opacity=".75"
+                              />
+                              <rect
+                                x="10"
+                                y="33"
+                                width="92"
+                                height="3"
+                                rx="1"
+                                fill="var(--ib-line-strong)"
+                              />
+                              <rect
+                                x="10"
+                                y="39"
+                                width="80"
+                                height="3"
+                                rx="1"
+                                fill="var(--ib-line-strong)"
+                              />
                               {[18, 26, 14, 30, 22, 34].map((h, bIdx) => (
                                 <rect
                                   key={bIdx}
@@ -453,7 +756,11 @@ export function JourneySection() {
                                   opacity={0.25 + bIdx * 0.12}
                                 />
                               ))}
-                              <path d="M92 64h34M92 72h28M92 80h32" stroke="var(--ib-line-strong)" strokeWidth="2.5" />
+                              <path
+                                d="M92 64h34M92 72h28M92 80h32"
+                                stroke="var(--ib-line-strong)"
+                                strokeWidth="2.5"
+                              />
                             </>
                           )}
                         </g>
@@ -467,8 +774,8 @@ export function JourneySection() {
                     <h3>Your identity. Your EPK.</h3>
                     <p>
                       Give people a way to get to know you. Bring your story,
-                      artist identity and selected music together in an electronic
-                      press kit.
+                      artist identity and selected music together in an
+                      electronic press kit.
                     </p>
                   </div>
                   <div>
@@ -519,9 +826,14 @@ export function JourneySection() {
                       height="34"
                       rx="7"
                       className="ib-node"
-                      style={{ filter: "drop-shadow(0 4px 8px rgba(0,0,0,.08))" }}
+                      style={{
+                        filter: "drop-shadow(0 4px 8px rgba(0,0,0,.08))",
+                      }}
                     />
-                    <g transform="translate(8,8)" style={{ color: "var(--ib-ink)" }}>
+                    <g
+                      transform="translate(8,8)"
+                      style={{ color: "var(--ib-ink)" }}
+                    >
                       <GooseGlyph size={18} />
                     </g>
                   </g>
@@ -546,7 +858,10 @@ export function JourneySection() {
                         rx="6"
                         className="ib-node"
                       />
-                      <g transform={`translate(${node.x},${node.y})`} style={{ color: "var(--ib-ink)" }}>
+                      <g
+                        transform={`translate(${node.x},${node.y})`}
+                        style={{ color: "var(--ib-ink)" }}
+                      >
                         <ToolIcon index={idx} />
                       </g>
                       <text
@@ -616,16 +931,34 @@ export function JourneySection() {
                     if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
                       e.preventDefault();
                       setChartIdx(
-                        clamp(activePointIdx + (e.key === "ArrowRight" ? 1 : -1), 0, FEED_VALUES.length - 1),
+                        clamp(
+                          activePointIdx + (e.key === "ArrowRight" ? 1 : -1),
+                          0,
+                          FEED_VALUES.length - 1,
+                        ),
                       );
                     }
                   }}
                   onBlur={() => setChartIdx(-1)}
                 >
                   <defs>
-                    <linearGradient id={`${rawUid}area`} x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0" stopColor="var(--ib-ink)" stopOpacity=".14" />
-                      <stop offset="1" stopColor="var(--ib-ink)" stopOpacity="0" />
+                    <linearGradient
+                      id={`${rawUid}area`}
+                      x1="0"
+                      y1="0"
+                      x2="0"
+                      y2="1"
+                    >
+                      <stop
+                        offset="0"
+                        stopColor="var(--ib-ink)"
+                        stopOpacity=".14"
+                      />
+                      <stop
+                        offset="1"
+                        stopColor="var(--ib-ink)"
+                        stopOpacity="0"
+                      />
                     </linearGradient>
                   </defs>
                   {[0.25, 0.5, 0.75].map((ratio) => (
@@ -697,7 +1030,14 @@ export function JourneySection() {
                   <g
                     transform={`translate(${clamp(activePt[0], 40, chartW - 40)},${activePt[1] < 34 ? activePt[1] + 22 : activePt[1] - 12})`}
                   >
-                    <rect x="-30" y="-11" width="60" height="15" rx="2" fill="var(--ib-inv)" />
+                    <rect
+                      x="-30"
+                      y="-11"
+                      width="60"
+                      height="15"
+                      rx="2"
+                      fill="var(--ib-inv)"
+                    />
                     <text
                       x="0"
                       y="-1"

@@ -65,7 +65,10 @@ export default async function AccessPage({ searchParams }: AccessPageProps) {
             <h1 className="text-3xl font-normal tracking-tight sm:text-4xl">
               {config.title}
             </h1>
-            <p className="text-sm leading-relaxed sm:text-base" style={{ color: "var(--secondary)" }}>
+            <p
+              className="text-sm leading-relaxed sm:text-base"
+              style={{ color: "var(--secondary)" }}
+            >
               Enter the passcode to continue.
             </p>
           </div>
@@ -82,7 +85,10 @@ export default async function AccessPage({ searchParams }: AccessPageProps) {
           <AccessForm nextPath={nextPath} />
         </div>
 
-        <p className="text-center text-xs font-mono-label" style={{ color: "var(--secondary)" }}>
+        <p
+          className="text-center text-xs font-mono-label"
+          style={{ color: "var(--secondary)" }}
+        >
           Session stays unlocked for 7 days on this device.
         </p>
       </div>

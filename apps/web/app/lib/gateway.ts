@@ -30,10 +30,8 @@ export function getGatewayConfig(): GatewayConfig {
     process.env.STAGING_PASSCODE ??
     ""
   ).trim();
-  const signingSecret = (
-    process.env.GATEWAY_SESSION_SECRET?.trim() ||
-    `sg-gateway-v1:${passcode}`
-  );
+  const signingSecret =
+    process.env.GATEWAY_SESSION_SECRET?.trim() || `sg-gateway-v1:${passcode}`;
   const cookieName =
     process.env.GATEWAY_COOKIE_NAME?.trim() || DEFAULT_COOKIE_NAME;
   const title = process.env.GATEWAY_TITLE?.trim() || "Soundgoose Access";
@@ -132,7 +130,10 @@ export async function verifySessionToken(
   const payload = token.slice(0, dotIdx);
   const sigHex = token.slice(dotIdx + 1);
   const expiresAt = Number(payload);
-  if (!Number.isFinite(expiresAt) || expiresAt < Math.floor(Date.now() / 1000)) {
+  if (
+    !Number.isFinite(expiresAt) ||
+    expiresAt < Math.floor(Date.now() / 1000)
+  ) {
     return false;
   }
 

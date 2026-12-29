@@ -48,7 +48,8 @@ export default function HomePage() {
               Building a life in music takes a lot more than uploading a track.
               It means finding opportunities, meeting the right people, sharing
               ideas and building an audience over time. We are looking at how to
-              bring more of those pieces closer together for independent artists.
+              bring more of those pieces closer together for independent
+              artists.
             </p>
           </details>
         </div>

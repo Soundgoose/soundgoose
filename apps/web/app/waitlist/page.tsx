@@ -12,9 +12,12 @@ interface WaitlistPageProps {
   searchParams: Promise<{ interest?: string }>;
 }
 
-export default async function WaitlistPage({ searchParams }: WaitlistPageProps) {
+export default async function WaitlistPage({
+  searchParams,
+}: WaitlistPageProps) {
   const params = await searchParams;
-  const interest = typeof params.interest === "string" ? params.interest : undefined;
+  const interest =
+    typeof params.interest === "string" ? params.interest : undefined;
 
   return (
     <main className="min-h-dvh pt-36 pb-24 sm:pt-44 sm:pb-32">
@@ -76,7 +79,10 @@ export default async function WaitlistPage({ searchParams }: WaitlistPageProps) 
             <span className="kicker" style={{ fontSize: "0.85rem" }}>
               What you are joining
             </span>
-            <ul className="space-y-1.5" style={{ listStyle: "none", margin: 0, padding: 0 }}>
+            <ul
+              className="space-y-1.5"
+              style={{ listStyle: "none", margin: 0, padding: 0 }}
+            >
               <li>Electronic Press Kit (EPK)</li>
               <li>Music Distribution</li>
               <li>Artist Feed</li>

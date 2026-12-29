@@ -102,7 +102,8 @@ export function SubpageShell({
               className="flex flex-col gap-3 rounded-3xl p-7"
               style={{
                 border: "1px solid var(--line)",
-                background: "color-mix(in srgb, var(--paper) 88%, var(--cream) 12%)",
+                background:
+                  "color-mix(in srgb, var(--paper) 88%, var(--cream) 12%)",
                 boxShadow: "var(--shine)",
               }}
             >
