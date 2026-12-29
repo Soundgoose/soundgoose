@@ -3,29 +3,29 @@
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
 import { joinWaitlist } from "../actions";
+import { INTEREST_OPTIONS, normalizeInterest } from "./interests";
 
 interface WaitlistFormProps {
   initialInterest?: string;
 }
 
-const ROLE_OPTIONS = ["Artist", "Musician", "Producer", "Other"] as const;
-const INTEREST_OPTIONS = [
-  "Electronic Press Kit (EPK)",
-  "Music Distribution",
-  "Artist Feed",
-  "Full Platform",
+const OTHER_ROLE = "Other (Please specify)";
+const ROLE_OPTIONS = [
+  "Music Producer",
+  "DJ",
+  "Singer",
+  "Songwriter",
+  "Band / Duo",
+  OTHER_ROLE,
 ] as const;
 
 export function WaitlistForm({ initialInterest }: WaitlistFormProps) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [role, setRole] = useState("");
-  const [interest, setInterest] = useState(
-    INTEREST_OPTIONS.includes(
-      initialInterest as (typeof INTEREST_OPTIONS)[number],
-    )
-      ? (initialInterest as string)
-      : "",
+  const [otherRole, setOtherRole] = useState("");
+  const [interest, setInterest] = useState<string>(
+    () => normalizeInterest(initialInterest) || "Full Platform",
   );
   const [musicLink, setMusicLink] = useState("");
   const [consent, setConsent] = useState(false);
@@ -57,10 +57,13 @@ export function WaitlistForm({ initialInterest }: WaitlistFormProps) {
 
     setSubmitting(true);
     try {
+      const resolvedRole =
+        role === OTHER_ROLE ? otherRole.trim() || "Other" : role;
       const result = await joinWaitlist(email, {
         artist_name: name.trim(),
         music_link: musicLink.trim() || undefined,
-        utm_content: [role, interest].filter(Boolean).join(" | ") || undefined,
+        utm_content:
+          [resolvedRole, interest].filter(Boolean).join(" | ") || undefined,
       });
 
       if (!result.ok) {
@@ -245,7 +248,6 @@ export function WaitlistForm({ initialInterest }: WaitlistFormProps) {
                 paddingRight: "38px",
               }}
             >
-              <option value="">Select focus</option>
               {INTEREST_OPTIONS.map((opt) => (
                 <option key={opt} value={opt}>
                   {opt}
@@ -270,6 +272,25 @@ export function WaitlistForm({ initialInterest }: WaitlistFormProps) {
           </span>
         </label>
       </div>
+
+      {role === OTHER_ROLE && (
+        <label
+          htmlFor="wl-role-other"
+          style={{ fontSize: "0.92rem", fontWeight: 440 }}
+        >
+          Specify your role
+          <input
+            id="wl-role-other"
+            name="role_other"
+            type="text"
+            disabled={submitting}
+            value={otherRole}
+            onChange={(e) => setOtherRole(e.target.value)}
+            placeholder="e.g. Mixing engineer, vocalist, manager"
+            style={inputStyle}
+          />
+        </label>
+      )}
 
       <label htmlFor="wl-link" style={{ fontSize: "0.92rem", fontWeight: 440 }}>
         Music or social link (optional)

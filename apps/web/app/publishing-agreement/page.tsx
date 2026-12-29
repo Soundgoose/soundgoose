@@ -13,7 +13,7 @@ export default function PublishingAgreementPage() {
       eyebrow="Legal · Publishing Agreement"
       title="Publishing"
       accent="Agreement."
-      description="Key principles behind Soundgoose publishing and distribution terms. The complete publishing agreement will be available when Distribution opens to artists."
+      description="Key principles behind Soundgoose publishing terms. The complete publishing agreement will be available when Distribute opens to artists."
       ctaLabel="Back to home"
       ctaHref="/"
       items={[
@@ -31,9 +31,9 @@ export default function PublishingAgreementPage() {
         },
         {
           tag: "Availability",
-          title: "Coming with Distribution",
+          title: "Coming with Distribute",
           description:
-            "Detailed publishing documentation and opt-in agreements will launch alongside Soundgoose Distribution.",
+            "Detailed publishing documentation and opt-in agreements will launch alongside Soundgoose Distribute.",
         },
       ]}
     />

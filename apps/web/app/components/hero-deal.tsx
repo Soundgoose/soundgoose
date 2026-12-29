@@ -21,25 +21,25 @@ const CARDS: CardItem[] = [
   {
     label: "Electronic Press Kit",
     description: "Your story, identity and selected music in one place.",
-    href: "/epk",
+    href: "/features/epk",
     icon: "badge",
   },
   {
     label: "Artist Feed",
     description: "Share rough demos, verses and the work behind your songs.",
-    href: "/artist-feed",
+    href: "/features/artist-feed",
     icon: "wave",
   },
   {
-    label: "Collaborations",
+    label: "Collabs",
     description: "Find artists, producers and songwriters to build with.",
-    href: "/collaborations",
+    href: "/features/collab",
     icon: "orbit",
   },
   {
-    label: "Distribution",
+    label: "Distribute",
     description: "Prepare to take your music from the studio to release.",
-    href: "/distribute",
+    href: "/features/distribute",
     icon: "disc",
     badge: "Coming Soon",
   },
@@ -579,16 +579,21 @@ export function HeroDeal() {
         {/* Hero intro */}
         <div className="intro center" data-intro="">
           <div className="hero-copy">
-            <h1 className="rise">
-              Your music journey <em>deserves more.</em>
+            <h1 className="hero-headline">
+              <span className="hero-line">
+                <span className="hero-line-inner">Your music journey</span>
+              </span>
+              <span className="hero-line">
+                <em className="hero-line-inner hero-line-em">deserves more.</em>
+              </span>
             </h1>
-            <p className="rise">
+            <p className="hero-sub">
               A home for independent artists to share their story, release their
               music and show how each song comes together.
             </p>
             <div className="actions rise">
               <Link href="/waitlist" className="btn hero-cta-pop hero-cta-fly">
-                Join the Waitlist
+                Join Waitlist
               </Link>
               <a
                 href="#journey"
