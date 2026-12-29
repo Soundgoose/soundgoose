@@ -516,7 +516,7 @@ button.glass:active {
   top: calc(100% + 14px);
   left: 50%;
   transform: translate(-50%, -6px);
-  min-width: 176px;
+  min-width: 272px;
   padding: 6px;
   border-radius: 18px;
   border: 1px solid rgba(243, 238, 226, 0.2);
@@ -545,17 +545,25 @@ button.glass:active {
 }
 .rail .rail-sublink {
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
   padding: 10px 14px;
   border-radius: 12px;
-  white-space: nowrap;
+  white-space: normal;
   text-align: left;
-  line-height: 1.2;
+  line-height: 1.25;
 }
 .rail-sublink-title {
   font-size: 0.93rem;
-  font-weight: 450;
+  font-weight: 500;
   letter-spacing: -0.012em;
+}
+.rail-sublink-desc {
+  font-size: 0.8rem;
+  font-weight: 400;
+  line-height: 1.35;
+  color: rgba(243, 238, 226, 0.68);
 }
 
 .site-head:not(.light) .glass {

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { normalizeInterest } from "./interests";
 import { WaitlistForm } from "./waitlist-form";
 
 export const metadata: Metadata = {
@@ -16,8 +17,9 @@ export default async function WaitlistPage({
   searchParams,
 }: WaitlistPageProps) {
   const params = await searchParams;
-  const interest =
+  const rawInterest =
     typeof params.interest === "string" ? params.interest : undefined;
+  const interest = normalizeInterest(rawInterest) || undefined;
 
   return (
     <main className="min-h-dvh pt-36 pb-24 sm:pt-44 sm:pb-32">
@@ -66,28 +68,6 @@ export default async function WaitlistPage({
               ? `Join the waitlist for ${interest}. The first 100 artists get free early pro access.`
               : "Soundgoose is being built for independent artists. The first 100 artists get free early pro access."}
           </p>
-
-          <div
-            className="space-y-2.5 p-5 text-sm leading-relaxed"
-            style={{
-              border: "1px solid var(--line)",
-              borderRadius: "20px",
-              background: "color-mix(in srgb, var(--paper) 96%, white)",
-              color: "var(--secondary)",
-            }}
-          >
-            <span className="kicker" style={{ fontSize: "0.85rem" }}>
-              What you are joining
-            </span>
-            <ul
-              className="space-y-1.5"
-              style={{ listStyle: "none", margin: 0, padding: 0 }}
-            >
-              <li>Electronic Press Kit (EPK)</li>
-              <li>Music Distribution</li>
-              <li>Artist Feed</li>
-            </ul>
-          </div>
         </div>
 
         <WaitlistForm initialInterest={interest} />

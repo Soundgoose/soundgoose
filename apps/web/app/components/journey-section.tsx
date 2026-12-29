@@ -929,14 +929,14 @@ export function JourneySection() {
 
               <div className="ib-bento-body">
                 <div className="ib-bento-copy">
-                  <h3>Your identity. Your EPK.</h3>
+                  <h3>Your identity. Your E-Press Kit.</h3>
                   <p>
                     Bring your story, press photos, and selected tracks together
-                    in one shareable electronic press kit.
+                    in one shareable E-Press Kit.
                   </p>
                 </div>
-                <Link href="/epk" className="btn soft ib-bento-cta">
-                  Explore EPK
+                <Link href="/features/epk" className="btn soft ib-bento-cta">
+                  Explore E-Press Kit
                 </Link>
               </div>
             </div>
@@ -1041,13 +1041,16 @@ export function JourneySection() {
               <div className="ib-bento-body">
                 <div className="ib-bento-copy">
                   <div className="ib-title-row">
-                    <h3>Distribution</h3>
+                    <h3>Distribute</h3>
                     <span className="ib-badge">Coming soon</span>
                   </div>
                   <p>Take your final master from studio to release day.</p>
                 </div>
-                <Link href="/distribute" className="btn soft ib-bento-cta">
-                  Explore Distribution
+                <Link
+                  href="/features/distribute"
+                  className="btn soft ib-bento-cta"
+                >
+                  Explore Distribute
                 </Link>
               </div>
             </div>
@@ -1150,7 +1153,7 @@ export function JourneySection() {
                     Share demos and stems with artists, producers, and vocalists.
                   </p>
                 </div>
-                <Link href="/collaborations" className="btn soft ib-bento-cta">
+                <Link href="/features/collab" className="btn soft ib-bento-cta">
                   Explore Collabs
                 </Link>
               </div>
@@ -1271,7 +1274,10 @@ export function JourneySection() {
                     with other independent artists.
                   </p>
                 </div>
-                <Link href="/artist-feed" className="btn soft ib-bento-cta">
+                <Link
+                  href="/features/artist-feed"
+                  className="btn soft ib-bento-cta"
+                >
                   Discover Artist Feed
                 </Link>
               </div>

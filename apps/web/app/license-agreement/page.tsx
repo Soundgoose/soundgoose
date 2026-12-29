@@ -13,7 +13,7 @@ export default function LicenseAgreementPage() {
       eyebrow="Legal · License Agreement"
       title="License"
       accent="Agreement."
-      description="An overview of the limited license required to host, display, and deliver the music and media you upload to Soundgoose. Full terms will be published before Distribution launches."
+      description="An overview of the limited license required to host, display, and deliver the music and media you upload to Soundgoose. Full terms will be published before Distribute launches."
       ctaLabel="Back to home"
       ctaHref="/"
       items={[

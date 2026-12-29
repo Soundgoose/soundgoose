@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { FaqSection, type FaqItem } from "./faq-section";
 
 export interface SubpageItem {
   title: string;
@@ -9,13 +10,14 @@ export interface SubpageItem {
 interface SubpageShellProps {
   eyebrow: string;
   title: string;
-  accent: string;
+  accent?: string;
   description: string;
   ctaLabel?: string;
   ctaHref?: string;
   secondaryLabel?: string;
   secondaryHref?: string;
   items: SubpageItem[];
+  faqs?: readonly FaqItem[];
 }
 
 export function SubpageShell({
@@ -28,10 +30,27 @@ export function SubpageShell({
   secondaryLabel = "Back to home",
   secondaryHref = "/",
   items,
+  faqs,
 }: SubpageShellProps) {
+  const faqSchema =
+    faqs && faqs.length > 0
+      ? {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: faqs.map((item) => ({
+            "@type": "Question",
+            name: item.q,
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: item.a,
+            },
+          })),
+        }
+      : null;
+
   return (
-    <main className="min-h-dvh pt-36 pb-24 sm:pt-44 sm:pb-32">
-      <div className="wrap space-y-16">
+    <main className="pt-36 sm:pt-44">
+      <div className="wrap space-y-14">
         <div className="max-w-3xl space-y-6">
           <Link
             href={secondaryHref}
@@ -42,33 +61,32 @@ export function SubpageShell({
             <span>{secondaryLabel}</span>
           </Link>
 
-          <p
-            className="text-xs font-medium uppercase tracking-[0.14em]"
-            style={{ color: "var(--secondary)" }}
-          >
-            {eyebrow}
-          </p>
-
           <h1
             style={{
-              fontSize: "clamp(2.6rem, 5.2vw, 4.7rem)",
-              fontWeight: 385,
-              lineHeight: 1.04,
-              letterSpacing: "-0.052em",
+              fontFamily: "var(--serif)",
+              fontSize: "clamp(3.2rem, 6vw, 5.4rem)",
+              fontWeight: 400,
+              lineHeight: 1.02,
+              letterSpacing: "-0.025em",
+              color: "var(--ink)",
             }}
           >
-            {title}{" "}
-            <em
-              style={{
-                fontFamily: "var(--serif)",
-                fontStyle: "italic",
-                fontWeight: 400,
-                color: "var(--blue)",
-                fontSize: "1.14em",
-              }}
-            >
-              {accent}
-            </em>
+            {title}
+            {accent && (
+              <>
+                {" "}
+                <em
+                  style={{
+                    fontFamily: "var(--serif)",
+                    fontStyle: "italic",
+                    fontWeight: 400,
+                    color: "var(--blue)",
+                  }}
+                >
+                  {accent}
+                </em>
+              </>
+            )}
           </h1>
 
           <p
@@ -82,45 +100,45 @@ export function SubpageShell({
             {description}
           </p>
 
-          <div className="flex flex-wrap items-center gap-3 pt-2">
+          <div className="pt-2">
             <Link href={ctaHref} className="btn hero-cta-pop">
               {ctaLabel}
-            </Link>
-            <Link href="/" className="btn ghost">
-              Explore landing page
             </Link>
           </div>
         </div>
 
         <section
           aria-label={`${eyebrow} highlights`}
-          className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3"
+          className="grid grid-cols-1 divide-y divide-[var(--line)] border-y border-[var(--line)] md:grid-cols-3 md:divide-x md:divide-y-0"
         >
-          {items.map((item) => (
+          {items.map((item, idx) => (
             <article
               key={item.title}
-              className="flex flex-col gap-3 rounded-3xl p-7"
-              style={{
-                border: "1px solid var(--line)",
-                background:
-                  "color-mix(in srgb, var(--paper) 88%, var(--cream) 12%)",
-                boxShadow: "var(--shine)",
-              }}
+              className="flex flex-col gap-3 py-8 md:px-8 md:py-10 md:first:pl-0 md:last:pr-0"
             >
-              {item.tag && (
+              <div className="flex items-baseline justify-between gap-4">
+                {item.tag && (
+                  <span
+                    className="text-[11px] font-medium uppercase tracking-[0.14em]"
+                    style={{ color: "var(--blue)" }}
+                  >
+                    {item.tag}
+                  </span>
+                )}
                 <span
-                  className="text-xs font-medium uppercase tracking-[0.12em]"
-                  style={{ color: "var(--blue)" }}
+                  className="text-xs tabular-nums"
+                  style={{ color: "var(--secondary)", opacity: 0.7 }}
                 >
-                  {item.tag}
+                  {String(idx + 1).padStart(2, "0")}
                 </span>
-              )}
+              </div>
               <h2
                 style={{
-                  fontSize: "1.28rem",
-                  fontWeight: 480,
+                  fontSize: "1.35rem",
+                  fontWeight: 460,
                   letterSpacing: "-0.025em",
                   lineHeight: 1.2,
+                  color: "var(--ink)",
                 }}
               >
                 {item.title}
@@ -129,7 +147,7 @@ export function SubpageShell({
                 style={{
                   color: "var(--secondary)",
                   fontSize: "0.96rem",
-                  lineHeight: 1.58,
+                  lineHeight: 1.6,
                 }}
               >
                 {item.description}
@@ -138,6 +156,20 @@ export function SubpageShell({
           ))}
         </section>
       </div>
+
+      {faqs && faqs.length > 0 && (
+        <>
+          <FaqSection items={faqs} />
+          {faqSchema && (
+            <script
+              type="application/ld+json"
+              dangerouslySetInnerHTML={{
+                __html: JSON.stringify(faqSchema).replace(/</g, "\\u003c"),
+              }}
+            />
+          )}
+        </>
+      )}
     </main>
   );
 }

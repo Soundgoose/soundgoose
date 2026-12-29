@@ -21,7 +21,7 @@ export default function NewsletterPage() {
           tag: "Product",
           title: "Early feature drops",
           description:
-            "Be the first to know when EPK templates, Artist Feed tools, Collaborations, and Distribution open up.",
+            "Be the first to know when E-Press Kit templates, Artist Feed tools, Collabs, and Distribute open up.",
         },
         {
           tag: "Spotlight",

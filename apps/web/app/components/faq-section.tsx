@@ -2,21 +2,26 @@
 
 import { useState } from "react";
 
-const FAQ_ITEMS = [
+export interface FaqItem {
+  q: string;
+  a: string;
+}
+
+const DEFAULT_FAQ_ITEMS: readonly FaqItem[] = [
   {
     q: "What is Soundgoose?",
-    a: "A platform for independent artists combining an EPK, music distribution, collaborations, and an Artist Feed.",
+    a: "A platform for independent artists combining an E-Press Kit, Distribute, Collabs, and an Artist Feed.",
   },
   {
     q: "Who is it for?",
     a: "Independent singers, songwriters, producers, and musicians who want one home for their identity and releases.",
   },
   {
-    q: "What is an EPK?",
-    a: "A clean, shareable Electronic Press Kit with your bio, press photos, and top tracks in one link.",
+    q: "What is an E-Press Kit?",
+    a: "A clean, shareable E-Press Kit with your bio, press photos, and top tracks in one link.",
   },
   {
-    q: "What is music distribution?",
+    q: "What is Distribute?",
     a: "How finished tracks reach streaming platforms. We are building a simpler, artist-first release flow.",
   },
   {
@@ -27,13 +32,21 @@ const FAQ_ITEMS = [
     q: "When can I join?",
     a: "We are still building. Join the waitlist now—the first 100 artists get free early pro access.",
   },
-] as const;
+];
 
-export function FaqSection() {
+interface FaqSectionProps {
+  items?: readonly FaqItem[];
+  id?: string;
+}
+
+export function FaqSection({
+  items = DEFAULT_FAQ_ITEMS,
+  id = "faq",
+}: FaqSectionProps) {
   const [openIndex, setOpenIndex] = useState(0);
 
   return (
-    <section id="faq" className="wrap questions">
+    <section id={id} className="wrap questions">
       <div>
         <span className="kicker">FAQ</span>
         <h2>
@@ -44,7 +57,7 @@ export function FaqSection() {
       </div>
 
       <div>
-        {FAQ_ITEMS.map((item, idx) => {
+        {items.map((item, idx) => {
           const isOpen = openIndex === idx;
           return (
             <details key={item.q} open={isOpen}>

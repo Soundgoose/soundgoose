@@ -9,10 +9,10 @@ const LINK_GROUPS = [
   {
     title: "For artists",
     links: [
-      { label: "Electronic Press Kit", href: "/epk" },
-      { label: "Artist Feed", href: "/artist-feed" },
-      { label: "Collaborations", href: "/collaborations" },
-      { label: "Distribution", href: "/distribute" },
+      { label: "E-Press Kit", href: "/features/epk" },
+      { label: "Artist Feed", href: "/features/artist-feed" },
+      { label: "Collabs", href: "/features/collab" },
+      { label: "Distribute", href: "/features/distribute" },
     ],
   },
   {
@@ -93,7 +93,7 @@ const EYEBROW_PHRASES = [
 ];
 
 const BLURB_TEXT =
-  "Free early pro access for artists who sign up on the waitlist.";
+  "Free early pro access for the first 100 artists who sign up on the waitlist.";
 
 const clamp01 = (v: number) => (v > 0 ? (v > 1 ? 1 : v) : 0);
 const smoothRange = (a: number, b: number, t: number) => {

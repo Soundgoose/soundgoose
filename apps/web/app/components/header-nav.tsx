@@ -10,6 +10,7 @@ import { useTheme } from "./theme-provider";
 
 interface SubLink {
   label: string;
+  description: string;
   href: string;
 }
 
@@ -23,10 +24,26 @@ const FEATURES_GROUP: NavGroup = {
   id: "features",
   label: "Features",
   items: [
-    { label: "EPK", href: "/epk" },
-    { label: "Artist Feed", href: "/artist-feed" },
-    { label: "Collaborations", href: "/collaborations" },
-    { label: "Distribute", href: "/distribute" },
+    {
+      label: "E-Press Kit",
+      description: "Bio, photos, and tracks in one link.",
+      href: "/features/epk",
+    },
+    {
+      label: "Artist Feed",
+      description: "Demos, voice notes, and studio updates.",
+      href: "/features/artist-feed",
+    },
+    {
+      label: "Collabs",
+      description: "Find artists and producers to build with.",
+      href: "/features/collab",
+    },
+    {
+      label: "Distribute",
+      description: "Prep masters, art, and metadata for release.",
+      href: "/features/distribute",
+    },
   ],
 };
 
@@ -34,8 +51,16 @@ const RESOURCES_GROUP: NavGroup = {
   id: "resources",
   label: "Resources",
   items: [
-    { label: "Blogs", href: "/blogs" },
-    { label: "Newsletter", href: "/newsletter" },
+    {
+      label: "Blogs",
+      description: "Guides for releasing music independently.",
+      href: "/blogs",
+    },
+    {
+      label: "Newsletter",
+      description: "Launch updates and product notes.",
+      href: "/newsletter",
+    },
   ],
 };
 
@@ -255,6 +280,9 @@ export function HeaderNav() {
                         onClick={closeAll}
                       >
                         <span className="rail-sublink-title">{item.label}</span>
+                        <span className="rail-sublink-desc">
+                          {item.description}
+                        </span>
                       </Link>
                     );
                   })}
