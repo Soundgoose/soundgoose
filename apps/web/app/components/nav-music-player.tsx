@@ -3,17 +3,138 @@
 import { useEffect, useRef, useState } from "react";
 
 const PLAYLIST_ID = "1l2AoaZjaOw2rpCDViRuY2";
-const PLAYLIST_URL = `https://open.spotify.com/playlist/${PLAYLIST_ID}`;
-const EMBED_URL = `https://open.spotify.com/embed/playlist/${PLAYLIST_ID}?utm_source=generator&theme=0`;
+const PLAYLIST_URI = `spotify:playlist:${PLAYLIST_ID}`;
+
+interface SpotifyPlaybackEvent {
+  data: {
+    isPaused: boolean;
+    position?: number;
+    duration?: number;
+  };
+}
+
+interface SpotifyEmbedController {
+  play: () => void;
+  pause: () => void;
+  togglePlay: () => void;
+  destroy?: () => void;
+  addListener: (
+    event: string,
+    cb: (event: SpotifyPlaybackEvent) => void,
+  ) => void;
+}
+
+interface SpotifyIframeAPI {
+  createController: (
+    element: HTMLElement,
+    options: {
+      uri: string;
+      width?: string | number;
+      height?: string | number;
+    },
+    cb: (controller: SpotifyEmbedController) => void,
+  ) => void;
+}
+
+declare global {
+  interface Window {
+    onSpotifyIframeApiReady?: (api: SpotifyIframeAPI) => void;
+    __spotifyIframeApi?: SpotifyIframeAPI;
+  }
+}
 
 export function NavMusicPlayer() {
   const [open, setOpen] = useState(false);
-  const [loaded, setLoaded] = useState(false);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [ready, setReady] = useState(false);
   const wrapRef = useRef<HTMLDivElement | null>(null);
+  const embedHostRef = useRef<HTMLDivElement | null>(null);
+  const controllerRef = useRef<SpotifyEmbedController | null>(null);
+  const pendingPlayRef = useRef(false);
+  const initializedRef = useRef(false);
 
-  const toggle = () => {
-    setLoaded(true);
-    setOpen((prev) => !prev);
+  const ensureController = () => {
+    if (initializedRef.current) return;
+    initializedRef.current = true;
+
+    const mountWithApi = (api: SpotifyIframeAPI) => {
+      const host = embedHostRef.current;
+      if (!host || controllerRef.current) return;
+
+      api.createController(
+        host,
+        { uri: PLAYLIST_URI, width: "100%", height: 152 },
+        (controller) => {
+          controllerRef.current = controller;
+
+          controller.addListener("ready", () => {
+            setReady(true);
+            if (pendingPlayRef.current) {
+              pendingPlayRef.current = false;
+              controller.play();
+            }
+          });
+
+          controller.addListener("playback_update", (e) => {
+            setIsPlaying(!e.data.isPaused);
+          });
+        },
+      );
+    };
+
+    if (window.__spotifyIframeApi) {
+      mountWithApi(window.__spotifyIframeApi);
+      return;
+    }
+
+    const prevReady = window.onSpotifyIframeApiReady;
+    window.onSpotifyIframeApiReady = (api) => {
+      window.__spotifyIframeApi = api;
+      prevReady?.(api);
+      mountWithApi(api);
+    };
+
+    if (
+      !document.querySelector(
+        'script[src="https://open.spotify.com/embed/iframe-api/v1"]',
+      )
+    ) {
+      const script = document.createElement("script");
+      script.src = "https://open.spotify.com/embed/iframe-api/v1";
+      script.async = true;
+      document.body.appendChild(script);
+    }
+  };
+
+  // Preload on mount so click-to-play fires inside the user gesture when possible.
+  useEffect(() => {
+    ensureController();
+    return () => {
+      controllerRef.current?.destroy?.();
+      controllerRef.current = null;
+      initializedRef.current = false;
+    };
+  }, []);
+
+  const handleToggle = () => {
+    const controller = controllerRef.current;
+
+    if (isPlaying) {
+      controller?.pause();
+      setIsPlaying(false);
+      setOpen(false);
+      pendingPlayRef.current = false;
+      return;
+    }
+
+    setOpen(true);
+
+    if (controller && ready) {
+      controller.play();
+    } else {
+      pendingPlayRef.current = true;
+      ensureController();
+    }
   };
 
   useEffect(() => {
@@ -38,122 +159,38 @@ export function NavMusicPlayer() {
     <div ref={wrapRef} className={`nav-player ${open ? "is-open" : ""}`}>
       <button
         type="button"
-        onClick={toggle}
-        className={`glass nav-player-btn ${loaded ? "is-active" : ""}`}
+        onClick={handleToggle}
+        className={`glass nav-player-btn ${isPlaying ? "is-active" : "is-idle"} ${open ? "is-open" : ""}`}
+        aria-pressed={isPlaying}
         aria-expanded={open}
         aria-controls="nav-spotify-popover"
-        aria-label={open ? "Hide playlist player" : "Open playlist player"}
-        title={open ? "Hide playlist" : "Play Soundgoose playlist"}
+        aria-label={isPlaying ? "Pause playlist" : "Play playlist"}
+        title={isPlaying ? "Pause" : "Play Soundgoose handpicked"}
       >
+        <span className="nav-player-ring" aria-hidden="true" />
         <span className="nav-player-disc" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none">
-            <circle
-              cx="12"
-              cy="12"
-              r="9.25"
-              stroke="currentColor"
-              strokeWidth="1.6"
-            />
-            <circle
-              cx="12"
-              cy="12"
-              r="5.6"
-              stroke="currentColor"
-              strokeWidth="1"
-              opacity="0.38"
-              strokeDasharray="3.2 2.4"
-            />
-            <circle cx="12" cy="12" r="2.7" fill="#008FC8" />
-            <circle cx="12" cy="12" r="0.9" fill="#EDF8FF" />
-          </svg>
-        </span>
-        {loaded && (
-          <span className="nav-player-eq" aria-hidden="true">
-            <i />
-            <i />
-            <i />
+          <span className="nav-player-vinyl">
+            <span className="nav-player-label" />
           </span>
-        )}
+        </span>
+        <span className="nav-player-eq" aria-hidden="true">
+          <i />
+          <i />
+          <i />
+        </span>
+        <span className="nav-player-text" aria-hidden="true">
+          {isPlaying ? "Pause" : "Play"}
+        </span>
       </button>
 
       <div
         id="nav-spotify-popover"
-        className={`glass nav-player-pop ${open ? "is-open" : ""}`}
+        className={`nav-player-pop ${open ? "is-open" : ""}`}
         role="region"
         aria-label="Spotify playlist player"
         aria-hidden={!open}
       >
-        <div className="nav-player-head">
-          <span className="nav-player-meta">
-            <span className="nav-player-dot" aria-hidden="true" />
-            <span className="nav-player-title">Playlist</span>
-          </span>
-          <div className="nav-player-actions">
-            <a
-              href={PLAYLIST_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="nav-player-icon-btn"
-              title="Open in Spotify"
-              aria-label="Open playlist in Spotify"
-            >
-              <svg
-                width="14"
-                height="14"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-                <polyline points="15 3 21 3 21 9" />
-                <line x1="10" y1="14" x2="21" y2="3" />
-              </svg>
-            </a>
-            <button
-              type="button"
-              onClick={() => setOpen(false)}
-              className="nav-player-icon-btn"
-              title="Minimize player"
-              aria-label="Minimize player"
-            >
-              <svg
-                width="14"
-                height="14"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.1"
-                strokeLinecap="round"
-                aria-hidden="true"
-              >
-                <path d="M18 6 6 18" />
-                <path d="m6 6 12 12" />
-              </svg>
-            </button>
-          </div>
-        </div>
-
-        <div className="nav-player-frame">
-          {loaded && (
-            <iframe
-              src={EMBED_URL}
-              width="100%"
-              height="152"
-              frameBorder="0"
-              allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-              loading="lazy"
-              title="Soundgoose Spotify playlist"
-            />
-          )}
-        </div>
-
-        <p className="nav-player-note">
-          Tap shuffle in Spotify to randomize tracks.
-        </p>
+        <div ref={embedHostRef} />
       </div>
     </div>
   );
