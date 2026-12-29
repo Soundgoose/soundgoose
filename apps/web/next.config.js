@@ -1,13 +1,11 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  images: {
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "cdn.sanity.io",
-      },
-    ],
-  },
+  allowedDevOrigins: [
+    "jarvis.tail6339d0.ts.net",
+    "100.77.127.65",
+    "192.168.31.176",
+    "192.168.31.17",
+  ],
 };
 
 export default nextConfig;

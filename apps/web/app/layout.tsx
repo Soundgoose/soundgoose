@@ -1,7 +1,15 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Plus_Jakarta_Sans } from "next/font/google";
+import {
+  Host_Grotesk,
+  Instrument_Serif,
+  JetBrains_Mono,
+} from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
+import { AppShell } from "./components/app-shell";
 import { HeaderNav } from "./components/header-nav";
+import { SiteFooter } from "./components/site-footer";
+import { ThemeProvider } from "./components/theme-provider";
+import { getSiteUrl } from "./lib/site-url";
 import "./globals.css";
 
 export const viewport: Viewport = {
@@ -9,31 +17,60 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-const fraunces = Fraunces({
+const hostGrotesk = Host_Grotesk({
   subsets: ["latin"],
-  variable: "--font-display",
+  variable: "--font-host-grotesk",
   display: "swap",
+});
+
+const instrumentSerif = Instrument_Serif({
+  subsets: ["latin"],
+  variable: "--font-instrument-serif",
+  display: "swap",
+  weight: "400",
   style: ["normal", "italic"],
 });
 
-const plusJakartaSans = Plus_Jakarta_Sans({
+const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
-  variable: "--font-body",
+  variable: "--font-jetbrains-mono",
   display: "swap",
-  weight: ["400", "500", "600", "700"],
 });
 
+const themeInitScript = `
+(function() {
+  try {
+    ${
+      process.env.NODE_ENV === "development"
+        ? `var preview = new URLSearchParams(window.location.search).get('sg-theme-preview');
+    if (preview === 'light' || preview === 'dark') {
+      document.documentElement.setAttribute('data-theme', preview);
+      return;
+    }`
+        : ""
+    }
+    var stored = localStorage.getItem('sg-theme');
+    var theme = stored === 'light' || stored === 'dark' ? stored : 'light';
+    document.documentElement.setAttribute('data-theme', theme);
+  } catch (e) {
+    document.documentElement.setAttribute('data-theme', 'light');
+  }
+})();
+`;
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://soundgoose.com"),
-  title: "Soundgoose — From Unfinished Demo to Global Release",
-  description: "Join the waitlist",
+  metadataBase: new URL(getSiteUrl()),
+  title: "Soundgoose | For independent artists",
+  description:
+    "A home for independent artists to share their story, release their music and show how each song comes together.",
   icons: {
-    icon: "/logo.png",
+    icon: "/brand/logomark-dark.svg",
     apple: "/logo.png",
   },
   openGraph: {
-    title: "Soundgoose — From Unfinished Demo to Global Release",
-    description: "Join the waitlist",
+    title: "Soundgoose | For independent artists",
+    description:
+      "A home for independent artists to share their story, release their music and show how each song comes together.",
     type: "website",
     images: [
       {
@@ -46,8 +83,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Soundgoose — From Unfinished Demo to Global Release",
-    description: "Join the waitlist",
+    title: "Soundgoose | For independent artists",
+    description:
+      "A home for independent artists to share their story, release their music and show how each song comes together.",
     images: ["/logo.png"],
   },
 };
@@ -58,10 +96,20 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className={`${fraunces.variable} ${plusJakartaSans.variable}`}>
-        <HeaderNav />
-        {children}
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${hostGrotesk.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable}`}
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
+      <body className="flex min-h-dvh flex-col">
+        <ThemeProvider>
+          <AppShell header={<HeaderNav />} footer={<SiteFooter />}>
+            {children}
+          </AppShell>
+        </ThemeProvider>
         <Analytics />
       </body>
     </html>
