@@ -1085,7 +1085,9 @@ export function JourneySection() {
                         </span>
                         <span className="ib-feed-meta">
                           <span className="ib-feed-top">
-                            <span className="ib-feed-artist">{item.artist}</span>
+                            <span className="ib-feed-artist">
+                              {item.artist}
+                            </span>
                             <span className="ib-feed-tag">{item.stage}</span>
                           </span>
                           <span className="ib-feed-track">
@@ -1150,7 +1152,8 @@ export function JourneySection() {
                 <div className="ib-bento-copy">
                   <h3>Collabs</h3>
                   <p>
-                    Share demos and stems with artists, producers, and vocalists.
+                    Share demos and stems with artists, producers, and
+                    vocalists.
                   </p>
                 </div>
                 <Link href="/features/collab" className="btn soft ib-bento-cta">
@@ -1249,7 +1252,10 @@ export function JourneySection() {
                                 <span className="ib-chat-handle">
                                   {post.reply.handle}
                                 </span>
-                                <span className="ib-chat-dot" aria-hidden="true">
+                                <span
+                                  className="ib-chat-dot"
+                                  aria-hidden="true"
+                                >
                                   ·
                                 </span>
                                 <span className="ib-chat-time">
