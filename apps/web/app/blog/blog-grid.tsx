@@ -329,10 +329,7 @@ export function BlogGrid({ posts }: { posts: BlogCardItem[] }) {
                   "color-mix(in srgb, var(--paper) 94%, var(--cream) 6%)",
               }}
             >
-              <div
-                className="border-b"
-                style={{ borderColor: "var(--line)" }}
-              >
+              <div className="border-b" style={{ borderColor: "var(--line)" }}>
                 <CardVisual item={post} index={idx} />
               </div>
 

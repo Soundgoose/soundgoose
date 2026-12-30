@@ -1,12 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import {
-  motion,
-  useAnimate,
-  useInView,
-  useReducedMotion,
-} from "motion/react";
+import { motion, useAnimate, useInView, useReducedMotion } from "motion/react";
 
 export interface DiaTextRevealProps {
   /** Single phrase or array of phrases to reveal with the sweeping gradient band. */
@@ -31,12 +26,7 @@ export interface DiaTextRevealProps {
   italic?: boolean;
 }
 
-const DEFAULT_COLORS = [
-  "#008fc8",
-  "#5ec4ee",
-  "#a4b3ec",
-  "#006a96",
-];
+const DEFAULT_COLORS = ["#008fc8", "#5ec4ee", "#a4b3ec", "#006a96"];
 
 function buildGradient(colors: string[], textColor: string) {
   const stops = colors.join(", ");
@@ -145,7 +135,11 @@ export function DiaTextReveal({
         ref={scope}
         initial={{ opacity: 0, y: 12 }}
         animate={canStart ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
-        transition={{ duration: 0.65, delay: index === 0 ? delay : 0, ease: [0.22, 1, 0.36, 1] }}
+        transition={{
+          duration: 0.65,
+          delay: index === 0 ? delay : 0,
+          ease: [0.22, 1, 0.36, 1],
+        }}
         className="inline-block will-change-[background-position,transform,opacity]"
         style={{
           fontStyle: italic ? "italic" : undefined,

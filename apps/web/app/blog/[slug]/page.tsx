@@ -134,10 +134,7 @@ export default async function BlogPostPage({
           style={{ borderColor: "var(--line)" }}
         >
           <div className="space-y-1">
-            <h2
-              className="text-lg font-medium"
-              style={{ color: "var(--ink)" }}
-            >
+            <h2 className="text-lg font-medium" style={{ color: "var(--ink)" }}>
               Get new posts in your inbox
             </h2>
             <p className="text-sm" style={{ color: "var(--secondary)" }}>

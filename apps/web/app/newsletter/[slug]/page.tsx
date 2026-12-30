@@ -236,10 +236,7 @@ export default async function NewsletterIssuePage({
           style={{ borderColor: "var(--line)" }}
         >
           <div className="space-y-1">
-            <h2
-              className="text-lg font-medium"
-              style={{ color: "var(--ink)" }}
-            >
+            <h2 className="text-lg font-medium" style={{ color: "var(--ink)" }}>
               Don&apos;t miss the next issue
             </h2>
             <p className="text-sm" style={{ color: "var(--secondary)" }}>
