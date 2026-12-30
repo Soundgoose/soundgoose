@@ -18,7 +18,7 @@ const LINK_GROUPS = [
   {
     title: "Connect",
     links: [
-      { label: "Blogs", href: "/blogs" },
+      { label: "Blog", href: "/blog" },
       { label: "Newsletter", href: "/newsletter" },
       { label: "About Us", href: "/about" },
     ],

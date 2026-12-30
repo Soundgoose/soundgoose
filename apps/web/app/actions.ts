@@ -1,5 +1,7 @@
 "use server";
 
+import { headers } from "next/headers";
+
 export interface WaitlistMetadata {
   artist_name?: string;
   music_link?: string;
@@ -28,48 +30,196 @@ export async function joinWaitlist(
     };
   }
 
-  const backendUrl = process.env.BACKEND_API_URL?.trim().replace(/\/+$/, "");
-  if (!backendUrl) {
+  const apiKey = process.env.ATTIO_API_KEY?.trim();
+  if (!apiKey) {
+    console.error("Missing ATTIO_API_KEY environment variable");
     return {
       ok: false,
       error: "Waitlist signup is not connected yet. Please try again soon.",
     };
   }
 
-  const sanitizedMetadata: WaitlistMetadata = {
-    ...(metadata ?? {}),
-    ...(metadata?.artist_name?.trim()
-      ? { artist_name: metadata.artist_name.trim() }
-      : {}),
-    ...(trimmedLink ? { music_link: trimmedLink } : {}),
-  };
-
   try {
-    const res = await fetch(`${backendUrl}/waitlist`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        email: trimmedEmail,
-        metadata: sanitizedMetadata,
-      }),
-    });
+    // 1. Check if the contact already exists in Attio People
+    let isExistingContact = false;
+    let existingPersonRecordId: string | null = null;
+    try {
+      const searchRes = await fetch(
+        "https://api.attio.com/v2/objects/people/records/query",
+        {
+          method: "POST",
+          headers: {
+            Authorization: `Bearer ${apiKey}`,
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            filter: {
+              email_addresses: trimmedEmail,
+            },
+            limit: 1,
+          }),
+        },
+      );
 
-    if (!res.ok) {
+      if (searchRes.ok) {
+        const searchData = (await searchRes.json()) as {
+          data?: Array<{ id?: { record_id?: string } }>;
+        };
+        if (searchData.data && searchData.data.length > 0) {
+          isExistingContact = true;
+          existingPersonRecordId = searchData.data[0]?.id?.record_id ?? null;
+        }
+      }
+    } catch (checkErr) {
+      console.warn("Could not check existing contact status:", checkErr);
+    }
+
+    // 2. Ensure person record exists in Attio People
+    const personUpsertRes = await fetch(
+      "https://api.attio.com/v2/objects/people/records?matching_attribute=email_addresses",
+      {
+        method: "PUT",
+        headers: {
+          Authorization: `Bearer ${apiKey}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          data: {
+            values: {
+              email_addresses: [trimmedEmail],
+            },
+          },
+        }),
+      },
+    );
+
+    if (!personUpsertRes.ok) {
+      const body = await personUpsertRes.text();
+      console.error(
+        `Attio Person API error (${personUpsertRes.status}):`,
+        body,
+      );
       return {
         ok: false,
         error: "Could not join the waitlist right now. Please try again.",
       };
     }
 
-    const data = (await res.json().catch(() => ({}))) as {
-      alreadyRegistered?: boolean;
+    const personData = (await personUpsertRes.json()) as {
+      data?: { id?: { record_id?: string } };
+    };
+    const personRecordId =
+      personData?.data?.id?.record_id || existingPersonRecordId;
+
+    if (!personRecordId) {
+      console.error("Attio returned no record_id for person:", trimmedEmail);
+      return {
+        ok: false,
+        error: "Could not join the waitlist right now. Please try again.",
+      };
+    }
+
+    // 3. Capture signup timestamp & Vercel geolocation headers
+    const signedUpAt = new Date().toISOString();
+    let country: string | null = null;
+    let city: string | null = null;
+    let region: string | null = null;
+    let timezone: string | null = null;
+
+    try {
+      const headerList = await headers();
+      country = headerList.get("x-vercel-ip-country");
+      city = headerList.get("x-vercel-ip-city");
+      region = headerList.get("x-vercel-ip-country-region");
+      timezone = headerList.get("x-vercel-ip-timezone");
+      if (city) {
+        city = decodeURIComponent(city);
+      }
+    } catch (headerErr) {
+      console.warn("Could not read incoming headers:", headerErr);
+    }
+
+    const trimmedArtistName = metadata?.artist_name?.trim();
+    const entryValues: Record<string, unknown> = {
+      signed_up_at: signedUpAt,
     };
 
-    return { ok: true, alreadyRegistered: Boolean(data.alreadyRegistered) };
+    if (trimmedArtistName) entryValues.artist_name = trimmedArtistName;
+    if (trimmedLink) entryValues.music_link = trimmedLink;
+    if (metadata?.utm_source) entryValues.utm_source = metadata.utm_source;
+    if (metadata?.utm_medium) entryValues.utm_medium = metadata.utm_medium;
+    if (metadata?.utm_campaign)
+      entryValues.utm_campaign = metadata.utm_campaign;
+    if (metadata?.utm_term) entryValues.utm_term = metadata.utm_term;
+    if (metadata?.utm_content) entryValues.utm_content = metadata.utm_content;
+    if (metadata?.ref) entryValues.referral = metadata.ref;
+    if (country) entryValues.country = country;
+    if (city) entryValues.city = city;
+    if (region) entryValues.region = region;
+    if (timezone) entryValues.timezone = timezone;
+
+    // 4. Add/upsert entry into the Attio Waitlist List
+    const listIdentifier =
+      process.env.ATTIO_WAITLIST_LIST_ID?.trim() ||
+      process.env.ATTIO_WAITLIST_LIST_SLUG?.trim() ||
+      "waitlist";
+
+    let listRes = await fetch(
+      `https://api.attio.com/v2/lists/${encodeURIComponent(listIdentifier)}/entries`,
+      {
+        method: "PUT",
+        headers: {
+          Authorization: `Bearer ${apiKey}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          data: {
+            parent_record_id: personRecordId,
+            parent_object: "people",
+            entry_values: entryValues,
+          },
+        }),
+      },
+    );
+
+    // Fallback: if custom list attributes don't match schema, still upsert into the list
+    if (!listRes.ok && Object.keys(entryValues).length > 0) {
+      const failedBody = await listRes.text();
+      console.warn(
+        `Attio list entry with attributes failed on list '${listIdentifier}':`,
+        failedBody,
+      );
+
+      listRes = await fetch(
+        `https://api.attio.com/v2/lists/${encodeURIComponent(listIdentifier)}/entries`,
+        {
+          method: "PUT",
+          headers: {
+            Authorization: `Bearer ${apiKey}`,
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            data: {
+              parent_record_id: personRecordId,
+              parent_object: "people",
+            },
+          }),
+        },
+      );
+    }
+
+    if (!listRes.ok) {
+      const errBody = await listRes.text();
+      console.error(`Attio list entry error (${listRes.status}):`, errBody);
+      return {
+        ok: false,
+        error: "Could not join the waitlist right now. Please try again.",
+      };
+    }
+
+    return { ok: true, alreadyRegistered: isExistingContact };
   } catch (err) {
-    console.error("Waitlist backend request failed:", err);
+    console.error("Attio request failed:", err);
     return { ok: false, error: "Network error. Please try again." };
   }
 }
