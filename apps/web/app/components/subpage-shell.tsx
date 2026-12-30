@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { FaqSection, type FaqItem } from "./faq-section";
+import { Highlighter } from "./highlighter";
 
 export interface SubpageItem {
   title: string;
@@ -75,16 +76,24 @@ export function SubpageShell({
             {accent && (
               <>
                 {" "}
-                <em
-                  style={{
-                    fontFamily: "var(--serif)",
-                    fontStyle: "italic",
-                    fontWeight: 400,
-                    color: "var(--blue)",
-                  }}
+                <Highlighter
+                  action="underline"
+                  color="#008fc8"
+                  strokeWidth={2}
+                  delay={300}
+                  isView={false}
                 >
-                  {accent}
-                </em>
+                  <em
+                    style={{
+                      fontFamily: "var(--serif)",
+                      fontStyle: "italic",
+                      fontWeight: 400,
+                      color: "var(--blue)",
+                    }}
+                  >
+                    {accent}
+                  </em>
+                </Highlighter>
               </>
             )}
           </h1>

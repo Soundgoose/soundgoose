@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { DiaTextReveal } from "./dia-text-reveal";
+import { Highlighter } from "./highlighter";
 
 const STRIP_COUNT = 6;
 const HALF_STRIPS = STRIP_COUNT / 2;
@@ -581,15 +583,38 @@ export function HeroDeal() {
           <div className="hero-copy">
             <h1 className="hero-headline">
               <span className="hero-line">
-                <span className="hero-line-inner">Your music journey</span>
+                <DiaTextReveal
+                  text="Your music journey"
+                  textColor="var(--ink)"
+                  colors={["#008fc8", "#5ec4ee", "#a4b3ec", "#006a96"]}
+                  duration={1.35}
+                  delay={0.08}
+                />
               </span>
               <span className="hero-line">
-                <em className="hero-line-inner hero-line-em">deserves more.</em>
+                <em>
+                  <DiaTextReveal
+                    text="deserves more."
+                    textColor="var(--blue)"
+                    colors={["#5ec4ee", "#a4b3ec", "#008fc8", "#006a96"]}
+                    duration={1.45}
+                    delay={0.28}
+                  />
+                </em>
               </span>
             </h1>
             <p className="hero-sub">
-              A home for independent artists to share their story, release their
-              music and show how each song comes together.
+              A home for{" "}
+              <Highlighter
+                action="highlight"
+                color="rgba(0, 143, 200, 0.2)"
+                delay={650}
+                isView={false}
+              >
+                independent artists
+              </Highlighter>{" "}
+              to share their story, release their music and show how each song
+              comes together.
             </p>
             <div className="actions rise">
               <Link href="/waitlist" className="btn hero-cta-pop hero-cta-fly">

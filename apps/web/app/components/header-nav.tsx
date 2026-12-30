@@ -52,9 +52,9 @@ const RESOURCES_GROUP: NavGroup = {
   label: "Resources",
   items: [
     {
-      label: "Blogs",
+      label: "Blog",
       description: "Guides for releasing music independently.",
-      href: "/blogs",
+      href: "/blog",
     },
     {
       label: "Newsletter",

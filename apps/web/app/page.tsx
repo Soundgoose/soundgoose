@@ -1,6 +1,8 @@
+import Link from "next/link";
 import { HeroDeal } from "./components/hero-deal";
 import { JourneySection } from "./components/journey-section";
 import { FaqSection } from "./components/faq-section";
+import { Highlighter } from "./components/highlighter";
 
 export default function HomePage() {
   return (
@@ -14,21 +16,24 @@ export default function HomePage() {
           <div>
             <span className="kicker">Blog &amp; resources</span>
             <h2>
-              Notes from <em>the music world.</em>
+              Notes from{" "}
+              <Highlighter
+                action="underline"
+                color="#008fc8"
+                strokeWidth={2}
+                delay={200}
+              >
+                <em>the music world.</em>
+              </Highlighter>
             </h2>
             <p>
               Ideas and insights for independent artists navigating their music
               journey.
             </p>
           </div>
-          <a
-            className="btn soft"
-            href="https://soundgoose.com/blog"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+          <Link className="btn soft" href="/blog">
             Visit Blog
-          </a>
+          </Link>
         </div>
       </section>
 
