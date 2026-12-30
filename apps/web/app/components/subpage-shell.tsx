@@ -50,7 +50,7 @@ export function SubpageShell({
       : null;
 
   return (
-    <main className="pt-36 sm:pt-44">
+    <main className="pt-36 sm:pt-44 pb-24">
       <div className="wrap space-y-14">
         <div className="max-w-3xl space-y-6">
           <Link
