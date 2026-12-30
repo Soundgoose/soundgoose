@@ -2702,12 +2702,12 @@ details p {
   color: var(--tsf-muted);
   transition:
     color 0.25s,
-    transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+    padding-left 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 .tsf-link::before {
   content: "";
   position: absolute;
-  left: -12px;
+  left: 0;
   top: 50%;
   width: 5px;
   height: 5px;
@@ -2719,7 +2719,7 @@ details p {
 .tsf-link::after {
   content: "";
   position: absolute;
-  left: 0;
+  left: 12px;
   right: 0;
   bottom: -2px;
   height: 1px;
@@ -2731,7 +2731,7 @@ details p {
 .tsf-link:hover,
 .tsf-link:focus-visible {
   color: var(--tsf-ink);
-  transform: translate(12px);
+  padding-left: 12px;
 }
 .tsf-link:hover::before,
 .tsf-link:focus-visible::before {
@@ -3519,4 +3519,61 @@ details p {
   #journey .ib-line-draw {
     stroke-dashoffset: 0;
   }
+}
+
+/* Legal document prose styling (Privacy Policy, Terms of Use, Community Guidelines) */
+.legal-prose {
+  color: var(--secondary);
+}
+.legal-prose p {
+  margin: 0;
+  line-height: 1.68;
+}
+.legal-prose h3 {
+  margin: 1rem 0 0.35rem;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.legal-prose h3:first-child {
+  margin-top: 0;
+}
+.legal-prose ul,
+.legal-prose ol {
+  margin: 0;
+  padding-left: 1.35rem;
+  display: grid;
+  gap: 0.45rem;
+}
+.legal-prose ul {
+  list-style: disc;
+}
+.legal-prose ol {
+  list-style: decimal;
+}
+.legal-prose li {
+  line-height: 1.62;
+}
+.legal-prose strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+.legal-prose a {
+  color: var(--blue);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: color-mix(in srgb, var(--blue) 45%, transparent);
+}
+.legal-prose a:hover {
+  text-decoration-color: var(--blue);
+}
+.legal-prose code {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  padding: 0.12em 0.4em;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
+  color: var(--ink);
 }

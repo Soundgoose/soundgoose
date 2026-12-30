@@ -46,6 +46,14 @@ export function WaitlistForm({ initialInterest }: WaitlistFormProps) {
       setError("Please enter a valid email address.");
       return;
     }
+    if (!role) {
+      setError("Please select your role.");
+      return;
+    }
+    if (role === OTHER_ROLE && !otherRole.trim()) {
+      setError("Please specify your role.");
+      return;
+    }
     if (musicLink.trim() && !/^https?:\/\/\S+$/i.test(musicLink.trim())) {
       setError("Please include https:// in your music or social link.");
       return;
@@ -57,8 +65,7 @@ export function WaitlistForm({ initialInterest }: WaitlistFormProps) {
 
     setSubmitting(true);
     try {
-      const resolvedRole =
-        role === OTHER_ROLE ? otherRole.trim() || "Other" : role;
+      const resolvedRole = role === OTHER_ROLE ? otherRole.trim() : role;
       const result = await joinWaitlist(email, {
         artist_name: name.trim(),
         music_link: musicLink.trim() || undefined,
@@ -189,11 +196,12 @@ export function WaitlistForm({ initialInterest }: WaitlistFormProps) {
           htmlFor="wl-role"
           style={{ fontSize: "0.92rem", fontWeight: 440 }}
         >
-          I am a... (optional)
+          I am a...
           <span className="relative mt-1.5 block">
             <select
               id="wl-role"
               name="role"
+              required
               disabled={submitting}
               value={role}
               onChange={(e) => setRole(e.target.value)}
@@ -283,6 +291,7 @@ export function WaitlistForm({ initialInterest }: WaitlistFormProps) {
             id="wl-role-other"
             name="role_other"
             type="text"
+            required
             disabled={submitting}
             value={otherRole}
             onChange={(e) => setOtherRole(e.target.value)}

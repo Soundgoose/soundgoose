@@ -51,9 +51,9 @@ export default async function BlogPage() {
 
           <h1
             style={{
-              fontFamily: "var(--font-sans)",
+              fontFamily: "var(--font-serif)",
               fontSize: "clamp(2.6rem, 4.8vw, 4.2rem)",
-              fontWeight: 420,
+              fontWeight: 400,
               lineHeight: 1.05,
               letterSpacing: "-0.03em",
               color: "var(--ink)",
