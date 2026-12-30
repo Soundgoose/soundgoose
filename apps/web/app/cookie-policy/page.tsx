@@ -290,7 +290,9 @@ export default function CookiePolicyPage() {
                 Website:{" "}
                 <a href="https://soundgoose.com">https://soundgoose.com</a> ·
                 Email:{" "}
-                <a href="mailto:support@soundgoose.com">support@soundgoose.com</a>
+                <a href="mailto:support@soundgoose.com">
+                  support@soundgoose.com
+                </a>
               </p>
             </>
           ),

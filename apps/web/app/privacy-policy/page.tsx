@@ -49,10 +49,10 @@ export default function PrivacyPolicyPage() {
           content: (
             <>
               <p>
-                <strong>Soundgoose Mediatech LLP</strong> (&ldquo;Soundgoose&rdquo;,
-                &ldquo;we&rdquo;, &ldquo;us&rdquo;) is the data controller / Data
-                Fiduciary for personal data processed through{" "}
-                <strong>soundgoose.com</strong>.
+                <strong>Soundgoose Mediatech LLP</strong>{" "}
+                (&ldquo;Soundgoose&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;)
+                is the data controller / Data Fiduciary for personal data
+                processed through <strong>soundgoose.com</strong>.
               </p>
               <ul>
                 <li>
@@ -113,7 +113,9 @@ export default function PrivacyPolicyPage() {
                     "Authenticate you and set up your Soundgoose account",
                   ],
                   [
-                    <strong key="c3">Profile &amp; user-generated content</strong>,
+                    <strong key="c3">
+                      Profile &amp; user-generated content
+                    </strong>,
                     "Artist bio, photos, music/audio, links, comments you choose to post",
                     "Directly from you",
                     "Display your profile and enable platform features",
@@ -317,7 +319,12 @@ export default function PrivacyPolicyPage() {
                 section below).
               </p>
               <LegalTable
-                headers={["Provider", "Role / Category", "Data processed", "Purpose"]}
+                headers={[
+                  "Provider",
+                  "Role / Category",
+                  "Data processed",
+                  "Purpose",
+                ]}
                 rows={[
                   [
                     <strong>Vercel</strong>,
@@ -413,8 +420,8 @@ export default function PrivacyPolicyPage() {
                 from the EEA or UK), we rely on lawful transfer mechanisms (such
                 as adequacy decisions, Standard Contractual Clauses (SCCs), the
                 EU–US Data Privacy Framework, or the UK IDTA, as applied by our
-                providers). You may request information on relevant safeguards by
-                contacting{" "}
+                providers). You may request information on relevant safeguards
+                by contacting{" "}
                 <a href="mailto:support@soundgoose.com">
                   support@soundgoose.com
                 </a>
@@ -622,7 +629,9 @@ export default function PrivacyPolicyPage() {
           icon: "globe",
           content: (
             <>
-              <h3>Notice for users in India (DPDP Act 2023 &amp; Rules 2025)</h3>
+              <h3>
+                Notice for users in India (DPDP Act 2023 &amp; Rules 2025)
+              </h3>
               <p>
                 Under India&rsquo;s{" "}
                 <strong>Digital Personal Data Protection Act, 2023</strong> and{" "}
@@ -636,7 +645,9 @@ export default function PrivacyPolicyPage() {
                 be made available in{" "}
                 <strong>English and the 22 scheduled Indian languages</strong>.
               </p>
-              <h3 id="california">Your California privacy rights (CCPA/CPRA)</h3>
+              <h3 id="california">
+                Your California privacy rights (CCPA/CPRA)
+              </h3>
               <p>
                 <em>(Applies when serving California residents.)</em> In the
                 past 12 months, we have collected the categories of personal

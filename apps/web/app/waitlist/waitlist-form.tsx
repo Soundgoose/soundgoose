@@ -65,8 +65,7 @@ export function WaitlistForm({ initialInterest }: WaitlistFormProps) {
 
     setSubmitting(true);
     try {
-      const resolvedRole =
-        role === OTHER_ROLE ? otherRole.trim() : role;
+      const resolvedRole = role === OTHER_ROLE ? otherRole.trim() : role;
       const result = await joinWaitlist(email, {
         artist_name: name.trim(),
         music_link: musicLink.trim() || undefined,

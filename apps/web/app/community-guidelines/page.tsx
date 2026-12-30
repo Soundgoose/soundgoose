@@ -275,8 +275,9 @@ export default function CommunityGuidelinesPage() {
               Flat No. 105, B Block, City Empire, Heerapura, Dhabas Road,
               Heerapura, Jaipur - 302021, India
               <br />
-              Website: <a href="https://soundgoose.com">https://soundgoose.com</a>{" "}
-              · Email:{" "}
+              Website:{" "}
+              <a href="https://soundgoose.com">https://soundgoose.com</a> ·
+              Email:{" "}
               <a href="mailto:support@soundgoose.com">support@soundgoose.com</a>
             </p>
           ),

@@ -274,7 +274,9 @@ export default function TermsOfUsePage() {
                 externally by third parties is outside our control.
               </p>
               <p>
-                <strong>Your promises (representations &amp; warranties):</strong>{" "}
+                <strong>
+                  Your promises (representations &amp; warranties):
+                </strong>{" "}
                 You confirm that:
               </p>
               <ol>
