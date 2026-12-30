@@ -3,6 +3,7 @@ import { HeroDeal } from "./components/hero-deal";
 import { JourneySection } from "./components/journey-section";
 import { FaqSection } from "./components/faq-section";
 import { Highlighter } from "./components/highlighter";
+import { CookieConsent } from "./components/cookie-consent";
 
 export default function HomePage() {
   return (
@@ -38,6 +39,7 @@ export default function HomePage() {
       </section>
 
       <FaqSection />
+      <CookieConsent />
     </main>
   );
 }
