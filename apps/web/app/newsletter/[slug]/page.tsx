@@ -60,19 +60,13 @@ export default async function NewsletterIssuePage({
             <span>All newsletter issues</span>
           </Link>
 
-          <div className="flex flex-wrap items-center gap-3 text-[11px] uppercase tracking-[0.14em]">
-            <span
-              className="font-medium tabular-nums"
-              style={{ color: "var(--blue)" }}
-            >
-              Issue #{String(issue.issueNumber).padStart(2, "0")}
-            </span>
-            {dateLabel && (
+          {dateLabel && (
+            <div className="flex flex-wrap items-center gap-3 text-[11px] uppercase tracking-[0.14em]">
               <span style={{ color: "var(--secondary)", opacity: 0.78 }}>
                 {dateLabel}
               </span>
-            )}
-          </div>
+            </div>
+          )}
 
           <h1
             style={{
