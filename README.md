@@ -86,6 +86,13 @@ Create `apps/web/.env.local` for local development:
 | `ATTIO_API_KEY`              | Yes (for waitlist) | Attio workspace API token (`list_configuration:read`, `list_entry:read-write`, `object_configuration:read`, `record_permission:read-write`). |
 | `ATTIO_WAITLIST_LIST_SLUG`   |         No         | Attio list slug to upsert entries into (defaults to `waitlist`).                                                                             |
 | `ATTIO_WAITLIST_LIST_ID`     |         No         | Optional Attio list UUID; takes precedence over `ATTIO_WAITLIST_LIST_SLUG`.                                                                  |
+| `PURELYMAIL_USER`            |  Yes (for email)   | Purelymail SMTP username (or set `SMTP_USER`). Used for artist welcome emails.                                                               |
+| `PURELYMAIL_PASSWORD`        |  Yes (for email)   | Purelymail SMTP password (or set `SMTP_PASS`).                                                                                               |
+| `SMTP_HOST`                  |         No         | SMTP host override (defaults to `smtp.purelymail.com`).                                                                                      |
+| `SMTP_PORT`                  |         No         | SMTP port override (defaults to `465`).                                                                                                      |
+| `EMAIL_FROM_ADDRESS`         |         No         | Sender email address (defaults to `hello@soundgoose.com`).                                                                                   |
+| `EMAIL_FROM_NAME`            |         No         | Sender display name (defaults to `Hello from Soundgoose`).                                                                                   |
+| `RESEND_API_KEY`             |         No         | Optional Resend API key. Used automatically when SMTP credentials are not set.                                                               |
 | `STUDIO_API_URL`             |         No         | Base URL of Soundgoose Studio (e.g. `http://localhost:3001`) for blog/newsletter content.                                                    |
 | `CMS_API_URL`                |         No         | Alternative CMS base URL fallback.                                                                                                           |
 | `NEXT_PUBLIC_SITE_URL`       |         No         | Canonical site URL for metadata and `sitemap.xml`.                                                                                           |
