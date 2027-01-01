@@ -6,6 +6,8 @@ import { sendWelcomeArtistEmail } from "./lib/mailer";
 
 export interface WaitlistMetadata {
   artist_name?: string;
+  role?: string;
+  interest?: string;
   music_link?: string;
   utm_source?: string;
   utm_medium?: string;
@@ -212,7 +214,11 @@ export async function joinWaitlist(
       signed_up_at: signedUpAt,
     };
 
+    const trimmedRole = metadata?.role?.trim();
+    const trimmedInterest = metadata?.interest?.trim();
     if (trimmedArtistName) entryValues.artist_name = trimmedArtistName;
+    if (trimmedRole) entryValues.role = trimmedRole;
+    if (trimmedInterest) entryValues.interest = trimmedInterest;
     if (trimmedLink) entryValues.music_link = trimmedLink;
     if (metadata?.utm_source) entryValues.utm_source = metadata.utm_source;
     if (metadata?.utm_medium) entryValues.utm_medium = metadata.utm_medium;
@@ -297,15 +303,11 @@ export async function joinWaitlist(
     }
 
     // 5. Send welcome confirmation email for new artist signup & log status in Attio
-    const [rolePart, interestPart] = (metadata?.utm_content ?? "")
-      .split("|")
-      .map((part) => part.trim());
-
     try {
       const emailResult = await sendWelcomeArtistEmail(trimmedEmail, {
         artistName: trimmedArtistName || undefined,
-        role: rolePart || undefined,
-        interest: interestPart || undefined,
+        role: trimmedRole || undefined,
+        interest: trimmedInterest || undefined,
       });
 
       await updateWaitlistEmailStatus(

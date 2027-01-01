@@ -70,9 +70,9 @@ export function WaitlistForm({ initialInterest }: WaitlistFormProps) {
       const resolvedRole = role === OTHER_ROLE ? otherRole.trim() : role;
       const result = await joinWaitlist(email, {
         artist_name: name.trim(),
+        role: resolvedRole || undefined,
+        interest: interest || undefined,
         music_link: linkValidation.value || undefined,
-        utm_content:
-          [resolvedRole, interest].filter(Boolean).join(" | ") || undefined,
       });
 
       if (!result.ok) {
