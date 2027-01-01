@@ -4,6 +4,7 @@ import { useState, type FormEvent } from "react";
 import Link from "next/link";
 import { joinWaitlist } from "../actions";
 import { INTEREST_OPTIONS, normalizeInterest } from "./interests";
+import { validateMusicLink } from "./music-link";
 
 interface WaitlistFormProps {
   initialInterest?: string;
@@ -54,8 +55,9 @@ export function WaitlistForm({ initialInterest }: WaitlistFormProps) {
       setError("Please specify your role.");
       return;
     }
-    if (musicLink.trim() && !/^https?:\/\/\S+$/i.test(musicLink.trim())) {
-      setError("Please include https:// in your music or social link.");
+    const linkValidation = validateMusicLink(musicLink);
+    if (!linkValidation.ok) {
+      setError(linkValidation.error);
       return;
     }
     if (!consent) {
@@ -68,7 +70,7 @@ export function WaitlistForm({ initialInterest }: WaitlistFormProps) {
       const resolvedRole = role === OTHER_ROLE ? otherRole.trim() : role;
       const result = await joinWaitlist(email, {
         artist_name: name.trim(),
-        music_link: musicLink.trim() || undefined,
+        music_link: linkValidation.value || undefined,
         utm_content:
           [resolvedRole, interest].filter(Boolean).join(" | ") || undefined,
       });
