@@ -107,7 +107,7 @@ Create `apps/web/.env.local` for local development:
 
 The `waitlist` list in Attio expects the following writable attributes:
 
-- **Core:** `signed_up_at` (timestamp), `artist_name` (text), `music_link` (text)
+- **Core:** `signed_up_at` (timestamp), `artist_name`, `role`, `interest`, `music_link` (text)
 - **Attribution:** `utm_source`, `utm_medium`, `utm_campaign`, `utm_term`, `utm_content`, `referral` (text)
 - **Geo (from Vercel headers):** `country`, `city`, `region`, `timezone` (text)
 - **Email tracking (optional):** `email_status`, `email_error` (text)
