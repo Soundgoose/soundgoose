@@ -1,159 +1,158 @@
-# Turborepo starter
+<div align="center">
 
-This Turborepo starter is maintained by the Turborepo core team.
+# Soundgoose
 
-## Using this example
+**Marketing site, waitlist, blog, and newsletter frontend for independent artists.**
 
-Run the following command:
+Built with Next.js 16, React 19, Tailwind CSS v4, Motion, and Turborepo.
 
-```sh
-npx create-turbo@latest
+![Next.js](https://img.shields.io/badge/Next.js-16-000000?style=flat-square&logo=next.js)
+![React](https://img.shields.io/badge/React-19-149ECA?style=flat-square&logo=react)
+![TypeScript](https://img.shields.io/badge/TypeScript-7-3178C6?style=flat-square&logo=typescript)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?style=flat-square&logo=tailwindcss)
+![Turborepo](https://img.shields.io/badge/Turborepo-2-EF4444?style=flat-square&logo=turborepo)
+![pnpm](https://img.shields.io/badge/pnpm-11-F69220?style=flat-square&logo=pnpm)
+
+</div>
+
+---
+
+## Overview
+
+`soundgoose` is a Turborepo monorepo housing the public Soundgoose web application (`apps/web`), internal docs app (`apps/docs`), and shared workspace packages. Content for the blog and newsletter is pulled from [Soundgoose Studio](https://github.com/Soundgoose/studio) (Payload CMS), and waitlist signups are synced directly into **Attio CRM**.
+
+## Highlights
+
+- **Landing & Feature Pages** — Marketing homepage plus dedicated pages for E-Press Kit (`/features/epk`), Artist Feed (`/features/artist-feed`), Collabs (`/features/collab`), Distribute (`/features/distribute`), Compare (`/compare`), and About (`/about`).
+- **Attio-Backed Waitlist** — Server Action (`joinWaitlist`) upserts the contact into Attio **People** and adds an entry to the **Waitlist** list with timestamp, `artist_name`, `music_link`, role/interest (`utm_content`), UTMs, referral, and Vercel geo headers.
+- **Validated Music & Social Links** — Shared client/server validation (`apps/web/app/waitlist/music-link.ts`) restricts optional links to supported music and artist social platforms (Spotify, Apple Music, SoundCloud, Bandcamp, YouTube, Instagram, TikTok, Linktree, etc.) and rejects bare homepages or spoofed domains.
+- **CMS-Powered Blog & Newsletter** — Server-rendered `/blog`, `/blog/[slug]`, `/newsletter`, and `/newsletter/[slug]` routes powered by Soundgoose Studio's REST API.
+- **Staging Access Gate** — Optional passcode-protected gateway (`/access`) controlled by environment variables.
+- **Legal & SEO** — Privacy Policy, Terms of Use, Cookie Policy, License & Publishing Agreements, Community Guidelines, `robots.txt`, and `sitemap.xml`.
+
+## Repository Structure
+
+```text
+soundgoose/
+├── apps/
+│   ├── web/                  # Main Soundgoose website (Next.js 16, port 3000)
+│   │   └── app/
+│   │       ├── actions.ts    # Waitlist Server Action (Attio integration)
+│   │       ├── waitlist/     # Waitlist page, form, interests, link validator
+│   │       ├── features/     # EPK, Artist Feed, Collab, Distribute pages
+│   │       ├── blog/         # Blog index & article pages (from Studio CMS)
+│   │       ├── newsletter/   # Newsletter index & issue pages (from Studio CMS)
+│   │       ├── access/       # Optional staging passcode gateway
+│   │       └── components/   # Nav, hero, FAQ, footer, cookie consent, UI
+│   └── docs/                 # Docs Next.js app (port 3001)
+├── packages/
+│   ├── ui/                   # Shared React component library (@repo/ui)
+│   ├── eslint-config/        # Shared ESLint configs (@repo/eslint-config)
+│   └── typescript-config/    # Shared TS configs (@repo/typescript-config)
+├── turbo.json
+└── pnpm-workspace.yaml
 ```
 
-## What's inside?
+> **Note:** A convenience symlink `web -> apps/web` exists at the repository root.
 
-This Turborepo includes the following packages/apps:
+## Getting Started
 
-### Apps and Packages
+### Prerequisites
 
-- `docs`: a [Next.js](https://nextjs.org/) app
-- `web`: another [Next.js](https://nextjs.org/) app
-- `@repo/ui`: a stub React component library shared by both `web` and `docs` applications
-- `@repo/eslint-config`: `eslint` configurations (includes `@next/eslint-plugin-next` and `eslint-config-prettier`)
-- `@repo/typescript-config`: `tsconfig.json`s used throughout the monorepo
+- **Node.js** `>= 24`
+- **pnpm** `11.25.0` (matches `packageManager` in `package.json`)
 
-Each package/app is 100% [TypeScript](https://www.typescriptlang.org/).
+### Install & Run
 
-### Utilities
-
-This Turborepo has some additional tools already setup for you:
-
-- [TypeScript](https://www.typescriptlang.org/) for static type checking
-- [ESLint](https://eslint.org/) for code linting
-- [Prettier](https://prettier.io) for code formatting
-
-### Build
-
-To build all apps and packages, run the following command:
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended):
-
-```sh
-cd my-turborepo
-turbo build
+```bash
+pnpm install
+pnpm dev
 ```
 
-Without global `turbo`, use your package manager:
+To run only the main website:
 
-```sh
-cd my-turborepo
-npx turbo build
-pnpm exec turbo build
-pnpm exec turbo build
-```
-
-You can build a specific package by using a [filter](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters):
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed:
-
-```sh
-turbo build --filter=docs
-```
-
-Without global `turbo`:
-
-```sh
-npx turbo build --filter=docs
-pnpm exec turbo build --filter=docs
-pnpm exec turbo build --filter=docs
-```
-
-### Develop
-
-To develop all apps and packages, run the following command:
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended):
-
-```sh
-cd my-turborepo
-turbo dev
-```
-
-Without global `turbo`, use your package manager:
-
-```sh
-cd my-turborepo
-npx turbo dev
-pnpm exec turbo dev
-pnpm exec turbo dev
-```
-
-You can develop a specific package by using a [filter](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters):
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed:
-
-```sh
-turbo dev --filter=web
-```
-
-Without global `turbo`:
-
-```sh
-npx turbo dev --filter=web
-pnpm exec turbo dev --filter=web
+```bash
 pnpm exec turbo dev --filter=web
 ```
 
-### Remote Caching
+The site runs at **http://localhost:3000**.
 
-> [!TIP]
-> Vercel Remote Cache is free for all plans. Get started today at [vercel.com](https://vercel.com/signup?utm_source=remote-cache-sdk&utm_campaign=free_remote_cache).
+## Environment Variables
 
-Turborepo can use a technique known as [Remote Caching](https://turborepo.dev/docs/core-concepts/remote-caching) to share cache artifacts across machines, enabling you to share build caches with your team and CI/CD pipelines.
+Create `apps/web/.env.local` for local development:
 
-By default, Turborepo will cache locally. To enable Remote Caching you will need an account with Vercel. If you don't have an account you can [create one](https://vercel.com/signup?utm_source=turborepo-examples), then enter the following commands:
+| Variable                     |      Required      | Purpose                                                                                                                                      |
+| :--------------------------- | :----------------: | :------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ATTIO_API_KEY`              | Yes (for waitlist) | Attio workspace API token (`list_configuration:read`, `list_entry:read-write`, `object_configuration:read`, `record_permission:read-write`). |
+| `ATTIO_WAITLIST_LIST_SLUG`   |         No         | Attio list slug to upsert entries into (defaults to `waitlist`).                                                                             |
+| `ATTIO_WAITLIST_LIST_ID`     |         No         | Optional Attio list UUID; takes precedence over `ATTIO_WAITLIST_LIST_SLUG`.                                                                  |
+| `STUDIO_API_URL`             |         No         | Base URL of Soundgoose Studio (e.g. `http://localhost:3001`) for blog/newsletter content.                                                    |
+| `CMS_API_URL`                |         No         | Alternative CMS base URL fallback.                                                                                                           |
+| `NEXT_PUBLIC_SITE_URL`       |         No         | Canonical site URL for metadata and `sitemap.xml`.                                                                                           |
+| `NEXT_PUBLIC_ALLOW_INDEXING` |         No         | Set to enable search engine indexing.                                                                                                        |
+| `GATEWAY_PASSCODE`           |         No         | Enables the `/access` staging passcode gate when set.                                                                                        |
+| `STAGING_PASSCODE`           |         No         | Alternate passcode variable supported by the gateway.                                                                                        |
+| `GATEWAY_SESSION_SECRET`     |         No         | Secret used to sign gateway session cookies.                                                                                                 |
+| `GATEWAY_COOKIE_NAME`        |         No         | Custom cookie name for the gateway session.                                                                                                  |
+| `GATEWAY_TITLE`              |         No         | Custom heading shown on the `/access` page.                                                                                                  |
 
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended):
+### Attio Waitlist List Schema
 
-```sh
-cd my-turborepo
-turbo login
+The `waitlist` list in Attio expects the following writable attributes:
+
+- **Core:** `signed_up_at` (timestamp), `artist_name` (text), `music_link` (text)
+- **Attribution:** `utm_source`, `utm_medium`, `utm_campaign`, `utm_term`, `utm_content`, `referral` (text)
+- **Geo (from Vercel headers):** `country`, `city`, `region`, `timezone` (text)
+- **Email tracking (optional):** `email_status`, `email_error` (text)
+
+## Scripts
+
+Run from the repository root:
+
+| Command             | Description                                              |
+| :------------------ | :------------------------------------------------------- |
+| `pnpm dev`          | Start dev servers for workspace apps                     |
+| `pnpm build`        | Build all apps and packages via Turborepo                |
+| `pnpm check-types`  | Run `next typegen` and `tsc --noEmit` across workspaces  |
+| `pnpm lint`         | Run ESLint across workspaces                             |
+| `pnpm format`       | Format `ts`, `tsx`, `md`, and `json` files with Prettier |
+| `pnpm format:check` | Check formatting without modifying files                 |
+| `pnpm validate`     | Run `lint`, `check-types`, and `build`                   |
+
+Filter to a single app when needed:
+
+```bash
+pnpm exec turbo build --filter=web
+pnpm exec turbo check-types --filter=web
 ```
 
-Without global `turbo`, use your package manager:
+## Working with Soundgoose Studio
 
-```sh
-cd my-turborepo
-npx turbo login
-pnpm exec turbo login
-pnpm exec turbo login
+For blog and newsletter pages to populate locally, start the companion **studio** repository on port `3001` and set:
+
+```env
+STUDIO_API_URL=http://localhost:3001
 ```
 
-This will authenticate the Turborepo CLI with your [Vercel account](https://vercel.com/docs/concepts/personal-accounts/overview).
+If Studio is unreachable, `next build` and non-CMS routes still succeed; blog/newsletter fetches log a connection error and fall back gracefully.
 
-Next, you can link your Turborepo to your Remote Cache by running the following command from the root of your Turborepo:
+## Key Routes (`apps/web`)
 
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed:
+| Route                                                                  | Description                                             |
+| :--------------------------------------------------------------------- | :------------------------------------------------------ |
+| `/`                                                                    | Homepage                                                |
+| `/waitlist`                                                            | Artist waitlist signup form (`?interest=...` supported) |
+| `/features/epk`                                                        | E-Press Kit feature page                                |
+| `/features/artist-feed`                                                | Artist Feed feature page                                |
+| `/features/collab`                                                     | Collabs feature page                                    |
+| `/features/distribute`                                                 | Distribute feature page                                 |
+| `/blog`, `/blog/[slug]`                                                | Blog index and article detail (CMS)                     |
+| `/newsletter`, `/newsletter/[slug]`                                    | Newsletter index and issue detail (CMS)                 |
+| `/compare`, `/about`                                                   | Product comparison and company overview                 |
+| `/access`                                                              | Optional passcode gate for staging environments         |
+| `/privacy-policy`, `/terms-of-use`, `/cookie-policy`                   | Legal policies                                          |
+| `/license-agreement`, `/publishing-agreement`, `/community-guidelines` | Artist agreements & guidelines                          |
 
-```sh
-turbo link
-```
+## License
 
-Without global `turbo`:
-
-```sh
-npx turbo link
-pnpm exec turbo link
-pnpm exec turbo link
-```
-
-## Useful Links
-
-Learn more about the power of Turborepo:
-
-- [Tasks](https://turborepo.dev/docs/crafting-your-repository/running-tasks)
-- [Caching](https://turborepo.dev/docs/crafting-your-repository/caching)
-- [Remote Caching](https://turborepo.dev/docs/core-concepts/remote-caching)
-- [Filtering](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters)
-- [Configuration Options](https://turborepo.dev/docs/reference/configuration)
-- [CLI Usage](https://turborepo.dev/docs/reference/command-line-reference)
+Private repository — all rights reserved.
