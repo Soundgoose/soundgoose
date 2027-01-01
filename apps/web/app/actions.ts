@@ -2,6 +2,7 @@
 
 import { headers } from "next/headers";
 import { validateMusicLink } from "./waitlist/music-link";
+import { sendWelcomeArtistEmail } from "./lib/mailer";
 
 export interface WaitlistMetadata {
   artist_name?: string;
@@ -12,6 +13,54 @@ export interface WaitlistMetadata {
   utm_term?: string;
   utm_content?: string;
   ref?: string;
+}
+
+/**
+ * Updates the Waitlist list entry's email_status (and optional email_error)
+ * attribute in Attio. Silently warns if those custom attributes aren't set up yet.
+ */
+async function updateWaitlistEmailStatus(
+  apiKey: string,
+  listIdentifier: string,
+  personRecordId: string,
+  status: "sent" | "failed" | "skipped",
+  errorDetail?: string,
+) {
+  try {
+    const entryValues: Record<string, unknown> = {
+      email_status: status,
+    };
+    if (errorDetail) {
+      entryValues.email_error = errorDetail.slice(0, 500);
+    }
+
+    const res = await fetch(
+      `https://api.attio.com/v2/lists/${encodeURIComponent(listIdentifier)}/entries`,
+      {
+        method: "PUT",
+        headers: {
+          Authorization: `Bearer ${apiKey}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          data: {
+            parent_record_id: personRecordId,
+            parent_object: "people",
+            entry_values: entryValues,
+          },
+        }),
+      },
+    );
+
+    if (!res.ok) {
+      const errText = await res.text();
+      console.warn(
+        `[Attio List] Could not update email_status on list '${listIdentifier}' (${res.status}): ${errText}`,
+      );
+    }
+  } catch (err) {
+    console.warn("[Attio List] Failed to update email_status:", err);
+  }
 }
 
 export async function joinWaitlist(
@@ -237,7 +286,47 @@ export async function joinWaitlist(
       };
     }
 
-    return { ok: true, alreadyRegistered: isExistingContact };
+    if (isExistingContact) {
+      await updateWaitlistEmailStatus(
+        apiKey,
+        listIdentifier,
+        personRecordId,
+        "skipped",
+      );
+      return { ok: true, alreadyRegistered: true };
+    }
+
+    // 5. Send welcome confirmation email for new artist signup & log status in Attio
+    const [rolePart, interestPart] = (metadata?.utm_content ?? "")
+      .split("|")
+      .map((part) => part.trim());
+
+    try {
+      const emailResult = await sendWelcomeArtistEmail(trimmedEmail, {
+        artistName: trimmedArtistName || undefined,
+        role: rolePart || undefined,
+        interest: interestPart || undefined,
+      });
+
+      await updateWaitlistEmailStatus(
+        apiKey,
+        listIdentifier,
+        personRecordId,
+        emailResult.success ? "sent" : "failed",
+        emailResult.success ? undefined : emailResult.error,
+      );
+    } catch (emailErr) {
+      console.error("[Waitlist Flow] Unexpected email error:", emailErr);
+      await updateWaitlistEmailStatus(
+        apiKey,
+        listIdentifier,
+        personRecordId,
+        "failed",
+        emailErr instanceof Error ? emailErr.message : String(emailErr),
+      );
+    }
+
+    return { ok: true, alreadyRegistered: false };
   } catch (err) {
     console.error("Attio request failed:", err);
     return { ok: false, error: "Network error. Please try again." };
