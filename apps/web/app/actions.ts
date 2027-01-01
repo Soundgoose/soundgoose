@@ -1,6 +1,7 @@
 "use server";
 
 import { headers } from "next/headers";
+import { validateMusicLink } from "./waitlist/music-link";
 
 export interface WaitlistMetadata {
   artist_name?: string;
@@ -22,13 +23,14 @@ export async function joinWaitlist(
     return { ok: false, error: "Please enter a valid email address." };
   }
 
-  const trimmedLink = metadata?.music_link?.trim();
-  if (trimmedLink && !/^https?:\/\/\S+$/i.test(trimmedLink)) {
+  const linkValidation = validateMusicLink(metadata?.music_link ?? "");
+  if (!linkValidation.ok) {
     return {
       ok: false,
-      error: "Please include https:// in your music or social link.",
+      error: linkValidation.error,
     };
   }
+  const trimmedLink = linkValidation.value;
 
   const apiKey = process.env.ATTIO_API_KEY?.trim();
   if (!apiKey) {
@@ -75,6 +77,26 @@ export async function joinWaitlist(
     }
 
     // 2. Ensure person record exists in Attio People
+    const trimmedArtistName = metadata?.artist_name?.trim();
+    const personValues: Record<string, unknown> = {
+      email_addresses: [trimmedEmail],
+    };
+
+    if (!isExistingContact && trimmedArtistName) {
+      const nameParts = trimmedArtistName.split(/\s+/);
+      personValues.name = [
+        {
+          first_name: nameParts[0] || trimmedArtistName,
+          last_name: nameParts.slice(1).join(" "),
+          full_name: trimmedArtistName,
+        },
+      ];
+    }
+
+    if (!isExistingContact && trimmedLink) {
+      personValues.description = `Music/social link: ${trimmedLink}`;
+    }
+
     const personUpsertRes = await fetch(
       "https://api.attio.com/v2/objects/people/records?matching_attribute=email_addresses",
       {
@@ -85,9 +107,7 @@ export async function joinWaitlist(
         },
         body: JSON.stringify({
           data: {
-            values: {
-              email_addresses: [trimmedEmail],
-            },
+            values: personValues,
           },
         }),
       },
@@ -139,7 +159,6 @@ export async function joinWaitlist(
       console.warn("Could not read incoming headers:", headerErr);
     }
 
-    const trimmedArtistName = metadata?.artist_name?.trim();
     const entryValues: Record<string, unknown> = {
       signed_up_at: signedUpAt,
     };
@@ -202,6 +221,7 @@ export async function joinWaitlist(
             data: {
               parent_record_id: personRecordId,
               parent_object: "people",
+              entry_values: {},
             },
           }),
         },
